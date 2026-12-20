@@ -1,0 +1,1452 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu — Campus Bite</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="526bcb48531d28c1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F5E5B',
+        'on-success': '#FFFFFF',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#973311',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A27',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#2A6864',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEEBE7',
+        'light-on-secondary-container': '#134744',
+        'light-tertiary': '#005C7A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00769B',
+        'light-on-tertiary-container': '#E1F3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF6F0',
+        'light-on-background': '#241916',
+        'light-surface': '#FAF6F0',
+        'light-surface-dim': '#E5DACB',
+        'light-surface-bright': '#FAF6F0',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4EDE4',
+        'light-surface-container': '#EDE4D8',
+        'light-surface-container-high': '#E6DBCD',
+        'light-surface-container-highest': '#DFD2C2',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#F2E6DA',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#3A2D2A',
+        'light-inverse-on-surface': '#FFEDE8',
+        'light-inverse-primary': '#FFB59F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen w-full flex flex-col bg-light-surface">
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-gutter-xl py-gutter-md">
+      <div class="max-w-6xl mx-auto flex items-center justify-between gap-gutter-lg flex-wrap">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">restaurant</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Campus Bite</span>
+            <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Oakridge Dining</span>
+          </div>
+        </div>
+
+        <!-- Primary View Switcher: Menu, My Orders, Tracking, Payment -->
+        <nav aria-label="Ordering sections" class="flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+          <button id="tab-menu" type="button" onclick="switchSection(&#39;menu&#39;)" class="px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="text-label-md">Menu</span>
+          </button>
+          <button id="tab-orders" type="button" onclick="switchSection(&#39;orders&#39;)" class="px-gutter-lg py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="text-label-md">My Orders</span>
+          </button>
+          <button id="tab-tracking" type="button" onclick="switchSection(&#39;tracking&#39;)" class="px-gutter-lg py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="text-label-md">Tracking</span>
+          </button>
+          <button id="tab-payment" type="button" onclick="switchSection(&#39;payment&#39;)" class="px-gutter-lg py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="text-label-md">Payment</span>
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="openAdminGate()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-md" class="text-label-md">Admin</span>
+          </button>
+          <a href="../user-profile/UserProfile.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">person</span>
+            <span data-design-text-token="label-md" class="text-label-md">Profile</span>
+          </a>
+          <a href="../campus-bite-login/CampusBiteLogin.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md" class="text-label-md">Sign out</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace: Left Content + Right Instant Bill -->
+    <main class="max-w-6xl w-full mx-auto px-gutter-xl py-gutter-xl grid grid-cols-1 lg:grid-cols-[1fr_380px] gap-gutter-xl items-start">
+
+      <!-- Left Column -->
+      <div class="flex flex-col gap-gutter-xl">
+
+        <!-- Active Discount & Thali Availability Banner -->
+        <section class="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-lg flex items-center justify-between gap-gutter-md flex-wrap">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <div class="flex flex-col">
+              <span id="menu-discount-title" data-design-text-token="title-sm" class="text-title-sm">15% Student Pass active</span>
+              <span data-design-text-token="body-sm" class="text-body-sm">Select any food below to see your instant discounted bill on the right</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-md shrink-0">
+            <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+              <span class="material-symbols-outlined text-body-md text-light-primary" aria-hidden="true">lunch_dining</span>
+              <span id="total-thali-left" data-design-text-token="label-md" class="text-label-md tabular-nums">40 thalis left</span>
+            </span>
+            <a href="../user-profile/UserProfile.html" data-design-text-token="label-md" class="text-label-md underline">View ID</a>
+          </div>
+        </section>
+
+        <!-- SECTION: MENU -->
+        <div id="panel-menu" class="flex flex-col gap-gutter-xl">
+          <!-- Heading, Search Bar & Category Filter Chips -->
+          <section class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Open on Campus</h1>
+              <!-- Search Bar -->
+              <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="relative flex items-center w-full sm:w-72">
+                <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-title-md text-light-on-surface-variant">search</span>
+                <input id="food-search-input" type="search" oninput="filterFoods(this.value)" placeholder="Search any thali, bowl, dosa, coffee..." aria-label="Search campus food" class="w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-gutter-lg py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+              <div id="category-chips" class="flex items-center gap-gutter-sm flex-wrap" role="group" aria-label="Kitchen categories">
+                <button id="chip-all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" onclick="setCategory(&#39;all&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">All kitchens (54)</span>
+                </button>
+                <button id="chip-thali" type="button" onclick="setCategory(&#39;thali&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Thalis (18)</span>
+                </button>
+                <button id="chip-truck" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" onclick="setCategory(&#39;truck&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Food trucks (12)</span>
+                </button>
+                <button id="chip-bowl" type="button" onclick="setCategory(&#39;bowl&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Grain bowls (12)</span>
+                </button>
+                <button id="chip-coffee" type="button" onclick="setCategory(&#39;coffee&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  <span data-design-text-token="label-md" class="text-label-md">Coffee &amp; Chai (12)</span>
+                </button>
+              </div>
+              <span id="visible-options-count" data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant tabular-nums">Showing 54 options</span>
+            </div>
+          </section>
+
+          <!-- Out of Stock Search State (shown when search query has no in-stock or catalog match) -->
+          <div id="empty-search-state" hidden class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-error-container text-light-on-error-container shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="out-of-stock-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Item unavailable</span>
+                <p id="out-of-stock-desc" data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Not available across campus kitchens right now.</p>
+              </div>
+            </div>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container text-label-md shrink-0">Out of stock</span>
+          </div>
+
+          <!-- Two-Column Food Grid with + / - Steppers & Thali Stock -->
+          <section id="food-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
+
+            <!-- Food Card 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3W0k4ohjBYI-aiT0hLRFolvmYMsHOtwdhjt9LN-k0EBCCduYc69frpPhxx0fs9O1ntGhLVFHlQjQY5WdB3yrDZ8A-4AKPFqONCU5oyA-ozsigwTQRwkAGRWoAQKFEsHXgMAHCYKZwzKyfkwgTcOJJIUrLphLK65M0Fluniz2n-b1Z4wQwv7eQ3KjcK-_VOi7LNfnD_SxYVSP4_GOBPvQ5hn1-Nv9loMOo_vUQLb5o2OCcDSc" alt="Al Pastor Street Tacos" class="w-full h-36 object-cover" data-stitch-original-src="803b2b1bb81e9ba4===../../images/food_tacos.jpg">
+                <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Al Pastor Tacos</h2>
+                    <span id="stock-tacos" data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-secondary text-label-md tabular-nums shrink-0">11 thalis left</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Quad Taco Truck · Ready in 8m</p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-baseline gap-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">₹170.00</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant line-through tabular-nums">₹200.00</span>
+                </div>
+                <div class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+                  <button type="button" onclick="updateQty(&#39;tacos&#39;, -1)" aria-label="Decrease Al Pastor Tacos" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                  </button>
+                  <span id="qty-tacos" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface w-5 text-center tabular-nums">1</span>
+                  <button id="add-tacos" type="button" onclick="updateQty(&#39;tacos&#39;, 1)" aria-label="Increase Al Pastor Tacos" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Food Card 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs" alt="Harvest Grain Bowl" class="w-full h-36 object-cover" data-stitch-original-src="119d6ef95eab8f54===../../images/food_grain_bowl.jpg">
+                <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Harvest Grain Bowl</h2>
+                    <span id="stock-bowl" data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-secondary text-label-md tabular-nums shrink-0">7 thalis left</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Union Kitchen · Ready in 10m</p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-baseline gap-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">₹204.00</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant line-through tabular-nums">₹240.00</span>
+                </div>
+                <div class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+                  <button type="button" onclick="updateQty(&#39;bowl&#39;, -1)" aria-label="Decrease Harvest Grain Bowl" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                  </button>
+                  <span id="qty-bowl" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface w-5 text-center tabular-nums">0</span>
+                  <button id="add-bowl" type="button" onclick="updateQty(&#39;bowl&#39;, 1)" aria-label="Increase Harvest Grain Bowl" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Food Card 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDIMaTuMM3beAKn5gF6oFSw4Wkve_btIhM_CHYOL3t1qRHaLYFb3WJZjNls2kI0I4dgiQYjl8VhpAEb8eccEbKs_L85pOVqAguJo2pmTLtyGzHf5uP2nID33FCGqPFnXnmJZBWFZWnuy87XKJZ0OWJPnt0y3HxVdFh4PSc0RnMvQtaj07xWexvNZwswEhb2dc5flsUrdF9jxK4wIY9utN16xTX0KIjMmP4su_7XS4uh5T-h1hgbziOAqMYrNg11Q9Qxuw" alt="Oat Latte and Croissant" class="w-full h-36 object-cover" data-stitch-original-src="c5c5d34a1911b765===../../images/food_espresso_croissant.jpg">
+                <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Latte &amp; Croissant</h2>
+                    <span id="stock-latte" data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-secondary text-label-md tabular-nums shrink-0">18 thalis left</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">BioSci Cart · Ready in 4m</p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-baseline gap-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">₹153.00</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant line-through tabular-nums">₹180.00</span>
+                </div>
+                <div class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+                  <button type="button" onclick="updateQty(&#39;latte&#39;, -1)" aria-label="Decrease Latte and Croissant" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                  </button>
+                  <span id="qty-latte" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface w-5 text-center tabular-nums">0</span>
+                  <button id="add-latte" type="button" onclick="updateQty(&#39;latte&#39;, 1)" aria-label="Increase Latte and Croissant" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Food Card 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrClzEEMQN4SYDoh7DCswZ7B94xkp22Coq3D0119OEJeCWf-AUPUQV27Nea8veXhbLIxdA6EWi5p17r-UogIuFaRWUce-_ZXWZjbI9Hwx8Q4fdxe3Wo2Wzv2IAaXyLHvdt_ReNlquy1bla22rXtmR6NTc1WG9ppEtyxvaWeLGh53urrHA0IkuwwkEzDemyPO-pmi2smWYWNG2DkQx-PfO0a9irVTzRWzONMywUdu3EiSrtK0o84" alt="Miso Ramen Bowl" class="w-full h-36 object-cover" data-stitch-original-src="a3b0c1a89df6ef20===../../images/food_ramen.jpg">
+                <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Miso Ramen Bowl</h2>
+                    <span id="stock-ramen" data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-error text-label-md tabular-nums shrink-0">4 thalis left</span>
+                  </div>
+                  <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">North Noodle Bar · Ready in 12m</p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg pb-gutter-lg pt-gutter-xs flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-baseline gap-gutter-xs">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">₹221.00</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant line-through tabular-nums">₹260.00</span>
+                </div>
+                <div class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+                  <button type="button" onclick="updateQty(&#39;ramen&#39;, -1)" aria-label="Decrease Miso Ramen Bowl" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                  </button>
+                  <span id="qty-ramen" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface w-5 text-center tabular-nums">0</span>
+                  <button id="add-ramen" type="button" onclick="updateQty(&#39;ramen&#39;, 1)" aria-label="Increase Miso Ramen Bowl" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+          </section>
+        </div>
+
+        <!-- SECTION: MY ORDERS -->
+        <section id="panel-orders" hidden class="flex flex-col gap-gutter-lg">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">My Orders</h1>
+          <div id="orders-list" class="flex flex-col gap-gutter-md">
+            <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+              </span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No orders yet</h2>
+              <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Add any food or thali from the menu to see it here with its price.</p>
+              <button type="button" onclick="switchSection(&#39;menu&#39;)" class="mt-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+                Browse all kitchens
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <!-- SECTION: ORDER TRACKING -->
+        <section id="panel-tracking" hidden class="flex flex-col gap-gutter-lg">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Live Order Tracking</h1>
+
+          <!-- Empty state before payment -->
+          <article id="tracking-empty" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_shipping</span>
+            </span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No confirmed order yet</h2>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Select any food or thali and complete payment in Your Bill to confirm and track your order.</p>
+            <button type="button" onclick="switchSection(&#39;menu&#39;)" class="mt-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+              Browse all kitchens
+            </button>
+          </article>
+
+          <!-- Confirmed order tracking card (shown after payment) -->
+          <article id="tracking-active" hidden class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+              <div class="flex flex-col gap-gutter-xs">
+                <span id="tracking-order-id" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary">Order #CB-4822</span>
+                <h2 id="tracking-kitchen-title" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Campus Bite Kitchen</h2>
+                <p id="tracking-order-summary" data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Paid ₹0.00</p>
+              </div>
+              <span id="tracking-status-pill" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md">
+                <span id="tracking-status-icon" class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span id="tracking-status-text">Confirmed</span>
+              </span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-md pt-gutter-sm">
+              <div id="track-step-confirmed" class="flex flex-col gap-gutter-xs p-gutter-md rounded-md bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-md" class="text-label-md">Confirmed</span>
+              </div>
+              <div id="track-step-preparing" class="flex flex-col gap-gutter-xs p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">skillet</span>
+                <span data-design-text-token="label-md" class="text-label-md">Preparing</span>
+              </div>
+              <div id="track-step-ready" class="flex flex-col gap-gutter-xs p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+                <span data-design-text-token="label-md" class="text-label-md">Ready for pickup</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- SECTION: PAYMENT OPTIONS -->
+        <section id="panel-payment" hidden class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Payment Methods</h1>
+            <div class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              <span data-design-text-token="label-md" class="text-label-md">Total payable:</span>
+              <span id="payment-live-amount" data-design-text-token="mono-md" class="font-mono text-mono-md font-bold tabular-nums">₹0.00</span>
+            </div>
+          </div>
+
+          <div id="payment-methods-list" class="flex flex-col gap-gutter-md">
+            <!-- UPI -->
+            <label id="pm-card-upi" onclick="selectPaymentMethod(&#39;UPI&#39;)" class="rounded-lg bg-light-surface-container-lowest border border-light-primary p-gutter-lg flex flex-col gap-gutter-md cursor-pointer transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <input type="radio" name="payment-method-tab" value="UPI" checked class="text-light-primary focus:ring-light-primary">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">UPI (GPay / PhonePe / Paytm)</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Instant UPI collect or QR approval</span>
+                  </div>
+                </div>
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md">Fastest</span>
+              </div>
+              <div id="pm-fields-upi" class="flex flex-col gap-gutter-xs pl-7">
+                <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Enter UPI ID</span>
+                <input id="upi-id-input" type="text" value="maya@oksbi" placeholder="yourname@okaxis or 9876543210@ybl" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+            </label>
+
+            <!-- Credit / Debit Card -->
+            <label id="pm-card-card" onclick="selectPaymentMethod(&#39;Card&#39;)" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md cursor-pointer transition-colors duration-state-change">
+              <div class="flex items-center justify-between gap-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <input type="radio" name="payment-method-tab" value="Card" class="text-light-primary focus:ring-light-primary">
+                  <div class="flex flex-col">
+                    <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">Credit / Debit Card</span>
+                    <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Visa, Mastercard, RuPay</span>
+                  </div>
+                </div>
+              </div>
+              <div id="pm-fields-card" hidden class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm pl-7">
+                <input id="card-num-input" type="text" placeholder="Card number (4242 •••• 4242)" class="sm:col-span-3 rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <input id="card-exp-input" type="text" placeholder="MM / YY" class="sm:col-span-2 rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <input id="card-cvv-input" type="password" placeholder="CVV" class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </div>
+            </label>
+
+            <!-- Campus Wallet -->
+            <label id="pm-card-wallet" onclick="selectPaymentMethod(&#39;Campus Wallet&#39;)" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between cursor-pointer transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-md">
+                <input type="radio" name="payment-method-tab" value="Campus Wallet" class="text-light-primary focus:ring-light-primary">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">Campus Wallet</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Available Balance: ₹1,420.00</span>
+                </div>
+              </div>
+            </label>
+
+            <!-- Oakridge Campus Debit -->
+            <label id="pm-card-campus" onclick="selectPaymentMethod(&#39;Campus Card&#39;)" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between cursor-pointer transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-md">
+                <input type="radio" name="payment-method-tab" value="Campus Card" class="text-light-primary focus:ring-light-primary">
+                <div class="flex flex-col">
+                  <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">Oakridge Campus Debit</span>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Linked to ID: STU-20489</span>
+                </div>
+              </div>
+            </label>
+          </div>
+
+          <button id="confirm-payment-btn" type="button" onclick="confirmPayment()" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+            <span id="confirm-payment-label" data-design-text-token="label-lg" class="text-label-lg">Select items on Menu to pay</span>
+          </button>
+        </section>
+
+      </div>
+
+      <!-- Right Column: Instant Bill & Discount Summary -->
+      <aside aria-label="Order bill and discount summary" class="lg:sticky lg:top-24 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Your Bill</h2>
+            <span id="bill-item-count" data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">0 items selected</span>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+            <span id="bill-discount-pill" data-design-text-token="label-md" class="text-label-md">15% Off</span>
+          </span>
+        </div>
+
+        <!-- Selected Items List -->
+        <div id="bill-items-list" class="flex flex-col gap-gutter-md">
+          <p class="text-body-md text-light-on-surface-variant">Select any food item on the left to calculate your bill and discount.</p>
+        </div>
+
+        <!-- Totals & Discount Breakdown -->
+        <div class="border-t border-light-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Subtotal</span>
+            <span id="bill-subtotal" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹0.00</span>
+          </div>
+          <div class="flex items-center justify-between text-light-secondary">
+            <span id="bill-discount-label" data-design-text-token="body-md" class="text-body-md">Student Pass Discount (15%)</span>
+            <span id="bill-discount-amount" data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">-₹0.00</span>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-light-outline-variant">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Total to Pay</span>
+            <span id="bill-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary tabular-nums">₹0.00</span>
+          </div>
+        </div>
+
+        <!-- Quick Payment Option -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Payment method</span>
+          <select id="bill-payment-select" onchange="selectPaymentMethod(this.value)" class="w-full rounded-md bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+            <option value="Card">Credit / Debit Card</option>
+            <option value="Campus Wallet">Campus Wallet (₹1,420.00)</option>
+            <option value="Campus Card">Campus Card (STU-20489)</option>
+          </select>
+        </label>
+
+        <!-- Primary Pay CTA -->
+        <button id="pay-btn" type="button" onclick="goToPayment()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+          <span id="pay-btn-label" data-design-text-token="label-lg" class="text-label-lg">Select an item to order</span>
+        </button>
+      </aside>
+
+    </main>
+
+  </div>
+
+  <script data-stitch-original-script="119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||a3b0c1a89df6ef20===../../images/food_ramen.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||803b2b1bb81e9ba4===../../images/food_tacos.jpg|||a3b0c1a89df6ef20===../../images/food_ramen.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||803b2b1bb81e9ba4===../../images/food_tacos.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||803b2b1bb81e9ba4===../../images/food_tacos.jpg|||803b2b1bb81e9ba4===../../images/food_tacos.jpg|||803b2b1bb81e9ba4===../../images/food_tacos.jpg|||803b2b1bb81e9ba4===../../images/food_tacos.jpg|||803b2b1bb81e9ba4===../../images/food_tacos.jpg|||a3b0c1a89df6ef20===../../images/food_ramen.jpg|||a3b0c1a89df6ef20===../../images/food_ramen.jpg|||803b2b1bb81e9ba4===../../images/food_tacos.jpg|||803b2b1bb81e9ba4===../../images/food_tacos.jpg|||803b2b1bb81e9ba4===../../images/food_tacos.jpg|||c5c5d34a1911b765===../../images/food_espresso_croissant.jpg|||a3b0c1a89df6ef20===../../images/food_ramen.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||a3b0c1a89df6ef20===../../images/food_ramen.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||a3b0c1a89df6ef20===../../images/food_ramen.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||a3b0c1a89df6ef20===../../images/food_ramen.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||a3b0c1a89df6ef20===../../images/food_ramen.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||119d6ef95eab8f54===../../images/food_grain_bowl.jpg|||c5c5d34a1911b765===../../images/food_espresso_croissant.jpg|||c5c5d34a1911b765===../../images/food_espresso_croissant.jpg|||c5c5d34a1911b765===../../images/food_espresso_croissant.jpg|||c5c5d34a1911b765===../../images/food_espresso_croissant.jpg|||c5c5d34a1911b765===../../images/food_espresso_croissant.jpg|||c5c5d34a1911b765===../../images/food_espresso_croissant.jpg|||c5c5d34a1911b765===../../images/food_espresso_croissant.jpg|||c5c5d34a1911b765===../../images/food_espresso_croissant.jpg|||c5c5d34a1911b765===../../images/food_espresso_croissant.jpg|||c5c5d34a1911b765===../../images/food_espresso_croissant.jpg|||c5c5d34a1911b765===../../images/food_espresso_croissant.jpg|||c5c5d34a1911b765===../../images/food_espresso_croissant.jpg">
+    const catalogList = [
+      // Thalis (18)
+      { id: 'maharaja-thali', category: 'thali', name: 'Campus Maharaja Thali', kitchen: 'Annapurna Mess', prep: '10m', price: 180, stock: 14, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'mini-veg-thali', category: 'thali', name: 'Mini Veg Thali', kitchen: 'Annapurna Mess', prep: '6m', price: 110, stock: 22, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'punjabi-paneer-thali', category: 'thali', name: 'Punjabi Paneer Thali', kitchen: 'North Block Kitchen', prep: '12m', price: 190, stock: 9, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'south-indian-thali', category: 'thali', name: 'South Indian Banana Leaf Thali', kitchen: 'Dakshin Canteen', prep: '9m', price: 160, stock: 11, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'bengali-fish-thali', category: 'thali', name: 'Bengali Machher Jhol Thali', kitchen: 'East Wing Kitchen', prep: '14m', price: 210, stock: 6, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrClzEEMQN4SYDoh7DCswZ7B94xkp22Coq3D0119OEJeCWf-AUPUQV27Nea8veXhbLIxdA6EWi5p17r-UogIuFaRWUce-_ZXWZjbI9Hwx8Q4fdxe3Wo2Wzv2IAaXyLHvdt_ReNlquy1bla22rXtmR6NTc1WG9ppEtyxvaWeLGh53urrHA0IkuwwkEzDemyPO-pmi2smWYWNG2DkQx-PfO0a9irVTzRWzONMywUdu3EiSrtK0o84' },
+      { id: 'gujarati-thali', category: 'thali', name: 'Homestyle Gujarati Thali', kitchen: 'Union Kitchen', prep: '10m', price: 150, stock: 15, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'rajasthani-dal-baati', category: 'thali', name: 'Rajasthani Dal Baati Thali', kitchen: 'Heritage Mess', prep: '15m', price: 220, stock: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs', qty: 0 },
+      { id: 'rajma-chawal-thali', category: 'thali', name: 'Rajma Chawal Combo Thali', kitchen: 'Hostel 4 Canteen', prep: '7m', price: 120, stock: 18, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'chole-bhature-thali', category: 'thali', name: 'Chole Bhature Platter', kitchen: 'North Block Kitchen', prep: '8m', price: 130, stock: 12, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3W0k4ohjBYI-aiT0hLRFolvmYMsHOtwdhjt9LN-k0EBCCduYc69frpPhxx0fs9O1ntGhLVFHlQjQY5WdB3yrDZ8A-4AKPFqONCU5oyA-ozsigwTQRwkAGRWoAQKFEsHXgMAHCYKZwzKyfkwgTcOJJIUrLphLK65M0Fluniz2n-b1Z4wQwv7eQ3KjcK-_VOi7LNfnD_SxYVSP4_GOBPvQ5hn1-Nv9loMOo_vUQLb5o2OCcDSc' },
+      { id: 'egg-curry-thali', category: 'thali', name: 'Homestyle Egg Curry Thali', kitchen: 'Hostel 2 Mess', prep: '11m', price: 155, stock: 8, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrClzEEMQN4SYDoh7DCswZ7B94xkp22Coq3D0119OEJeCWf-AUPUQV27Nea8veXhbLIxdA6EWi5p17r-UogIuFaRWUce-_ZXWZjbI9Hwx8Q4fdxe3Wo2Wzv2IAaXyLHvdt_ReNlquy1bla22rXtmR6NTc1WG9ppEtyxvaWeLGh53urrHA0IkuwwkEzDemyPO-pmi2smWYWNG2DkQx-PfO0a9irVTzRWzONMywUdu3EiSrtK0o84' },
+      { id: 'butter-chicken-thali', category: 'thali', name: 'Butter Chicken & Naan Thali', kitchen: 'Faculty Lounge Kitchen', prep: '13m', price: 240, stock: 5, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'masala-dosa-platter', category: 'thali', name: 'Mysore Masala Dosa Platter', kitchen: 'Dakshin Canteen', prep: '7m', price: 115, stock: 19, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3W0k4ohjBYI-aiT0hLRFolvmYMsHOtwdhjt9LN-k0EBCCduYc69frpPhxx0fs9O1ntGhLVFHlQjQY5WdB3yrDZ8A-4AKPFqONCU5oyA-ozsigwTQRwkAGRWoAQKFEsHXgMAHCYKZwzKyfkwgTcOJJIUrLphLK65M0Fluniz2n-b1Z4wQwv7eQ3KjcK-_VOi7LNfnD_SxYVSP4_GOBPvQ5hn1-Nv9loMOo_vUQLb5o2OCcDSc' },
+      { id: 'idli-vada-sambar', category: 'thali', name: 'Idli Vada Sambar Thali', kitchen: 'Dakshin Canteen', prep: '5m', price: 90, stock: 24, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'hyderabadi-biryani-thali', category: 'thali', name: 'Hyderabadi Dum Biryani Thali', kitchen: 'Deccan Spice', prep: '12m', price: 230, stock: 7, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'veg-pulao-raita-thali', category: 'thali', name: 'Kashmiri Pulao & Raita Thali', kitchen: 'Annapurna Mess', prep: '9m', price: 140, stock: 10, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'kadhi-pakora-thali', category: 'thali', name: 'Punjabi Kadhi Pakora Thali', kitchen: 'Hostel 4 Canteen', prep: '8m', price: 125, stock: 0, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'palak-paneer-thali', category: 'thali', name: 'Palak Paneer & Roti Thali', kitchen: 'Union Kitchen', prep: '10m', price: 175, stock: 13, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'jain-special-thali', category: 'thali', name: 'Sattvic Jain Special Thali', kitchen: 'Annapurna Mess', prep: '10m', price: 165, stock: 9, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+
+      // Food trucks (12)
+      { id: 'tacos', category: 'truck', name: 'Al Pastor Tacos', kitchen: 'Quad Taco Truck', prep: '8m', price: 200, stock: 12, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3W0k4ohjBYI-aiT0hLRFolvmYMsHOtwdhjt9LN-k0EBCCduYc69frpPhxx0fs9O1ntGhLVFHlQjQY5WdB3yrDZ8A-4AKPFqONCU5oyA-ozsigwTQRwkAGRWoAQKFEsHXgMAHCYKZwzKyfkwgTcOJJIUrLphLK65M0Fluniz2n-b1Z4wQwv7eQ3KjcK-_VOi7LNfnD_SxYVSP4_GOBPvQ5hn1-Nv9loMOo_vUQLb5o2OCcDSc' },
+      { id: 'paneer-tikka-wrap', category: 'truck', name: 'Paneer Tikka Kathi Roll', kitchen: 'Roll Express Truck', prep: '7m', price: 140, stock: 16, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3W0k4ohjBYI-aiT0hLRFolvmYMsHOtwdhjt9LN-k0EBCCduYc69frpPhxx0fs9O1ntGhLVFHlQjQY5WdB3yrDZ8A-4AKPFqONCU5oyA-ozsigwTQRwkAGRWoAQKFEsHXgMAHCYKZwzKyfkwgTcOJJIUrLphLK65M0Fluniz2n-b1Z4wQwv7eQ3KjcK-_VOi7LNfnD_SxYVSP4_GOBPvQ5hn1-Nv9loMOo_vUQLb5o2OCcDSc' },
+      { id: 'chicken-seekh-roll', category: 'truck', name: 'Double Egg Chicken Roll', kitchen: 'Roll Express Truck', prep: '9m', price: 165, stock: 11, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3W0k4ohjBYI-aiT0hLRFolvmYMsHOtwdhjt9LN-k0EBCCduYc69frpPhxx0fs9O1ntGhLVFHlQjQY5WdB3yrDZ8A-4AKPFqONCU5oyA-ozsigwTQRwkAGRWoAQKFEsHXgMAHCYKZwzKyfkwgTcOJJIUrLphLK65M0Fluniz2n-b1Z4wQwv7eQ3KjcK-_VOi7LNfnD_SxYVSP4_GOBPvQ5hn1-Nv9loMOo_vUQLb5o2OCcDSc' },
+      { id: 'peri-peri-fries', category: 'truck', name: 'Loaded Peri-Peri Fries', kitchen: 'Midnight Bites Van', prep: '6m', price: 110, stock: 20, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3W0k4ohjBYI-aiT0hLRFolvmYMsHOtwdhjt9LN-k0EBCCduYc69frpPhxx0fs9O1ntGhLVFHlQjQY5WdB3yrDZ8A-4AKPFqONCU5oyA-ozsigwTQRwkAGRWoAQKFEsHXgMAHCYKZwzKyfkwgTcOJJIUrLphLK65M0Fluniz2n-b1Z4wQwv7eQ3KjcK-_VOi7LNfnD_SxYVSP4_GOBPvQ5hn1-Nv9loMOo_vUQLb5o2OCcDSc' },
+      { id: 'crispy-falafel-pita', category: 'truck', name: 'Crispy Falafel Pita Pocket', kitchen: 'Quad Taco Truck', prep: '8m', price: 150, stock: 7, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3W0k4ohjBYI-aiT0hLRFolvmYMsHOtwdhjt9LN-k0EBCCduYc69frpPhxx0fs9O1ntGhLVFHlQjQY5WdB3yrDZ8A-4AKPFqONCU5oyA-ozsigwTQRwkAGRWoAQKFEsHXgMAHCYKZwzKyfkwgTcOJJIUrLphLK65M0Fluniz2n-b1Z4wQwv7eQ3KjcK-_VOi7LNfnD_SxYVSP4_GOBPvQ5hn1-Nv9loMOo_vUQLb5o2OCcDSc' },
+      { id: 'veg-momos-steamed', category: 'truck', name: 'Darjeeling Veg Momos (8 pcs)', kitchen: 'Himalayan Cart', prep: '6m', price: 95, stock: 25, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrClzEEMQN4SYDoh7DCswZ7B94xkp22Coq3D0119OEJeCWf-AUPUQV27Nea8veXhbLIxdA6EWi5p17r-UogIuFaRWUce-_ZXWZjbI9Hwx8Q4fdxe3Wo2Wzv2IAaXyLHvdt_ReNlquy1bla22rXtmR6NTc1WG9ppEtyxvaWeLGh53urrHA0IkuwwkEzDemyPO-pmi2smWYWNG2DkQx-PfO0a9irVTzRWzONMywUdu3EiSrtK0o84' },
+      { id: 'tandoori-momos', category: 'truck', name: 'Tandoori Masala Momos', kitchen: 'Himalayan Cart', prep: '10m', price: 135, stock: 0, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrClzEEMQN4SYDoh7DCswZ7B94xkp22Coq3D0119OEJeCWf-AUPUQV27Nea8veXhbLIxdA6EWi5p17r-UogIuFaRWUce-_ZXWZjbI9Hwx8Q4fdxe3Wo2Wzv2IAaXyLHvdt_ReNlquy1bla22rXtmR6NTc1WG9ppEtyxvaWeLGh53urrHA0IkuwwkEzDemyPO-pmi2smWYWNG2DkQx-PfO0a9irVTzRWzONMywUdu3EiSrtK0o84' },
+      { id: 'pav-bhaji-slider', category: 'truck', name: 'Mumbai Butter Pav Bhaji', kitchen: 'Chaupati Truck', prep: '7m', price: 120, stock: 14, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3W0k4ohjBYI-aiT0hLRFolvmYMsHOtwdhjt9LN-k0EBCCduYc69frpPhxx0fs9O1ntGhLVFHlQjQY5WdB3yrDZ8A-4AKPFqONCU5oyA-ozsigwTQRwkAGRWoAQKFEsHXgMAHCYKZwzKyfkwgTcOJJIUrLphLK65M0Fluniz2n-b1Z4wQwv7eQ3KjcK-_VOi7LNfnD_SxYVSP4_GOBPvQ5hn1-Nv9loMOo_vUQLb5o2OCcDSc' },
+      { id: 'vada-pav-duo', category: 'truck', name: 'Classic Vada Pav Duo', kitchen: 'Chaupati Truck', prep: '4m', price: 70, stock: 30, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3W0k4ohjBYI-aiT0hLRFolvmYMsHOtwdhjt9LN-k0EBCCduYc69frpPhxx0fs9O1ntGhLVFHlQjQY5WdB3yrDZ8A-4AKPFqONCU5oyA-ozsigwTQRwkAGRWoAQKFEsHXgMAHCYKZwzKyfkwgTcOJJIUrLphLK65M0Fluniz2n-b1Z4wQwv7eQ3KjcK-_VOi7LNfnD_SxYVSP4_GOBPvQ5hn1-Nv9loMOo_vUQLb5o2OCcDSc' },
+      { id: 'mexican-quesadilla', category: 'truck', name: 'Chipotle Bean Quesadilla', kitchen: 'Quad Taco Truck', prep: '9m', price: 175, stock: 8, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3W0k4ohjBYI-aiT0hLRFolvmYMsHOtwdhjt9LN-k0EBCCduYc69frpPhxx0fs9O1ntGhLVFHlQjQY5WdB3yrDZ8A-4AKPFqONCU5oyA-ozsigwTQRwkAGRWoAQKFEsHXgMAHCYKZwzKyfkwgTcOJJIUrLphLK65M0Fluniz2n-b1Z4wQwv7eQ3KjcK-_VOi7LNfnD_SxYVSP4_GOBPvQ5hn1-Nv9loMOo_vUQLb5o2OCcDSc' },
+      { id: 'bun-maska-omelette', category: 'truck', name: 'Masala Omelette Bun Maska', kitchen: 'Midnight Bites Van', prep: '5m', price: 85, stock: 15, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMaTuMM3beAKn5gF6oFSw4Wkve_btIhM_CHYOL3t1qRHaLYFb3WJZjNls2kI0I4dgiQYjl8VhpAEb8eccEbKs_L85pOVqAguJo2pmTLtyGzHf5uP2nID33FCGqPFnXnmJZBWFZWnuy87XKJZ0OWJPnt0y3HxVdFh4PSc0RnMvQtaj07xWexvNZwswEhb2dc5flsUrdF9jxK4wIY9utN16xTX0KIjMmP4su_7XS4uh5T-h1hgbziOAqMYrNg11Q9Qxuw' },
+      { id: 'schezwan-noodle-box', category: 'truck', name: 'Street Wok Schezwan Box', kitchen: 'Wok On Wheels', prep: '8m', price: 145, stock: 10, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrClzEEMQN4SYDoh7DCswZ7B94xkp22Coq3D0119OEJeCWf-AUPUQV27Nea8veXhbLIxdA6EWi5p17r-UogIuFaRWUce-_ZXWZjbI9Hwx8Q4fdxe3Wo2Wzv2IAaXyLHvdt_ReNlquy1bla22rXtmR6NTc1WG9ppEtyxvaWeLGh53urrHA0IkuwwkEzDemyPO-pmi2smWYWNG2DkQx-PfO0a9irVTzRWzONMywUdu3EiSrtK0o84' },
+
+      // Grain bowls (12)
+      { id: 'bowl', category: 'bowl', name: 'Harvest Grain Bowl', kitchen: 'Union Kitchen', prep: '10m', price: 240, stock: 7, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'ramen', category: 'bowl', name: 'Miso Ramen Bowl', kitchen: 'East Wing Noodle Bar', prep: '12m', price: 260, stock: 4, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrClzEEMQN4SYDoh7DCswZ7B94xkp22Coq3D0119OEJeCWf-AUPUQV27Nea8veXhbLIxdA6EWi5p17r-UogIuFaRWUce-_ZXWZjbI9Hwx8Q4fdxe3Wo2Wzv2IAaXyLHvdt_ReNlquy1bla22rXtmR6NTc1WG9ppEtyxvaWeLGh53urrHA0IkuwwkEzDemyPO-pmi2smWYWNG2DkQx-PfO0a9irVTzRWzONMywUdu3EiSrtK0o84' },
+      { id: 'tandoori-quinoa-bowl', category: 'bowl', name: 'Tandoori Paneer Quinoa Bowl', kitchen: 'Green Leaf Studio', prep: '9m', price: 225, stock: 12, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'rajma-brown-rice-bowl', category: 'bowl', name: 'Rajma & Brown Rice Power Bowl', kitchen: 'Union Kitchen', prep: '8m', price: 160, stock: 17, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'teriyaki-tofu-bowl', category: 'bowl', name: 'Sesame Teriyaki Tofu Bowl', kitchen: 'East Wing Noodle Bar', prep: '10m', price: 215, stock: 9, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrClzEEMQN4SYDoh7DCswZ7B94xkp22Coq3D0119OEJeCWf-AUPUQV27Nea8veXhbLIxdA6EWi5p17r-UogIuFaRWUce-_ZXWZjbI9Hwx8Q4fdxe3Wo2Wzv2IAaXyLHvdt_ReNlquy1bla22rXtmR6NTc1WG9ppEtyxvaWeLGh53urrHA0IkuwwkEzDemyPO-pmi2smWYWNG2DkQx-PfO0a9irVTzRWzONMywUdu3EiSrtK0o84' },
+      { id: 'khichdi-ghee-bowl', category: 'bowl', name: 'Dal Khichdi & Desi Ghee Bowl', kitchen: 'Annapurna Mess', prep: '7m', price: 130, stock: 21, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'spicy-chicken-ramen', category: 'bowl', name: 'Spicy Chili Chicken Ramen', kitchen: 'East Wing Noodle Bar', prep: '12m', price: 275, stock: 6, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrClzEEMQN4SYDoh7DCswZ7B94xkp22Coq3D0119OEJeCWf-AUPUQV27Nea8veXhbLIxdA6EWi5p17r-UogIuFaRWUce-_ZXWZjbI9Hwx8Q4fdxe3Wo2Wzv2IAaXyLHvdt_ReNlquy1bla22rXtmR6NTc1WG9ppEtyxvaWeLGh53urrHA0IkuwwkEzDemyPO-pmi2smWYWNG2DkQx-PfO0a9irVTzRWzONMywUdu3EiSrtK0o84' },
+      { id: 'mediterranean-chickpea', category: 'bowl', name: 'Hummus & Roasted Chickpea Bowl', kitchen: 'Green Leaf Studio', prep: '8m', price: 195, stock: 0, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'curd-rice-tadka-bowl', category: 'bowl', name: 'Tempered Curd Rice Bowl', kitchen: 'Dakshin Canteen', prep: '5m', price: 105, stock: 18, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'thai-green-curry-bowl', category: 'bowl', name: 'Thai Green Curry & Jasmine Bowl', kitchen: 'East Wing Noodle Bar', prep: '11m', price: 250, stock: 8, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrClzEEMQN4SYDoh7DCswZ7B94xkp22Coq3D0119OEJeCWf-AUPUQV27Nea8veXhbLIxdA6EWi5p17r-UogIuFaRWUce-_ZXWZjbI9Hwx8Q4fdxe3Wo2Wzv2IAaXyLHvdt_ReNlquy1bla22rXtmR6NTc1WG9ppEtyxvaWeLGh53urrHA0IkuwwkEzDemyPO-pmi2smWYWNG2DkQx-PfO0a9irVTzRWzONMywUdu3EiSrtK0o84' },
+      { id: 'sprouts-millet-bowl', category: 'bowl', name: 'Foxtail Millet & Sprouts Bowl', kitchen: 'Green Leaf Studio', prep: '6m', price: 145, stock: 14, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+      { id: 'peri-peri-chicken-bowl', category: 'bowl', name: 'Grilled Peri-Peri Rice Bowl', kitchen: 'Union Kitchen', prep: '11m', price: 235, stock: 10, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDkgs8RlFTcjKzHbVyaC6bz7MnPlveNhJoxUUvXcgWcBvOTBff2vyrYNGY55KgzNuozKRrFvyDOjJL9Dre07q4XxohBH968jqTTHQ7HTskkY-1GxDrUpzrd52hSbS1JXjyV1b9vDpJ-lFugcl4TbgjYWDF_XJDtA3CYQ6DgwXbjBotdCUPeAmujjPqnvteJlrK3lYXfclKpWXSHJy8sgcIDhqb1zg9YDvnkQ_2dhsk48UXnnQEpMU5qUQs' },
+
+      // Coffee & Chai (12)
+      { id: 'latte', category: 'coffee', name: 'Latte & Croissant', kitchen: 'Library Cafe', prep: '5m', price: 180, stock: 18, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMaTuMM3beAKn5gF6oFSw4Wkve_btIhM_CHYOL3t1qRHaLYFb3WJZjNls2kI0I4dgiQYjl8VhpAEb8eccEbKs_L85pOVqAguJo2pmTLtyGzHf5uP2nID33FCGqPFnXnmJZBWFZWnuy87XKJZ0OWJPnt0y3HxVdFh4PSc0RnMvQtaj07xWexvNZwswEhb2dc5flsUrdF9jxK4wIY9utN16xTX0KIjMmP4su_7XS4uh5T-h1hgbziOAqMYrNg11Q9Qxuw' },
+      { id: 'kulhad-masala-chai', category: 'coffee', name: 'Kulhad Adrak Masala Chai', kitchen: 'Tapri Corner', prep: '3m', price: 40, stock: 45, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMaTuMM3beAKn5gF6oFSw4Wkve_btIhM_CHYOL3t1qRHaLYFb3WJZjNls2kI0I4dgiQYjl8VhpAEb8eccEbKs_L85pOVqAguJo2pmTLtyGzHf5uP2nID33FCGqPFnXnmJZBWFZWnuy87XKJZ0OWJPnt0y3HxVdFh4PSc0RnMvQtaj07xWexvNZwswEhb2dc5flsUrdF9jxK4wIY9utN16xTX0KIjMmP4su_7XS4uh5T-h1hgbziOAqMYrNg11Q9Qxuw' },
+      { id: 'madras-filter-coffee', category: 'coffee', name: 'Madras Brass Filter Coffee', kitchen: 'Dakshin Canteen', prep: '4m', price: 65, stock: 28, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMaTuMM3beAKn5gF6oFSw4Wkve_btIhM_CHYOL3t1qRHaLYFb3WJZjNls2kI0I4dgiQYjl8VhpAEb8eccEbKs_L85pOVqAguJo2pmTLtyGzHf5uP2nID33FCGqPFnXnmJZBWFZWnuy87XKJZ0OWJPnt0y3HxVdFh4PSc0RnMvQtaj07xWexvNZwswEhb2dc5flsUrdF9jxK4wIY9utN16xTX0KIjMmP4su_7XS4uh5T-h1hgbziOAqMYrNg11Q9Qxuw' },
+      { id: 'iced-vietnamese-coffee', category: 'coffee', name: 'Iced Vietnamese Cold Brew', kitchen: 'Library Cafe', prep: '4m', price: 145, stock: 14, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMaTuMM3beAKn5gF6oFSw4Wkve_btIhM_CHYOL3t1qRHaLYFb3WJZjNls2kI0I4dgiQYjl8VhpAEb8eccEbKs_L85pOVqAguJo2pmTLtyGzHf5uP2nID33FCGqPFnXnmJZBWFZWnuy87XKJZ0OWJPnt0y3HxVdFh4PSc0RnMvQtaj07xWexvNZwswEhb2dc5flsUrdF9jxK4wIY9utN16xTX0KIjMmP4su_7XS4uh5T-h1hgbziOAqMYrNg11Q9Qxuw' },
+      { id: 'hazelnut-cappuccino', category: 'coffee', name: 'Roasted Hazelnut Cappuccino', kitchen: 'Library Cafe', prep: '5m', price: 155, stock: 11, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMaTuMM3beAKn5gF6oFSw4Wkve_btIhM_CHYOL3t1qRHaLYFb3WJZjNls2kI0I4dgiQYjl8VhpAEb8eccEbKs_L85pOVqAguJo2pmTLtyGzHf5uP2nID33FCGqPFnXnmJZBWFZWnuy87XKJZ0OWJPnt0y3HxVdFh4PSc0RnMvQtaj07xWexvNZwswEhb2dc5flsUrdF9jxK4wIY9utN16xTX0KIjMmP4su_7XS4uh5T-h1hgbziOAqMYrNg11Q9Qxuw' },
+      { id: 'mango-lassi', category: 'coffee', name: 'Alphonso Mango Lassi', kitchen: 'North Block Kitchen', prep: '4m', price: 95, stock: 16, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMaTuMM3beAKn5gF6oFSw4Wkve_btIhM_CHYOL3t1qRHaLYFb3WJZjNls2kI0I4dgiQYjl8VhpAEb8eccEbKs_L85pOVqAguJo2pmTLtyGzHf5uP2nID33FCGqPFnXnmJZBWFZWnuy87XKJZ0OWJPnt0y3HxVdFh4PSc0RnMvQtaj07xWexvNZwswEhb2dc5flsUrdF9jxK4wIY9utN16xTX0KIjMmP4su_7XS4uh5T-h1hgbziOAqMYrNg11Q9Qxuw' },
+      { id: 'kesar-badam-milk', category: 'coffee', name: 'Warm Kesar Badam Milk', kitchen: 'Tapri Corner', prep: '4m', price: 80, stock: 12, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMaTuMM3beAKn5gF6oFSw4Wkve_btIhM_CHYOL3t1qRHaLYFb3WJZjNls2kI0I4dgiQYjl8VhpAEb8eccEbKs_L85pOVqAguJo2pmTLtyGzHf5uP2nID33FCGqPFnXnmJZBWFZWnuy87XKJZ0OWJPnt0y3HxVdFh4PSc0RnMvQtaj07xWexvNZwswEhb2dc5flsUrdF9jxK4wIY9utN16xTX0KIjMmP4su_7XS4uh5T-h1hgbziOAqMYrNg11Q9Qxuw' },
+      { id: 'cold-coffee-icecream', category: 'coffee', name: 'Campus Thick Cold Coffee', kitchen: 'Midnight Bites Van', prep: '5m', price: 120, stock: 20, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMaTuMM3beAKn5gF6oFSw4Wkve_btIhM_CHYOL3t1qRHaLYFb3WJZjNls2kI0I4dgiQYjl8VhpAEb8eccEbKs_L85pOVqAguJo2pmTLtyGzHf5uP2nID33FCGqPFnXnmJZBWFZWnuy87XKJZ0OWJPnt0y3HxVdFh4PSc0RnMvQtaj07xWexvNZwswEhb2dc5flsUrdF9jxK4wIY9utN16xTX0KIjMmP4su_7XS4uh5T-h1hgbziOAqMYrNg11Q9Qxuw' },
+      { id: 'matcha-oat-latte', category: 'coffee', name: 'Iced Matcha Oat Latte', kitchen: 'Library Cafe', prep: '5m', price: 190, stock: 0, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMaTuMM3beAKn5gF6oFSw4Wkve_btIhM_CHYOL3t1qRHaLYFb3WJZjNls2kI0I4dgiQYjl8VhpAEb8eccEbKs_L85pOVqAguJo2pmTLtyGzHf5uP2nID33FCGqPFnXnmJZBWFZWnuy87XKJZ0OWJPnt0y3HxVdFh4PSc0RnMvQtaj07xWexvNZwswEhb2dc5flsUrdF9jxK4wIY9utN16xTX0KIjMmP4su_7XS4uh5T-h1hgbziOAqMYrNg11Q9Qxuw' },
+      { id: 'nimbu-mint-shikanji', category: 'coffee', name: 'Masala Nimbu Shikanji', kitchen: 'Tapri Corner', prep: '3m', price: 55, stock: 32, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMaTuMM3beAKn5gF6oFSw4Wkve_btIhM_CHYOL3t1qRHaLYFb3WJZjNls2kI0I4dgiQYjl8VhpAEb8eccEbKs_L85pOVqAguJo2pmTLtyGzHf5uP2nID33FCGqPFnXnmJZBWFZWnuy87XKJZ0OWJPnt0y3HxVdFh4PSc0RnMvQtaj07xWexvNZwswEhb2dc5flsUrdF9jxK4wIY9utN16xTX0KIjMmP4su_7XS4uh5T-h1hgbziOAqMYrNg11Q9Qxuw' },
+      { id: 'hot-chocolate-brownie', category: 'coffee', name: 'Belgian Hot Chocolate & Brownie', kitchen: 'Library Cafe', prep: '6m', price: 195, stock: 9, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMaTuMM3beAKn5gF6oFSw4Wkve_btIhM_CHYOL3t1qRHaLYFb3WJZjNls2kI0I4dgiQYjl8VhpAEb8eccEbKs_L85pOVqAguJo2pmTLtyGzHf5uP2nID33FCGqPFnXnmJZBWFZWnuy87XKJZ0OWJPnt0y3HxVdFh4PSc0RnMvQtaj07xWexvNZwswEhb2dc5flsUrdF9jxK4wIY9utN16xTX0KIjMmP4su_7XS4uh5T-h1hgbziOAqMYrNg11Q9Qxuw' },
+      { id: 'butter-croissant-espresso', category: 'coffee', name: 'Double Espresso & Butter Croissant', kitchen: 'Library Cafe', prep: '4m', price: 170, stock: 13, qty: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDIMaTuMM3beAKn5gF6oFSw4Wkve_btIhM_CHYOL3t1qRHaLYFb3WJZjNls2kI0I4dgiQYjl8VhpAEb8eccEbKs_L85pOVqAguJo2pmTLtyGzHf5uP2nID33FCGqPFnXnmJZBWFZWnuy87XKJZ0OWJPnt0y3HxVdFh4PSc0RnMvQtaj07xWexvNZwswEhb2dc5flsUrdF9jxK4wIY9utN16xTX0KIjMmP4su_7XS4uh5T-h1hgbziOAqMYrNg11Q9Qxuw' },
+    ];
+
+    const catalog = {};
+    catalogList.forEach((item) => {
+      catalog[item.id] = item;
+    });
+
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let discountRate = 0.15;
+    let roleName = 'Student Pass';
+    try {
+      const savedRole = localStorage.getItem('campus_bite_role');
+      const isVerified = localStorage.getItem('campus_bite_verified');
+      if (savedRole === 'others' || isVerified === 'false') {
+        discountRate = 0;
+        roleName = 'Personal Gmail';
+      } else if (savedRole === 'faculty') {
+        discountRate = 0.20;
+        roleName = 'Faculty Perk';
+      }
+    } catch (err) {}
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      ['all', 'thali', 'truck', 'bowl', 'coffee'].forEach((id) => {
+        const chip = document.getElementById('chip-' + id);
+        if (!chip) return;
+        const isActive = id === cat;
+        chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        chip.className = isActive
+          ? 'inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change'
+          : 'inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change';
+      });
+      renderFoodGrid();
+    }
+
+    function filterFoods(query) {
+      searchQuery = (query || '').trim().toLowerCase();
+      renderFoodGrid();
+    }
+
+    function renderFoodGrid() {
+      const grid = document.getElementById('food-grid');
+      const countEl = document.getElementById('visible-options-count');
+      const emptyState = document.getElementById('empty-search-state');
+      const outTitle = document.getElementById('out-of-stock-title');
+      const outDesc = document.getElementById('out-of-stock-desc');
+      if (!grid) return;
+
+      const matches = catalogList.filter((item) => {
+        const matchesCat = searchQuery ? true : (activeCategory === 'all' || item.category === activeCategory);
+        const matchesQuery = !searchQuery || `${item.name} ${item.kitchen} ${item.category}`.toLowerCase().includes(searchQuery);
+        return matchesCat && matchesQuery;
+      });
+
+      if (countEl) {
+        countEl.textContent = matches.length === 1 ? 'Showing 1 option' : `Showing ${matches.length} options`;
+      }
+
+      if (matches.length === 0) {
+        grid.innerHTML = '';
+        if (emptyState) {
+          emptyState.removeAttribute('hidden');
+          const rawQuery = (document.getElementById('food-search-input')?.value || '').trim();
+          if (outTitle) outTitle.textContent = rawQuery ? `"${rawQuery}" is out of stock` : 'Item unavailable';
+          if (outDesc) outDesc.textContent = 'Not available across any campus kitchen right now. Try searching another thali, bowl, or drink.';
+        }
+        return;
+      }
+
+      if (emptyState) {
+        emptyState.setAttribute('hidden', '');
+      }
+
+      grid.innerHTML = matches.map((item) => {
+        const remaining = item.stock - item.qty;
+        const discountedPrice = (item.price * (1 - discountRate)).toFixed(2);
+        const originalPrice = item.price.toFixed(2);
+        const isOutOfStock = remaining <= 0;
+        const stockLabel = isOutOfStock
+          ? 'Out of stock'
+          : `In stock · ${remaining} left`;
+        const stockClass = isOutOfStock
+          ? 'px-gutter-sm py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container text-label-md shrink-0'
+          : (remaining <= 4
+            ? 'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-error text-label-md tabular-nums shrink-0'
+            : 'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-secondary text-label-md tabular-nums shrink-0');
+        const addBtnDisabled = isOutOfStock ? 'disabled' : '';
+        const addBtnExtraClass = isOutOfStock ? ' opacity-40 cursor-not-allowed' : '';
+
+        return `
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden flex flex-col justify-between"
+          >
+            <div>
+              <img src="${item.img}" alt="${item.name}" class="w-full h-36 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <div class="flex items-start justify-between gap-gutter-xs">
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${item.name}</h2>
+                  <span id="stock-${item.id}" data-design-text-token="label-md" class="${stockClass}">${stockLabel}</span>
+                </div>
+                <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">${item.kitchen} · Ready in ${item.prep}</p>
+              </div>
+            </div>
+            <footer class="px-gutter-lg pb-gutter-lg pt-gutter-xs flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-baseline gap-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">₹${discountedPrice}</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant line-through tabular-nums">₹${originalPrice}</span>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant">
+                <button type="button" onclick="updateQty('${item.id}', -1)" aria-label="Decrease ${item.name}" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                </button>
+                <span id="qty-${item.id}" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface w-5 text-center tabular-nums">${item.qty}</span>
+                <button id="add-${item.id}" type="button" ${addBtnDisabled} onclick="updateQty('${item.id}', 1)" aria-label="Increase ${item.name}" class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary${addBtnExtraClass}">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </footer>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderBill() {
+      const pct = Math.round(discountRate * 100);
+      document.getElementById('menu-discount-title').textContent = `${pct}% ${roleName} active`;
+      document.getElementById('bill-discount-pill').textContent = `${pct}% Off`;
+      document.getElementById('bill-discount-label').textContent = `${roleName} (${pct}%)`;
+
+      const listEl = document.getElementById('bill-items-list');
+      listEl.innerHTML = '';
+
+      let totalCount = 0;
+      let subtotal = 0;
+      let totalThalisRemaining = 0;
+
+      catalogList.forEach((item) => {
+        const remaining = item.stock - item.qty;
+        totalThalisRemaining += Math.max(0, remaining);
+
+        if (item.qty > 0) {
+          totalCount += item.qty;
+          const lineTotal = item.qty * item.price;
+          subtotal += lineTotal;
+
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-gutter-sm';
+          row.innerHTML = `
+            <div class="flex flex-col">
+              <span class="text-title-sm text-light-on-surface">${item.name}</span>
+              <span class="text-body-sm text-light-on-surface-variant">${item.qty} × ₹${item.price.toFixed(2)} · ${remaining} left</span>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹${lineTotal.toFixed(2)}</span>
+          `;
+          listEl.appendChild(row);
+        }
+      });
+
+      const totalPill = document.getElementById('total-thali-left');
+      if (totalPill) {
+        totalPill.textContent = `${totalThalisRemaining} thalis left`;
+      }
+
+      if (totalCount === 0) {
+        listEl.innerHTML = '<p class="text-body-md text-light-on-surface-variant">Select any food item on the left to calculate your bill and discount.</p>';
+      }
+
+      const discount = subtotal * discountRate;
+      const total = subtotal - discount;
+
+      document.getElementById('bill-item-count').textContent = totalCount === 1 ? '1 item selected' : `${totalCount} items selected`;
+      document.getElementById('bill-subtotal').textContent = `₹${subtotal.toFixed(2)}`;
+      document.getElementById('bill-discount-amount').textContent = `-₹${discount.toFixed(2)}`;
+      document.getElementById('bill-total').textContent = `₹${total.toFixed(2)}`;
+      document.getElementById('pay-btn-label').textContent = total > 0 ? `Pay ₹${total.toFixed(2)} · Choose method` : 'Select an item to order';
+
+      const payLiveAmt = document.getElementById('payment-live-amount');
+      const confirmPayLabel = document.getElementById('confirm-payment-label');
+      if (payLiveAmt) payLiveAmt.textContent = `₹${total.toFixed(2)}`;
+      if (confirmPayLabel) {
+        confirmPayLabel.textContent = total > 0 ? `Confirm & Pay ₹${total.toFixed(2)}` : 'Select items on Menu to pay';
+      }
+    }
+
+    let currentOrderToken = '';
+    let currentOrderStatus = 'In Order';
+
+    function renderOrders() {
+      const ordersEl = document.getElementById('orders-list');
+      if (!ordersEl) return;
+
+      const selected = catalogList.filter((item) => item.qty > 0);
+      if (selected.length === 0) {
+        ordersEl.innerHTML = `
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-low text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            </span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No orders yet</h2>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Add any food or thali from the menu to see it here with its price.</p>
+            <button type="button" onclick="switchSection('menu')" class="mt-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+              Browse all kitchens
+            </button>
+          </article>
+        `;
+        return;
+      }
+
+      const tokenBanner = currentOrderToken ? `
+        <article class="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-lg flex items-center justify-between gap-gutter-md flex-wrap">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">confirmation_number</span>
+            <div class="flex flex-col">
+              <span data-design-text-token="label-md" class="text-label-md">Order Token</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md font-bold tabular-nums">#${currentOrderToken}</span>
+            </div>
+          </div>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface text-label-md">${currentOrderStatus}</span>
+        </article>
+      ` : '';
+
+      ordersEl.innerHTML = tokenBanner + selected.map((item) => {
+        const lineOriginal = (item.qty * item.price).toFixed(2);
+        const lineDiscounted = (item.qty * item.price * (1 - discountRate)).toFixed(2);
+        return `
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md">${currentOrderToken ? currentOrderStatus : 'In your order'}</span>
+                ${currentOrderToken ? `<span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary">#${currentOrderToken}</span>` : ''}
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">${item.kitchen} · Ready in ${item.prep}</span>
+              </div>
+              <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">${item.name} × ${item.qty}</span>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary tabular-nums">₹${lineDiscounted}</span>
+              ${discountRate > 0 ? `<span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant line-through tabular-nums">₹${lineOriginal}</span>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function syncLiveOrders(statusLabel, tokenId) {
+      try {
+        const activeToken = tokenId || currentOrderToken || '';
+        const selected = catalogList.filter((item) => item.qty > 0).map((item) => ({
+          id: item.id,
+          token: activeToken,
+          name: item.name,
+          kitchen: item.kitchen,
+          qty: item.qty,
+          price: Number((item.qty * item.price * (1 - discountRate)).toFixed(2)),
+          saved: Number((item.qty * item.price * discountRate).toFixed(2)),
+          role: roleName,
+          status: statusLabel || 'In Order',
+          time: 'Just now',
+        }));
+        localStorage.setItem('campus_bite_live_orders', JSON.stringify(selected));
+        try {
+          const encoded = encodeURIComponent(JSON.stringify(selected));
+          document.querySelectorAll('a[href*="../user-profile/UserProfile.html"]').forEach((link) => {
+            link.setAttribute('href', selected.length > 0 ? `../user-profile/UserProfile.html#sync=${encoded}` : '../user-profile/UserProfile.html');
+          });
+        } catch (err) {}
+        try {
+          if (typeof BroadcastChannel !== 'undefined') {
+            const ch = new BroadcastChannel('campus_bite_sync');
+            ch.postMessage({ type: 'orders_updated', status: statusLabel || 'In Order', token: activeToken });
+            ch.close();
+          }
+        } catch (err) {}
+      } catch (err) {}
+    }
+
+    function updateQty(key, delta) {
+      if (!catalog[key]) return;
+      currentOrderToken = '';
+      currentOrderStatus = 'In Order';
+      const next = catalog[key].qty + delta;
+      catalog[key].qty = Math.max(0, Math.min(catalog[key].stock, next));
+      renderFoodGrid();
+      renderBill();
+      renderOrders();
+      syncLiveOrders('In Order', '');
+    }
+
+    function switchSection(section) {
+      ['menu', 'orders', 'tracking', 'payment'].forEach((id) => {
+        const panel = document.getElementById('panel-' + id);
+        const tab = document.getElementById('tab-' + id);
+        if (id === section) {
+          panel.removeAttribute('hidden');
+          tab.className = 'px-gutter-lg py-gutter-xs rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change';
+        } else {
+          panel.setAttribute('hidden', '');
+          tab.className = 'px-gutter-lg py-gutter-xs rounded-full text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+        }
+      });
+    }
+
+    let selectedPaymentMethod = 'UPI';
+
+    function selectPaymentMethod(method) {
+      selectedPaymentMethod = method || 'UPI';
+      const selectEl = document.getElementById('bill-payment-select');
+      if (selectEl && selectEl.value !== selectedPaymentMethod) {
+        selectEl.value = selectedPaymentMethod;
+      }
+
+      const map = {
+        'UPI': 'upi',
+        'Card': 'card',
+        'Campus Wallet': 'wallet',
+        'Campus Card': 'campus',
+      };
+
+      Object.keys(map).forEach((key) => {
+        const card = document.getElementById('pm-card-' + map[key]);
+        const isActive = key === selectedPaymentMethod;
+        if (card) {
+          card.classList.toggle('border-light-primary', isActive);
+          card.classList.toggle('border-light-outline-variant', !isActive);
+          const radio = card.querySelector('input[type="radio"]');
+          if (radio) radio.checked = isActive;
+        }
+      });
+
+      const upiFields = document.getElementById('pm-fields-upi');
+      const cardFields = document.getElementById('pm-fields-card');
+      if (upiFields) {
+        if (selectedPaymentMethod === 'UPI') upiFields.removeAttribute('hidden');
+        else upiFields.setAttribute('hidden', '');
+      }
+      if (cardFields) {
+        if (selectedPaymentMethod === 'Card') cardFields.removeAttribute('hidden');
+        else cardFields.setAttribute('hidden', '');
+      }
+    }
+
+    function goToPayment() {
+      const selected = catalogList.filter((item) => item.qty > 0);
+      if (selected.length === 0) {
+        switchSection('menu');
+        return;
+      }
+      switchSection('payment');
+    }
+
+    let trackingTimer = null;
+
+    function setTrackingStage(stage) {
+      const statusPill = document.getElementById('tracking-status-pill');
+      const statusIcon = document.getElementById('tracking-status-icon');
+      const statusText = document.getElementById('tracking-status-text');
+      const stepConfirmed = document.getElementById('track-step-confirmed');
+      const stepPreparing = document.getElementById('track-step-preparing');
+      const stepReady = document.getElementById('track-step-ready');
+
+      const activeCls = 'flex flex-col gap-gutter-xs p-gutter-md rounded-md bg-light-primary text-light-on-primary transition-colors duration-state-change';
+      const doneCls = 'flex flex-col gap-gutter-xs p-gutter-md rounded-md bg-light-secondary-container text-light-on-secondary-container transition-colors duration-state-change';
+      const pendingCls = 'flex flex-col gap-gutter-xs p-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant transition-colors duration-state-change';
+      const errorCls = 'flex flex-col gap-gutter-xs p-gutter-md rounded-md bg-light-error-container text-light-on-error-container transition-colors duration-state-change';
+
+      if (statusPill) {
+        statusPill.className = stage === 'Rejected'
+          ? 'inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container text-label-md'
+          : 'inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md';
+      }
+
+      if (stage === 'Prepared' || stage === 'Ready') {
+        if (statusIcon) statusIcon.textContent = 'shopping_bag';
+        if (statusText) statusText.textContent = 'Prepared';
+        if (stepConfirmed) stepConfirmed.className = doneCls;
+        if (stepPreparing) stepPreparing.className = doneCls;
+        if (stepReady) stepReady.className = activeCls;
+      } else if (stage === 'Preparing') {
+        if (statusIcon) statusIcon.textContent = 'skillet';
+        if (statusText) statusText.textContent = 'Preparing';
+        if (stepConfirmed) stepConfirmed.className = doneCls;
+        if (stepPreparing) stepPreparing.className = activeCls;
+        if (stepReady) stepReady.className = pendingCls;
+      } else if (stage === 'Rejected') {
+        if (statusIcon) statusIcon.textContent = 'cancel';
+        if (statusText) statusText.textContent = 'Rejected';
+        if (stepConfirmed) stepConfirmed.className = errorCls;
+        if (stepPreparing) stepPreparing.className = pendingCls;
+        if (stepReady) stepReady.className = pendingCls;
+      } else {
+        if (statusIcon) statusIcon.textContent = 'check_circle';
+        if (statusText) statusText.textContent = 'Confirmed';
+        if (stepConfirmed) stepConfirmed.className = activeCls;
+        if (stepPreparing) stepPreparing.className = pendingCls;
+        if (stepReady) stepReady.className = pendingCls;
+      }
+    }
+
+    function syncTrackingFromStorage() {
+      try {
+        const liveOrders = JSON.parse(localStorage.getItem('campus_bite_live_orders') || '[]');
+        if (!Array.isArray(liveOrders) || liveOrders.length === 0) return;
+        const trackedStatuses = ['Confirmed', 'Preparing', 'Prepared', 'Ready', 'Rejected'];
+        const match = liveOrders.find((o) => trackedStatuses.includes(o.status));
+        if (!match) return;
+
+        if (match.token && (currentOrderToken !== match.token || currentOrderStatus !== match.status)) {
+          currentOrderToken = match.token;
+          currentOrderStatus = match.status;
+          renderOrders();
+        } else if (currentOrderStatus !== match.status) {
+          currentOrderStatus = match.status;
+          renderOrders();
+        }
+
+        const emptyEl = document.getElementById('tracking-empty');
+        const activeEl = document.getElementById('tracking-active');
+        const orderIdEl = document.getElementById('tracking-order-id');
+        const kitchenEl = document.getElementById('tracking-kitchen-title');
+        const summaryEl = document.getElementById('tracking-order-summary');
+
+        if (emptyEl) emptyEl.setAttribute('hidden', '');
+        if (activeEl) activeEl.removeAttribute('hidden');
+        if (orderIdEl && match.token) orderIdEl.textContent = `Token #${match.token}`;
+        if (kitchenEl && (!kitchenEl.textContent || kitchenEl.textContent === 'Campus Bite Kitchen')) {
+          kitchenEl.textContent = liveOrders.length > 1 ? `${match.kitchen} + ${liveOrders.length - 1} more` : match.kitchen;
+        }
+        if (summaryEl && (!summaryEl.textContent || summaryEl.textContent === 'Paid ₹0.00')) {
+          const total = liveOrders.reduce((sum, o) => sum + Number(o.price || 0), 0);
+          const count = liveOrders.reduce((sum, o) => sum + Number(o.qty || 1), 0);
+          summaryEl.textContent = `${count} ${count === 1 ? 'item' : 'items'} · Paid ₹${total.toFixed(2)}`;
+        }
+        setTrackingStage(match.status);
+      } catch (err) {}
+    }
+
+    function confirmPayment() {
+      const selected = catalogList.filter((item) => item.qty > 0);
+      if (selected.length === 0) {
+        switchSection('menu');
+        return;
+      }
+
+      const tokenId = 'CB-' + String(Math.floor(1000 + Math.random() * 9000)) + '-' + Date.now().toString(36).slice(-3).toUpperCase();
+      currentOrderToken = tokenId;
+      currentOrderStatus = 'Confirmed';
+
+      let subtotal = 0;
+      let count = 0;
+      selected.forEach((item) => {
+        count += item.qty;
+        subtotal += item.qty * item.price;
+      });
+      const totalPaid = (subtotal * (1 - discountRate)).toFixed(2);
+      const methodLabel = selectedPaymentMethod === 'UPI'
+        ? `UPI (${(document.getElementById('upi-id-input')?.value || 'maya@oksbi').trim()})`
+        : selectedPaymentMethod;
+      const primaryKitchen = selected[0].kitchen;
+
+      const emptyEl = document.getElementById('tracking-empty');
+      const activeEl = document.getElementById('tracking-active');
+      const orderIdEl = document.getElementById('tracking-order-id');
+      const kitchenEl = document.getElementById('tracking-kitchen-title');
+      const summaryEl = document.getElementById('tracking-order-summary');
+
+      if (orderIdEl) orderIdEl.textContent = `Token #${tokenId}`;
+      if (kitchenEl) kitchenEl.textContent = selected.length > 1 ? `${primaryKitchen} + ${selected.length - 1} more` : primaryKitchen;
+      if (summaryEl) summaryEl.textContent = `${count} ${count === 1 ? 'item' : 'items'} · Paid ₹${totalPaid} via ${methodLabel}`;
+      if (emptyEl) emptyEl.setAttribute('hidden', '');
+      if (activeEl) activeEl.removeAttribute('hidden');
+
+      setTrackingStage('Confirmed');
+      renderOrders();
+      syncLiveOrders('Confirmed', tokenId);
+
+      try {
+        const confirmedItems = selected.map((item) => ({
+          id: item.id,
+          token: tokenId,
+          name: item.name,
+          kitchen: item.kitchen,
+          qty: item.qty,
+          price: Number((item.qty * item.price * (1 - discountRate)).toFixed(2)),
+          saved: Number((item.qty * item.price * discountRate).toFixed(2)),
+          status: 'Confirmed',
+        }));
+        localStorage.setItem('campus_bite_profile_orders', JSON.stringify(confirmedItems));
+
+        const stats = JSON.parse(localStorage.getItem('campus_bite_admin_stats') || '{"orders":0,"studentRedemptions":0,"facultyRedemptions":0,"savingsIssued":0,"revenueIssued":0}');
+        const totalSaved = Number((subtotal * discountRate).toFixed(2));
+        const roleKey = localStorage.getItem('campus_bite_role') || 'student';
+        const isVerified = localStorage.getItem('campus_bite_verified') !== 'false';
+        stats.orders = (stats.orders || 0) + 1;
+        if (isVerified && roleKey === 'faculty') {
+          stats.facultyRedemptions = (stats.facultyRedemptions || 0) + 1;
+        } else if (isVerified && roleKey === 'student') {
+          stats.studentRedemptions = (stats.studentRedemptions || 0) + 1;
+        }
+        stats.savingsIssued = Number(((stats.savingsIssued || 0) + totalSaved).toFixed(2));
+        stats.revenueIssued = Number(((stats.revenueIssued || 0) + Number(totalPaid)).toFixed(2));
+        localStorage.setItem('campus_bite_admin_stats', JSON.stringify(stats));
+        if (typeof BroadcastChannel !== 'undefined') {
+          const ch = new BroadcastChannel('campus_bite_sync');
+          ch.postMessage({ type: 'orders_confirmed' });
+          ch.close();
+        }
+      } catch (err) {}
+
+      switchSection('tracking');
+    }
+
+    function openAdminGate() {
+      const modal = document.getElementById('admin-gate-modal');
+      const input = document.getElementById('menu-admin-pass');
+      const errorEl = document.getElementById('menu-admin-error');
+      if (input) input.value = '';
+      if (errorEl) errorEl.setAttribute('hidden', '');
+      if (modal) modal.removeAttribute('hidden');
+      if (input) setTimeout(() => input.focus(), 50);
+    }
+
+    function closeAdminGate() {
+      const modal = document.getElementById('admin-gate-modal');
+      if (modal) modal.setAttribute('hidden', '');
+    }
+
+    function submitAdminGate(e) {
+      e.preventDefault();
+      const input = document.getElementById('menu-admin-pass');
+      const errorEl = document.getElementById('menu-admin-error');
+      const val = (input?.value || '').trim();
+      if (val === '1234') {
+        try {
+          sessionStorage.setItem('campus_bite_admin_unlocked', 'true');
+          localStorage.setItem('campus_bite_admin_unlocked', 'true');
+        } catch (err) {}
+        if (errorEl) errorEl.setAttribute('hidden', '');
+        const fallback = document.getElementById('admin-unlocked-fallback');
+        if (fallback) fallback.removeAttribute('hidden');
+        window.location.href = '../admin-dashboard/AdminDashboard.html';
+      } else {
+        if (errorEl) errorEl.removeAttribute('hidden');
+        if (input) input.focus();
+      }
+    }
+
+    const menuDict = {
+      hi: {
+        'Campus Bite': 'कैंपस बाइट',
+        'Oakridge Dining': 'ओकरिज डाइनिंग',
+        'Menu': 'मेनू',
+        'My Orders': 'मेरे ऑर्डर',
+        'Tracking': 'ट्रैकिंग',
+        'Payment': 'भुगतान',
+        'Admin': 'एडमिन',
+        'Profile': 'प्रोफ़ाइल',
+        'Sign out': 'साइन आउट',
+        '15% Student Pass active': '15% छात्र पास सक्रिय',
+        '20% Faculty Perk active': '20% फैकल्टी लाभ सक्रिय',
+        'Select any food below to see your instant discounted bill on the right': 'दाईं ओर अपना तुरंत रियायती बिल देखने के लिए नीचे कोई भी भोजन चुनें',
+        'View ID': 'आईडी देखें',
+        'Open on Campus': 'कैंपस में खुला है',
+        'All kitchens (54)': 'सभी रसोई (54)',
+        'Thalis (18)': 'थाली (18)',
+        'Food trucks (12)': 'फूड ट्रक (12)',
+        'Grain bowls (12)': 'ग्रेन बाउल (12)',
+        'Coffee & Chai (12)': 'कॉफी और चाय (12)',
+        'Showing 54 options': '54 विकल्प दिखाए जा रहे हैं',
+        'Item unavailable': 'आइटम उपलब्ध नहीं है',
+        'Not available across campus kitchens right now.': 'अभी कैंपस रसोई में उपलब्ध नहीं है।',
+        'Out of stock': 'स्टॉक समाप्त',
+        'No orders yet': 'अभी तक कोई ऑर्डर नहीं',
+        'Add any food or thali from the menu to see it here with its price.': 'कीमत के साथ यहाँ देखने के लिए मेनू से कोई भी भोजन या थाली जोड़ें।',
+        'Browse all kitchens': 'सभी रसोई देखें',
+        'In your order': 'आपके ऑर्डर में',
+        'Live Order Tracking': 'लाइव ऑर्डर ट्रैकिंग',
+        'No confirmed order yet': 'अभी तक कोई पुष्ट ऑर्डर नहीं',
+        'Select any food or thali and complete payment in Your Bill to confirm and track your order.': 'ऑर्डर की पुष्टि और ट्रैक करने के लिए कोई भी भोजन चुनें और भुगतान पूरा करें।',
+        'Confirmed': 'पुष्ट',
+        'Preparing': 'तैयार हो रहा है',
+        'Ready for pickup': 'पिकअप के लिए तैयार',
+        'Payment Methods': 'भुगतान के तरीके',
+        'Total payable:': 'कुल देय:',
+        'UPI (GPay / PhonePe / Paytm)': 'UPI (जीपे / फोनपे / पेटीएम)',
+        'Instant UPI collect or QR approval': 'तुरंत UPI या QR स्वीकृति',
+        'Fastest': 'सबसे तेज़',
+        'Enter UPI ID': 'UPI आईडी दर्ज करें',
+        'Credit / Debit Card': 'क्रेडिट / डेबिट कार्ड',
+        'Visa, Mastercard, RuPay': 'वीज़ा, मास्टरकार्ड, रुपे',
+        'Campus Wallet': 'कैंपस वॉलेट',
+        'Oakridge Campus Debit': 'ओकरिज कैंपस डेबिट',
+        'Select items on Menu to pay': 'भुगतान के लिए मेनू पर आइटम चुनें',
+        'Your Bill': 'आपका बिल',
+        '0 items selected': '0 आइटम चुने गए',
+        '15% Off': '15% छूट',
+        '20% Off': '20% छूट',
+        'Select any food item on the left to calculate your bill and discount.': 'अपना बिल और छूट देखने के लिए बाईं ओर कोई भी भोजन चुनें।',
+        'Subtotal': 'उप-योग',
+        'Total to Pay': 'कुल भुगतान',
+        'Payment method': 'भुगतान का तरीका',
+        'Select an item to order': 'ऑर्डर करने के लिए आइटम चुनें',
+        'Admin Access Locked': 'एडमिन एक्सेस लॉक है',
+        'Enter password to open Dining Admin.': 'डाइनिंग एडमिन खोलने के लिए पासवर्ड दर्ज करें।',
+        'Admin password': 'एडमिन पासवर्ड',
+        'Cancel': 'रद्द करें',
+        'Open Admin': 'एडमिन खोलें',
+        'Incorrect password. Only authorized admin can open this page.': 'गलत पासवर्ड। केवल अधिकृत एडमिन ही इसे खोल सकता है।',
+        'Password verified.': 'पासवर्ड सत्यापित।',
+        'Continue to Admin': 'एडमिन पर जाएं'
+      },
+      bn: {
+        'Campus Bite': 'ক্যাম্পাস বাইট',
+        'Oakridge Dining': 'ওকরিজ ডাইনিং',
+        'Menu': 'মেনু',
+        'My Orders': 'আমার অর্ডার',
+        'Tracking': 'ট্র্যাকিং',
+        'Payment': 'পেমেন্ট',
+        'Admin': 'অ্যাডমিন',
+        'Profile': 'প্রোফাইল',
+        'Sign out': 'সাইন আউট',
+        '15% Student Pass active': '১৫% শিক্ষার্থী পাস সক্রিয়',
+        '20% Faculty Perk active': '২০% ফ্যাকাল্টি সুবিধা সক্রিয়',
+        'Select any food below to see your instant discounted bill on the right': 'ডানদিকে আপনার তাৎক্ষণিক ছাড়যুক্ত বিল দেখতে নিচে যেকোনো খাবার নির্বাচন করুন',
+        'View ID': 'আইডি দেখুন',
+        'Open on Campus': 'ক্যাম্পাসে খোলা আছে',
+        'All kitchens (54)': 'সব রান্নাঘর (৫৪)',
+        'Thalis (18)': 'থালি (১৮)',
+        'Food trucks (12)': 'ফুড ট্রাক (১২)',
+        'Grain bowls (12)': 'গ্রেইন বোল (১২)',
+        'Coffee & Chai (12)': 'কফি ও চা (১২)',
+        'Showing 54 options': '৫৪টি বিকল্প দেখানো হচ্ছে',
+        'Item unavailable': 'আইটেম অনুপলব্ধ',
+        'Not available across campus kitchens right now.': 'এই মুহূর্তে ক্যাম্পাস রান্নাঘরে পাওয়া যাচ্ছে না।',
+        'Out of stock': 'স্টক শেষ',
+        'No orders yet': 'এখনও কোনো অর্ডার নেই',
+        'Add any food or thali from the menu to see it here with its price.': 'দাম সহ এখানে দেখতে মেনু থেকে যেকোনো খাবার বা থালি যোগ করুন।',
+        'Browse all kitchens': 'সব রান্নাঘর দেখুন',
+        'In your order': 'আপনার অর্ডারে',
+        'Live Order Tracking': 'লাইভ অর্ডার ট্র্যাকিং',
+        'No confirmed order yet': 'এখনও কোনো নিশ্চিত অর্ডার নেই',
+        'Select any food or thali and complete payment in Your Bill to confirm and track your order.': 'অর্ডার নিশ্চিত ও ট্র্যাক করতে মেনু থেকে খাবার বেছে পেমেন্ট সম্পন্ন করুন।',
+        'Confirmed': 'নিশ্চিত',
+        'Preparing': 'প্রস্তুত হচ্ছে',
+        'Ready for pickup': 'নেওয়ার জন্য প্রস্তুত',
+        'Payment Methods': 'পেমেন্ট পদ্ধতি',
+        'Total payable:': 'মোট প্রদেয়:',
+        'UPI (GPay / PhonePe / Paytm)': 'UPI (জিপে / ফোনপে / পেটিএম)',
+        'Instant UPI collect or QR approval': 'তাৎক্ষণিক UPI বা QR অনুমোদন',
+        'Fastest': 'দ্রুততম',
+        'Enter UPI ID': 'UPI আইডি লিখুন',
+        'Credit / Debit Card': 'ক্রেডিট / ডেবিট কার্ড',
+        'Visa, Mastercard, RuPay': 'ভিসা, মাস্টারকার্ড, রুপে',
+        'Campus Wallet': 'ক্যাম্পাস ওয়ালেট',
+        'Oakridge Campus Debit': 'ওকরিজ ক্যাম্পাস ডেবিট',
+        'Select items on Menu to pay': 'পেমেন্ট করতে মেনু থেকে আইটেম বাছুন',
+        'Your Bill': 'আপনার বিল',
+        '0 items selected': '০টি আইটেম নির্বাচিত',
+        '15% Off': '১৫% ছাড়',
+        '20% Off': '২০% ছাড়',
+        'Select any food item on the left to calculate your bill and discount.': 'আপনার বিল ও ছাড় হিসাব করতে বামদিকে যেকোনো খাবার নির্বাচন করুন।',
+        'Subtotal': 'উপমোট',
+        'Total to Pay': 'মোট পরিশোধ',
+        'Payment method': 'পেমেন্ট পদ্ধতি',
+        'Select an item to order': 'অর্ডার করতে আইটেম বাছুন',
+        'Admin Access Locked': 'অ্যাডমিন অ্যাক্সেস লক করা',
+        'Enter password to open Dining Admin.': 'ডাইনিং অ্যাডমিন খুলতে পাসওয়ার্ড দিন।',
+        'Admin password': 'অ্যাডমিন পাসওয়ার্ড',
+        'Cancel': 'বাতিল করুন',
+        'Open Admin': 'অ্যাডমিন খুলুন',
+        'Incorrect password. Only authorized admin can open this page.': 'ভুল পাসওয়ার্ড। শুধুমাত্র অনুমোদিত অ্যাডমিন এটি খুলতে পারবেন।',
+        'Password verified.': 'পাসওয়ার্ড যাচাই হয়েছে।',
+        'Continue to Admin': 'অ্যাডমিনে যান'
+      }
+    };
+
+    function translateMenuPattern(text, lang) {
+      if (lang === 'hi') {
+        return text
+          .replace(/^In stock · (\d+) left$/, 'उपलब्ध · $1 शेष')
+          .replace(/^(.+) · Ready in (\d+m)$/, '$1 · $2 में तैयार')
+          .replace(/^(\d+) thalis left$/, '$1 थाली शेष')
+          .replace(/^Showing (\d+) options$/, '$1 विकल्प दिखाए जा रहे हैं')
+          .replace(/^(\d+) items selected$/, '$1 आइटम चुने गए')
+          .replace(/^1 item selected$/, '1 आइटम चुना गया')
+          .replace(/^Pay (₹[\d.,]+) · Choose method$/, '$1 भुगतान करें · तरीका चुनें')
+          .replace(/^Confirm & Pay (₹[\d.,]+)$/, 'पुष्टि करें और $1 भुगतान करें')
+          .replace(/^Student Pass \((\d+%)\)$/, 'छात्र पास ($1)')
+          .replace(/^Faculty Perk \((\d+%)\)$/, 'फैकल्टी लाभ ($1)');
+      }
+      if (lang === 'bn') {
+        return text
+          .replace(/^In stock · (\d+) left$/, 'স্টকে আছে · $1টি বাকি')
+          .replace(/^(.+) · Ready in (\d+m)$/, '$1 · $2-এ প্রস্তুত')
+          .replace(/^(\d+) thalis left$/, '$1টি থালি বাকি')
+          .replace(/^Showing (\d+) options$/, '$1টি বিকল্প দেখানো হচ্ছে')
+          .replace(/^(\d+) items selected$/, '$1টি আইটেম নির্বাচিত')
+          .replace(/^1 item selected$/, '১টি আইটেম নির্বাচিত')
+          .replace(/^Pay (₹[\d.,]+) · Choose method$/, '$1 পরিশোধ করুন · পদ্ধতি বাছুন')
+          .replace(/^Confirm & Pay (₹[\d.,]+)$/, 'নিশ্চিত করুন ও $1 পরিশোধ করুন')
+          .replace(/^Student Pass \((\d+%)\)$/, 'শিক্ষার্থী পাস ($1)')
+          .replace(/^Faculty Perk \((\d+%)\)$/, 'ফ্যাকাল্টি সুবিধা ($1)');
+      }
+      return text;
+    }
+
+    let isTranslatingMenu = false;
+    function applyMenuLanguage() {
+      if (isTranslatingMenu) return;
+      isTranslatingMenu = true;
+      try {
+        let lang = 'en';
+        try {
+          const saved = localStorage.getItem('campus_bite_lang');
+          if (saved === 'en' || saved === 'hi' || saved === 'bn') lang = saved;
+        } catch (err) {}
+        const dict = menuDict[lang] || {};
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+          const parent = node.parentElement;
+          if (!parent || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE' || parent.classList.contains('material-symbols-outlined')) continue;
+          if (node._enText === undefined) node._enText = node.nodeValue;
+          const trimmed = node._enText.trim();
+          if (!trimmed) continue;
+          const nextVal = lang === 'en'
+            ? node._enText
+            : (dict[trimmed] ? node._enText.replace(trimmed, dict[trimmed]) : (() => {
+                const pat = translateMenuPattern(trimmed, lang);
+                return pat !== trimmed ? node._enText.replace(trimmed, pat) : node._enText;
+              })());
+          if (node.nodeValue !== nextVal) node.nodeValue = nextVal;
+        }
+      } finally {
+        isTranslatingMenu = false;
+      }
+    }
+
+    Object.assign(menuDict.hi, { 'Prepared': 'तैयार है', 'Rejected': 'अस्वीकृत' });
+    Object.assign(menuDict.bn, { 'Prepared': 'প্রস্তুত', 'Rejected': 'প্রত্যাখ্যাত' });
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'campus_bite_lang') applyMenuLanguage();
+      if (e.key === 'campus_bite_live_orders') syncTrackingFromStorage();
+    });
+    window.addEventListener('focus', () => {
+      applyMenuLanguage();
+      syncTrackingFromStorage();
+    });
+    window.addEventListener('pageshow', () => {
+      applyMenuLanguage();
+      syncTrackingFromStorage();
+    });
+    try {
+      if (typeof BroadcastChannel !== 'undefined') {
+        const ch = new BroadcastChannel('campus_bite_sync');
+        ch.onmessage = (ev) => {
+          if (ev.data && ev.data.type === 'lang_changed') applyMenuLanguage();
+          if (ev.data && (ev.data.type === 'orders_updated' || ev.data.type === 'orders_confirmed')) {
+            syncTrackingFromStorage();
+          }
+        };
+      }
+    } catch (err) {}
+    try {
+      const mo = new MutationObserver(() => applyMenuLanguage());
+      mo.observe(document.body, { childList: true, subtree: true });
+    } catch (err) {}
+    setInterval(() => {
+      applyMenuLanguage();
+      syncTrackingFromStorage();
+    }, 800);
+
+    renderFoodGrid();
+    renderBill();
+    renderOrders();
+    selectPaymentMethod('UPI');
+    syncTrackingFromStorage();
+    applyMenuLanguage();
+  </script>
+
+  <!-- Admin Password Gate Modal -->
+  <div id="admin-gate-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-light-scrim/50 px-gutter-lg">
+    <section role="dialog" aria-modal="true" aria-labelledby="admin-gate-title" class="w-full max-w-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+          </span>
+          <div class="flex flex-col">
+            <h2 id="admin-gate-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Admin Access Locked</h2>
+            <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Enter password to open Dining Admin.</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeAdminGate()" aria-label="Close" class="p-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form onsubmit="submitAdminGate(event)" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Admin password</span>
+          <input id="menu-admin-pass" type="password" required placeholder="Enter password" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          <span id="menu-admin-error" hidden data-design-text-token="body-sm" class="text-body-sm text-light-error">Incorrect password. Only authorized admin can open this page.</span>
+        </label>
+
+        <div class="flex items-center justify-end gap-gutter-sm">
+          <button type="button" onclick="closeAdminGate()" class="px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-label-md hover:border-light-primary transition-colors duration-state-change">Cancel</button>
+          <button type="submit" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary text-label-md hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">lock_open</span>
+            <span>Open Admin</span>
+          </button>
+        </div>
+      </form>
+      <div id="admin-unlocked-fallback" hidden class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="body-sm" class="text-body-sm text-light-secondary">Password verified.</span>
+        <a href="../admin-dashboard/AdminDashboard.html" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md">
+          <span>Continue to Admin</span>
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+
+
+</body></html>

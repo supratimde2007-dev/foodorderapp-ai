@@ -1,0 +1,6 @@
+{
+  "name": "Campus Bite",
+  "description": "University dining ordering, verified student and faculty discounts, digital campus pass, live order tracking, and dining operations admin dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

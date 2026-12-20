@@ -1,0 +1,898 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Campus Bite</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="526bcb48531d28c1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F5E5B',
+        'on-success': '#FFFFFF',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#973311',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A27',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#2A6864',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEEBE7',
+        'light-on-secondary-container': '#134744',
+        'light-tertiary': '#005C7A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00769B',
+        'light-on-tertiary-container': '#E1F3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF6F0',
+        'light-on-background': '#241916',
+        'light-surface': '#FAF6F0',
+        'light-surface-dim': '#E5DACB',
+        'light-surface-bright': '#FAF6F0',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4EDE4',
+        'light-surface-container': '#EDE4D8',
+        'light-surface-container-high': '#E6DBCD',
+        'light-surface-container-highest': '#DFD2C2',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#F2E6DA',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#3A2D2A',
+        'light-inverse-on-surface': '#FFEDE8',
+        'light-inverse-primary': '#FFB59F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- Admin Password Lock Screen -->
+  <div id="admin-lock-overlay" class="min-h-screen w-full flex items-center justify-center px-page-margin py-gutter-xl bg-light-surface">
+    <section class="w-full max-w-md rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center gap-gutter-md">
+        <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-primary text-light-on-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">lock</span>
+        </span>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Admin Access Locked</h1>
+          <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Enter the admin password to open Dining Operations.</p>
+        </div>
+      </div>
+
+      <form onsubmit="unlockAdmin(event)" class="flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="text-label-md text-light-on-surface">Admin password</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-title-md text-light-on-surface-variant">key</span>
+            <input id="admin-pass-input" type="password" required placeholder="Enter admin password" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-gutter-md py-gutter-sm text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+          <span id="admin-pass-error" hidden data-design-text-token="body-sm" class="text-body-sm text-light-error">Incorrect password. Only authorized admin can access this page.</span>
+        </label>
+
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Unlock Admin</span>
+        </button>
+
+        <a href="../campus-bite-login/CampusBiteLogin.html" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary text-label-md transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
+          <span>Back to Student Login</span>
+        </a>
+      </form>
+    </section>
+  </div>
+
+  <div id="admin-shell" hidden class="min-h-screen w-full flex bg-light-surface">
+
+    <!-- Left Admin Sidebar -->
+    <aside class="min-h-screen w-64 shrink-0 bg-light-surface-container-low border-r border-light-outline-variant flex flex-col justify-between p-gutter-xl">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand -->
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">restaurant</span>
+          </span>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Campus Bite</span>
+            <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Dining Admin</span>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav aria-label="Admin navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#overview" aria-current="page" class="flex items-center gap-gutter-md px-gutter-lg py-gutter-sm rounded-full bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Overview</span>
+          </a>
+          <a href="#discounts" class="flex items-center gap-gutter-md px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">percent</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Discount Rules</span>
+          </a>
+          <a href="#menu" class="flex items-center gap-gutter-md px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Campus Menus</span>
+          </a>
+          <a href="#orders" class="flex items-center gap-gutter-md px-gutter-lg py-gutter-sm rounded-full text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Live Orders</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Switch to Consumer App & Lock -->
+      <div class="pt-gutter-lg border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+        <a href="../campus-bite-menu/CampusBiteMenu.html" class="flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">restaurant_menu</span>
+          <span data-design-text-token="label-md" class="text-label-md">Back to Menu</span>
+        </a>
+        <a href="../campus-bite-login/CampusBiteLogin.html" class="flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">smartphone</span>
+          <span data-design-text-token="label-md" class="text-label-md">Open Student Login</span>
+        </a>
+        <button type="button" onclick="lockAdmin()" class="flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-error hover:border-light-error transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+          <span data-design-text-token="label-md" class="text-label-md">Lock Admin</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Admin Workspace -->
+    <main class="flex-1 max-w-6xl mx-auto p-section flex flex-col gap-section">
+
+      <!-- Top Header -->
+      <header class="flex items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Campus Dining Operations</h1>
+          <p data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Manage Student Pass and Faculty Perk discounts, kitchen menus, and live pickup orders.</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a href="../campus-bite-menu/CampusBiteMenu.html" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Back to Menu</span>
+          </a>
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Add menu item</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- KPI Cards (All 0 initially, filled simultaneously on confirmed payment) -->
+      <section class="grid grid-cols-4 gap-gutter-lg items-stretch">
+        <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Today&#39;s Orders</span>
+          <span id="kpi-orders" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0</span>
+          <div class="w-full h-1.5 rounded-full bg-light-surface-container-low overflow-hidden">
+            <div id="bar-orders" class="h-full bg-light-primary rounded-full transition-all duration-state-change" style="width: 0%;"></div>
+          </div>
+          <span id="kpi-orders-sub" data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">0 confirmed today</span>
+        </article>
+        <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Student Redemptions</span>
+          <span id="kpi-student" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0</span>
+          <div class="w-full h-1.5 rounded-full bg-light-surface-container-low overflow-hidden">
+            <div id="bar-student" class="h-full bg-light-secondary rounded-full transition-all duration-state-change" style="width: 0%;"></div>
+          </div>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">15% Student Pass</span>
+        </article>
+        <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Faculty Redemptions</span>
+          <span id="kpi-faculty" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0</span>
+          <div class="w-full h-1.5 rounded-full bg-light-surface-container-low overflow-hidden">
+            <div id="bar-faculty" class="h-full bg-light-secondary rounded-full transition-all duration-state-change" style="width: 0%;"></div>
+          </div>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">20% Faculty Perk</span>
+        </article>
+        <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Campus Savings Issued</span>
+          <span id="kpi-savings" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary tabular-nums">₹0.00</span>
+          <div class="w-full h-1.5 rounded-full bg-light-surface-container-low overflow-hidden">
+            <div id="bar-savings" class="h-full bg-light-secondary rounded-full transition-all duration-state-change" style="width: 0%;"></div>
+          </div>
+          <span id="kpi-savings-sub" data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Across 0 orders</span>
+        </article>
+      </section>
+
+      <!-- Live Orders Bar -->
+      <section id="orders" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Live Orders</h2>
+            <span id="live-orders-count" class="px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md tabular-nums">0 live</span>
+          </div>
+          <button type="button" onclick="renderLiveOrders()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">refresh</span>
+            <span>Refresh</span>
+          </button>
+        </div>
+        <div id="live-orders-bar" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <p class="text-body-md text-light-on-surface-variant">No live orders right now. Orders added from the menu appear here automatically.</p>
+        </div>
+      </section>
+
+      <!-- Active Discount Rules Panel -->
+      <section id="discounts" class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Role Discount Rules</h2>
+        <div class="grid grid-cols-2 gap-gutter-lg items-stretch">
+
+          <!-- Student Pass Rule -->
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+                </span>
+                <div class="flex flex-col">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Student Pass</h3>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Verified .edu student accounts</span>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                <span data-design-text-token="label-md" class="text-label-md">Active</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Discount rate:</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">15%</span>
+              </div>
+              <button type="button" class="px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary">
+                <span data-design-text-token="label-md" class="text-label-md">Edit rate</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Faculty Perk Rule -->
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-gutter-lg">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">badge</span>
+                </span>
+                <div class="flex flex-col">
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Faculty Perk</h3>
+                  <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">University faculty &amp; staff IDs</span>
+                </div>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                <span data-design-text-token="label-md" class="text-label-md">Active</span>
+              </span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-md border-t border-light-outline-variant">
+              <div class="flex items-center gap-gutter-sm">
+                <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Discount rate:</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">20%</span>
+              </div>
+              <button type="button" class="px-gutter-lg py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary">
+                <span data-design-text-token="label-md" class="text-label-md">Edit rate</span>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- Menu & Pricing Table -->
+      <section id="menu" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Menu &amp; Discounted Pricing</h2>
+          <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Showing 4 featured items</span>
+        </div>
+
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Menu Item</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Kitchen</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Base Price</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Student (15%)</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Faculty (20%)</span>
+                </th>
+                <th scope="col" class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Status</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-light-outline-variant">
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">Al Pastor Street Tacos</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Quad Taco Truck</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">₹200.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">₹170.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">₹160.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="inline-flex px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md">Available</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">Harvest Grain Bowl</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">Union Grain Kitchen</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">₹240.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">₹204.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">₹192.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="inline-flex px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md">Available</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">Oat Latte &amp; Croissant</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">BioSci Espresso Cart</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">₹180.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">₹153.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">₹144.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="inline-flex px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md">Available</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">Miso Ramen Bowl</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">North Noodle Bar</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">₹260.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">₹221.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-secondary tabular-nums">₹208.00</span>
+                </td>
+                <td class="px-gutter-lg py-gutter-md">
+                  <span class="inline-flex px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md">Available</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    function unlockAdmin(e) {
+      e.preventDefault();
+      const input = document.getElementById('admin-pass-input');
+      const errorEl = document.getElementById('admin-pass-error');
+      const overlay = document.getElementById('admin-lock-overlay');
+      const shell = document.getElementById('admin-shell');
+      const val = (input?.value || '').trim();
+
+      if (val === '1234') {
+        try {
+          sessionStorage.setItem('campus_bite_admin_unlocked', 'true');
+          localStorage.setItem('campus_bite_admin_unlocked', 'true');
+        } catch (err) {}
+        if (errorEl) errorEl.setAttribute('hidden', '');
+        if (overlay) overlay.setAttribute('hidden', '');
+        if (shell) shell.removeAttribute('hidden');
+        renderAdminStats();
+        renderLiveOrders();
+      } else {
+        if (errorEl) errorEl.removeAttribute('hidden');
+        if (input) input.focus();
+      }
+    }
+
+    function lockAdmin() {
+      try {
+        sessionStorage.removeItem('campus_bite_admin_unlocked');
+        localStorage.removeItem('campus_bite_admin_unlocked');
+      } catch (err) {}
+      const input = document.getElementById('admin-pass-input');
+      const errorEl = document.getElementById('admin-pass-error');
+      const overlay = document.getElementById('admin-lock-overlay');
+      const shell = document.getElementById('admin-shell');
+      if (input) input.value = '';
+      if (errorEl) errorEl.setAttribute('hidden', '');
+      if (shell) shell.setAttribute('hidden', '');
+      if (overlay) overlay.removeAttribute('hidden');
+    }
+
+    try {
+      const hasUnlockParam = new URLSearchParams(window.location.search).get('unlocked') === '1';
+      if (
+        hasUnlockParam ||
+        sessionStorage.getItem('campus_bite_admin_unlocked') === 'true' ||
+        localStorage.getItem('campus_bite_admin_unlocked') === 'true'
+      ) {
+        sessionStorage.setItem('campus_bite_admin_unlocked', 'true');
+        const overlay = document.getElementById('admin-lock-overlay');
+        const shell = document.getElementById('admin-shell');
+        if (overlay) overlay.setAttribute('hidden', '');
+        if (shell) shell.removeAttribute('hidden');
+      }
+    } catch (err) {}
+
+    function renderAdminStats() {
+      let stats = { orders: 0, studentRedemptions: 0, facultyRedemptions: 0, savingsIssued: 0, revenueIssued: 0 };
+      try {
+        const raw = localStorage.getItem('campus_bite_admin_stats');
+        if (raw) stats = Object.assign(stats, JSON.parse(raw));
+      } catch (err) {}
+
+      const orders = Number(stats.orders || 0);
+      const stu = Number(stats.studentRedemptions || 0);
+      const fac = Number(stats.facultyRedemptions || 0);
+      const savings = Number(stats.savingsIssued || 0);
+
+      const kpiOrders = document.getElementById('kpi-orders');
+      const kpiOrdersSub = document.getElementById('kpi-orders-sub');
+      const kpiStudent = document.getElementById('kpi-student');
+      const kpiFaculty = document.getElementById('kpi-faculty');
+      const kpiSavings = document.getElementById('kpi-savings');
+      const kpiSavingsSub = document.getElementById('kpi-savings-sub');
+
+      if (kpiOrders) kpiOrders.textContent = orders;
+      if (kpiOrdersSub) kpiOrdersSub.textContent = orders === 1 ? '1 confirmed today' : `${orders} confirmed today`;
+      if (kpiStudent) kpiStudent.textContent = stu;
+      if (kpiFaculty) kpiFaculty.textContent = fac;
+      if (kpiSavings) kpiSavings.textContent = `₹${savings.toFixed(2)}`;
+      if (kpiSavingsSub) kpiSavingsSub.textContent = orders === 1 ? 'Across 1 order' : `Across ${orders} orders`;
+
+      const barOrders = document.getElementById('bar-orders');
+      const barStudent = document.getElementById('bar-student');
+      const barFaculty = document.getElementById('bar-faculty');
+      const barSavings = document.getElementById('bar-savings');
+
+      if (barOrders) barOrders.style.width = `${Math.min(100, orders * 20)}%`;
+      if (barStudent) barStudent.style.width = `${Math.min(100, stu * 25)}%`;
+      if (barFaculty) barFaculty.style.width = `${Math.min(100, fac * 25)}%`;
+      if (barSavings) barSavings.style.width = `${Math.min(100, (savings / 200) * 100)}%`;
+    }
+
+    function renderLiveOrders() {
+      renderAdminStats();
+      const bar = document.getElementById('live-orders-bar');
+      const countEl = document.getElementById('live-orders-count');
+      if (!bar) return;
+
+      let orders = [];
+      try {
+        orders = JSON.parse(localStorage.getItem('campus_bite_live_orders') || '[]');
+      } catch (err) {
+        orders = [];
+      }
+
+      if (countEl) {
+        countEl.textContent = orders.length === 1 ? '1 live' : `${orders.length} live`;
+      }
+
+      if (!Array.isArray(orders) || orders.length === 0) {
+        bar.innerHTML = '<p class="text-body-md text-light-on-surface-variant">No live orders right now. Orders appear here after payment is confirmed.</p>';
+        return;
+      }
+
+      bar.innerHTML = orders.map((order, idx) => {
+        const status = order.status || 'In Order';
+        let statusClass = 'px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container text-label-md shrink-0';
+        if (status === 'Confirmed' || status === 'Preparing') {
+          statusClass = 'px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary text-label-md shrink-0';
+        } else if (status === 'Rejected') {
+          statusClass = 'px-gutter-md py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container text-label-md shrink-0';
+        }
+
+        let actionsHtml = '';
+        if (status === 'Preparing') {
+          actionsHtml = `
+            <button type="button" onclick="markOrderReady(${idx})" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container text-label-md transition-colors duration-state-change">
+              Ready
+            </button>
+          `;
+        } else if (status === 'Prepared' || status === 'Rejected') {
+          actionsHtml = `
+            <button type="button" onclick="dismissOrder(${idx})" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:border-light-primary text-label-md transition-colors duration-state-change">
+              Clear
+            </button>
+          `;
+        } else {
+          actionsHtml = `
+            <button type="button" onclick="acceptOrder(${idx})" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container text-label-md transition-colors duration-state-change">
+              Accept
+            </button>
+            <button type="button" onclick="rejectOrder(${idx})" class="px-gutter-md py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container hover:opacity-90 text-label-md transition-colors duration-state-change">
+              Reject
+            </button>
+          `;
+        }
+
+        const tokenHtml = order.token
+          ? `<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-md text-light-on-surface shrink-0">#${order.token}</span>`
+          : '';
+
+        return `
+          <div class="flex items-center justify-between gap-gutter-md py-gutter-sm flex-wrap ${idx > 0 ? 'border-t border-light-outline-variant' : ''}">
+            <div class="flex items-center gap-gutter-md flex-wrap">
+              <span class="${statusClass}">${status}</span>
+              ${tokenHtml}
+              <div class="flex flex-col">
+                <span class="text-title-sm text-light-on-surface">${order.name} × ${order.qty}</span>
+                <span class="text-body-sm text-light-on-surface-variant">${order.kitchen} · ${order.role || 'Student Pass'} · ${order.time || 'Just now'}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-mono text-mono-md text-light-primary tabular-nums mr-gutter-xs">₹${Number(order.price || 0).toFixed(2)}</span>
+              ${actionsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateOrderStatus(index, newStatus) {
+      try {
+        const orders = JSON.parse(localStorage.getItem('campus_bite_live_orders') || '[]');
+        if (orders[index]) {
+          orders[index].status = newStatus;
+          localStorage.setItem('campus_bite_live_orders', JSON.stringify(orders));
+          const profileOrders = JSON.parse(localStorage.getItem('campus_bite_profile_orders') || '[]');
+          if (Array.isArray(profileOrders) && profileOrders[index]) {
+            profileOrders[index].status = newStatus;
+            localStorage.setItem('campus_bite_profile_orders', JSON.stringify(profileOrders));
+          }
+          if (typeof BroadcastChannel !== 'undefined') {
+            const ch = new BroadcastChannel('campus_bite_sync');
+            ch.postMessage({ type: 'orders_updated', status: newStatus });
+            ch.close();
+          }
+        }
+      } catch (err) {}
+      renderLiveOrders();
+    }
+
+    function acceptOrder(index) {
+      updateOrderStatus(index, 'Preparing');
+    }
+
+    function rejectOrder(index) {
+      updateOrderStatus(index, 'Rejected');
+    }
+
+    function markOrderReady(index) {
+      updateOrderStatus(index, 'Prepared');
+    }
+
+    function dismissOrder(index) {
+      try {
+        const orders = JSON.parse(localStorage.getItem('campus_bite_live_orders') || '[]');
+        orders.splice(index, 1);
+        localStorage.setItem('campus_bite_live_orders', JSON.stringify(orders));
+        if (typeof BroadcastChannel !== 'undefined') {
+          const ch = new BroadcastChannel('campus_bite_sync');
+          ch.postMessage({ type: 'orders_updated' });
+          ch.close();
+        }
+      } catch (err) {}
+      renderLiveOrders();
+    }
+
+    const adminDict = {
+      hi: {
+        'Admin Access Locked': 'एडमिन एक्सेस लॉक है',
+        'Enter the admin password to open Dining Operations.': 'डाइनिंग संचालन खोलने के लिए एडमिन पासवर्ड दर्ज करें।',
+        'Admin password': 'एडमिन पासवर्ड',
+        'Incorrect password. Only authorized admin can access this page.': 'गलत पासवर्ड। केवल अधिकृत एडमिन ही इस पेज को खोल सकता है।',
+        'Unlock Admin': 'एडमिन अनलॉक करें',
+        'Back to Student Login': 'छात्र लॉगिन पर वापस जाएं',
+        'Campus Bite': 'कैंपस बाइट',
+        'Dining Admin': 'डाइनिंग एडमिन',
+        'Overview': 'सारांश',
+        'Discount Rules': 'छूट नियम',
+        'Campus Menus': 'कैंपस मेनू',
+        'Live Orders': 'लाइव ऑर्डर',
+        'Back to Menu': 'मेनू पर वापस जाएं',
+        'Open Student Login': 'छात्र लॉगिन खोलें',
+        'Lock Admin': 'एडमिन लॉक करें',
+        'Campus Dining Operations': 'कैंपस डाइनिंग संचालन',
+        'Manage Student Pass and Faculty Perk discounts, kitchen menus, and live pickup orders.': 'छात्र पास और फैकल्टी छूट, रसोई मेनू और लाइव पिकअप ऑर्डर प्रबंधित करें।',
+        'Add menu item': 'मेनू आइटम जोड़ें',
+        "Today's Orders": 'आज के ऑर्डर',
+        'Student Redemptions': 'छात्र उपयोग',
+        'Faculty Redemptions': 'फैकल्टी उपयोग',
+        'Campus Savings Issued': 'जारी कैंपस बचत',
+        '15% Student Pass': '15% छात्र पास',
+        '20% Faculty Perk': '20% फैकल्टी लाभ',
+        'Refresh': 'रीफ्रेश करें',
+        'No live orders right now. Orders added from the menu appear here automatically.': 'अभी कोई लाइव ऑर्डर नहीं है। मेनू से जोड़े गए ऑर्डर यहाँ अपने आप दिखाई देते हैं।',
+        'Mark ready': 'तैयार चिह्नित करें',
+        'Role Discount Rules': 'भूमिका छूट नियम',
+        'Student Pass': 'छात्र पास',
+        'Verified .edu student accounts': 'सत्यापित छात्र खाते',
+        'Faculty Perk': 'फैकल्टी लाभ',
+        'University faculty & staff IDs': 'विश्वविद्यालय फैकल्टी और स्टाफ आईडी',
+        'Active': 'सक्रिय',
+        'Discount rate:': 'छूट दर:',
+        'Edit rate': 'दर संपादित करें',
+        'Menu & Discounted Pricing': 'मेनू और रियायती मूल्य',
+        'Showing 4 featured items': '4 प्रमुख आइटम दिखाए जा रहे हैं',
+        'Menu Item': 'मेनू आइटम',
+        'Kitchen': 'रसोई',
+        'Base Price': 'आधार मूल्य',
+        'Student (15%)': 'छात्र (15%)',
+        'Faculty (20%)': 'फैकल्टी (20%)',
+        'Status': 'स्थिति',
+        'Available': 'उपलब्ध'
+      },
+      bn: {
+        'Admin Access Locked': 'অ্যাডমিন অ্যাক্সেস লক করা',
+        'Enter the admin password to open Dining Operations.': 'ডাইনিং অপারেশন খুলতে অ্যাডমিন পাসওয়ার্ড লিখুন।',
+        'Admin password': 'অ্যাডমিন পাসওয়ার্ড',
+        'Incorrect password. Only authorized admin can access this page.': 'ভুল পাসওয়ার্ড। শুধুমাত্র অনুমোদিত অ্যাডমিন এই পেজ খুলতে পারবেন।',
+        'Unlock Admin': 'অ্যাডমিন আনলক করুন',
+        'Back to Student Login': 'শিক্ষার্থী লগইনে ফিরে যান',
+        'Campus Bite': 'ক্যাম্পাস বাইট',
+        'Dining Admin': 'ডাইনিং অ্যাডমিন',
+        'Overview': 'সংক্ষিপ্তসার',
+        'Discount Rules': 'ছাড়ের নিয়ম',
+        'Campus Menus': 'ক্যাম্পাস মেনু',
+        'Live Orders': 'লাইভ অর্ডার',
+        'Back to Menu': 'মেনুতে ফিরে যান',
+        'Open Student Login': 'শিক্ষার্থী লগইন খুলুন',
+        'Lock Admin': 'অ্যাডমিন লক করুন',
+        'Campus Dining Operations': 'ক্যাম্পাস ডাইনিং অপারেশন',
+        'Manage Student Pass and Faculty Perk discounts, kitchen menus, and live pickup orders.': 'শিক্ষার্থী ও ফ্যাকাল্টি ছাড়, রান্নাঘরের মেনু এবং লাইভ পিকআপ অর্ডার পরিচালনা করুন।',
+        'Add menu item': 'মেনু আইটেম যোগ করুন',
+        "Today's Orders": 'আজকের অর্ডার',
+        'Student Redemptions': 'শিক্ষার্থী ব্যবহার',
+        'Faculty Redemptions': 'ফ্যাকাল্টি ব্যবহার',
+        'Campus Savings Issued': 'প্রদত্ত ক্যাম্পাস সাশ্রয়',
+        '15% Student Pass': '১৫% শিক্ষার্থী পাস',
+        '20% Faculty Perk': '২০% ফ্যাকাল্টি সুবিধা',
+        'Refresh': 'রিফ্রেশ করুন',
+        'No live orders right now. Orders added from the menu appear here automatically.': 'এই মুহূর্তে কোনো লাইভ অর্ডার নেই। মেনু থেকে যোগ করা অর্ডার এখানে স্বয়ংক্রিয়ভাবে দেখা যাবে।',
+        'Mark ready': 'প্রস্তুত চিহ্নিত করুন',
+        'Role Discount Rules': 'ভূমিকা ছাড়ের নিয়ম',
+        'Student Pass': 'শিক্ষার্থী পাস',
+        'Verified .edu student accounts': 'যাচাইকৃত শিক্ষার্থী অ্যাকাউন্ট',
+        'Faculty Perk': 'ফ্যাকাল্টি সুবিধা',
+        'University faculty & staff IDs': 'বিশ্ববিদ্যালয় ফ্যাকাল্টি ও স্টাফ আইডি',
+        'Active': 'সক্রিয়',
+        'Discount rate:': 'ছাড়ের হার:',
+        'Edit rate': 'হার সম্পাদনা করুন',
+        'Menu & Discounted Pricing': 'মেনু ও ছাড়যুক্ত মূল্য',
+        'Showing 4 featured items': '৪টি প্রধান আইটেম দেখানো হচ্ছে',
+        'Menu Item': 'মেনু আইটেম',
+        'Kitchen': 'রান্নাঘর',
+        'Base Price': 'মূল দাম',
+        'Student (15%)': 'শিক্ষার্থী (১৫%)',
+        'Faculty (20%)': 'ফ্যাকাল্টি (২০%)',
+        'Status': 'অবস্থা',
+        'Available': 'উপলব্ধ'
+      }
+    };
+
+    function translateAdminPattern(text, lang) {
+      if (lang === 'hi') {
+        return text
+          .replace(/^(\d+) confirmed today$/, 'आज $1 पुष्ट')
+          .replace(/^Across (\d+) orders$/, '$1 ऑर्डर में')
+          .replace(/^(\d+) live$/, '$1 लाइव');
+      }
+      if (lang === 'bn') {
+        return text
+          .replace(/^(\d+) confirmed today$/, 'আজ $1টি নিশ্চিত')
+          .replace(/^Across (\d+) orders$/, '$1টি অর্ডারে')
+          .replace(/^(\d+) live$/, '$1টি লাইভ');
+      }
+      return text;
+    }
+
+    let isTranslatingAdmin = false;
+    function applyAdminLanguage() {
+      if (isTranslatingAdmin) return;
+      isTranslatingAdmin = true;
+      try {
+        let lang = 'en';
+        try {
+          const saved = localStorage.getItem('campus_bite_lang');
+          if (saved === 'en' || saved === 'hi' || saved === 'bn') lang = saved;
+        } catch (err) {}
+        const dict = adminDict[lang] || {};
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+        let node;
+        while ((node = walker.nextNode())) {
+          const parent = node.parentElement;
+          if (!parent || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE' || parent.classList.contains('material-symbols-outlined')) continue;
+          if (node._enText === undefined) node._enText = node.nodeValue;
+          const trimmed = node._enText.trim();
+          if (!trimmed) continue;
+          const nextVal = lang === 'en'
+            ? node._enText
+            : (dict[trimmed] ? node._enText.replace(trimmed, dict[trimmed]) : (() => {
+                const pat = translateAdminPattern(trimmed, lang);
+                return pat !== trimmed ? node._enText.replace(trimmed, pat) : node._enText;
+              })());
+          if (node.nodeValue !== nextVal) node.nodeValue = nextVal;
+        }
+      } finally {
+        isTranslatingAdmin = false;
+      }
+    }
+
+    Object.assign(adminDict.hi, {
+      'Accept': 'स्वीकार करें',
+      'Reject': 'अस्वीकार करें',
+      'Ready': 'तैयार',
+      'Prepared': 'तैयार है',
+      'Rejected': 'अस्वीकृत',
+      'Clear': 'हटाएं'
+    });
+    Object.assign(adminDict.bn, {
+      'Accept': 'গ্রহণ করুন',
+      'Reject': 'প্রত্যাখ্যান করুন',
+      'Ready': 'প্রস্তুত',
+      'Prepared': 'প্রস্তুত হয়েছে',
+      'Rejected': 'প্রত্যাখ্যাত',
+      'Clear': 'মুছুন'
+    });
+
+    let lastAdminOrdersSnapshot = '';
+    function checkAdminOrderUpdates() {
+      let snap = '';
+      try {
+        snap = (localStorage.getItem('campus_bite_live_orders') || '') + '|' + (localStorage.getItem('campus_bite_admin_stats') || '');
+      } catch (err) {}
+      if (snap !== lastAdminOrdersSnapshot) {
+        lastAdminOrdersSnapshot = snap;
+        renderAdminStats();
+        renderLiveOrders();
+      }
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'campus_bite_live_orders' || e.key === 'campus_bite_admin_stats') {
+        checkAdminOrderUpdates();
+      }
+      if (e.key === 'campus_bite_lang') applyAdminLanguage();
+    });
+    window.addEventListener('focus', () => {
+      applyAdminLanguage();
+      checkAdminOrderUpdates();
+    });
+    window.addEventListener('pageshow', () => {
+      applyAdminLanguage();
+      checkAdminOrderUpdates();
+    });
+    try {
+      if (typeof BroadcastChannel !== 'undefined') {
+        const ch = new BroadcastChannel('campus_bite_sync');
+        ch.onmessage = (ev) => {
+          if (ev.data && ev.data.type === 'lang_changed') applyAdminLanguage();
+          if (ev.data && (ev.data.type === 'orders_updated' || ev.data.type === 'orders_confirmed')) {
+            checkAdminOrderUpdates();
+          }
+        };
+      }
+    } catch (err) {}
+    setInterval(checkAdminOrderUpdates, 800);
+    try {
+      const mo = new MutationObserver(() => applyAdminLanguage());
+      mo.observe(document.body, { childList: true, subtree: true });
+    } catch (err) {}
+    setInterval(applyAdminLanguage, 800);
+
+    renderAdminStats();
+    renderLiveOrders();
+    applyAdminLanguage();
+  </script>
+
+
+
+</body></html>

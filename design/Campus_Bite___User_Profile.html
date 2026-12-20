@@ -1,0 +1,875 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — Campus Bite</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="526bcb48531d28c1===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#1F5E5B',
+        'on-success': '#FFFFFF',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#973311',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B84A27',
+        'light-on-primary-container': '#FFECE7',
+        'light-secondary': '#2A6864',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEEBE7',
+        'light-on-secondary-container': '#134744',
+        'light-tertiary': '#005C7A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00769B',
+        'light-on-tertiary-container': '#E1F3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF6F0',
+        'light-on-background': '#241916',
+        'light-surface': '#FAF6F0',
+        'light-surface-dim': '#E5DACB',
+        'light-surface-bright': '#FAF6F0',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4EDE4',
+        'light-surface-container': '#EDE4D8',
+        'light-surface-container-high': '#E6DBCD',
+        'light-surface-container-highest': '#DFD2C2',
+        'light-on-surface': '#241916',
+        'light-surface-variant': '#F2E6DA',
+        'light-on-surface-variant': '#57423C',
+        'light-outline': '#8B716A',
+        'light-outline-variant': '#DEC0B8',
+        'light-inverse-surface': '#3A2D2A',
+        'light-inverse-on-surface': '#FFEDE8',
+        'light-inverse-primary': '#FFB59F',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Nunito Sans"', 'sans-serif'],
+        'body': ['"Nunito Sans"', 'sans-serif'],
+        'label': ['"Nunito Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Nunito+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-screen w-full max-w-md mx-auto flex flex-col bg-light-surface pb-24">
+
+    <!-- Shared Mobile Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">restaurant</span>
+        </span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Campus Bite</span>
+      </div>
+      <div class="relative flex items-center gap-gutter-sm">
+        <button id="profile-menu-btn" type="button" onclick="toggleProfileMenu()" aria-haspopup="true" aria-expanded="false" aria-label="Profile options" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:border-light-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">more_vert</span>
+        </button>
+
+        <!-- Three-dot Dropdown Menu -->
+        <div id="profile-dropdown" hidden role="menu" aria-label="Profile menu" class="absolute right-0 top-12 w-60 rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-sm flex flex-col gap-gutter-xs z-40">
+          <button type="button" role="menuitem" onclick="openSettingsNotice()" class="w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">settings</span>
+              <span id="menu-settings-label" data-design-text-token="label-lg" class="text-label-lg">Settings</span>
+            </span>
+            <span class="material-symbols-outlined text-body-lg text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </button>
+
+          <button id="language-toggle-btn" type="button" role="menuitem" aria-expanded="true" onclick="toggleLanguageList()" class="w-full flex items-center justify-between px-gutter-md py-gutter-sm rounded-md text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant" aria-hidden="true">translate</span>
+              <span id="menu-language-label" data-design-text-token="label-lg" class="text-label-lg">Language</span>
+            </span>
+            <span id="active-lang-pill" data-design-text-token="label-md" class="text-label-md text-light-secondary">English</span>
+          </button>
+
+          <!-- Language Options (English default, Hindi, Bengali) -->
+          <div id="language-submenu" class="pl-gutter-xl pr-gutter-xs pb-gutter-xs flex flex-col gap-gutter-xs">
+            <button id="lang-en" type="button" onclick="setLanguage(&#39;en&#39;)" class="w-full flex items-center justify-between px-gutter-md py-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container">
+              <span data-design-text-token="label-md" class="text-label-md">English</span>
+              <span id="check-en" class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+            </button>
+            <button id="lang-hi" type="button" onclick="setLanguage(&#39;hi&#39;)" class="w-full flex items-center justify-between px-gutter-md py-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-md" class="text-label-md">हिन्दी (Hindi)</span>
+              <span id="check-hi" hidden class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+            </button>
+            <button id="lang-bn" type="button" onclick="setLanguage(&#39;bn&#39;)" class="w-full flex items-center justify-between px-gutter-md py-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+              <span data-design-text-token="label-md" class="text-label-md">বাংলা (Bengali)</span>
+              <span id="check-bn" hidden class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+            </button>
+          </div>
+
+          <div class="h-px bg-light-outline-variant my-gutter-xs"></div>
+
+          <a href="../campus-bite-login/CampusBiteLogin.html" role="menuitem" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md text-light-error hover:bg-light-error-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span id="menu-signout-label" data-design-text-token="label-lg" class="text-label-lg">Sign out</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Profile Content -->
+    <main class="flex flex-col gap-gutter-xl px-page-margin pt-gutter-xl">
+
+      <!-- Role Switcher for Demo Clarity -->
+      <div class="flex items-center justify-between">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Your Campus Pass</h1>
+        <button id="role-switch-pill" type="button" onclick="toggleProfileRole()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">swap_horiz</span>
+          <span id="switch-label" data-design-text-token="label-md" class="text-label-md">Preview Faculty</span>
+        </button>
+      </div>
+
+      <!-- Identity & Verified Discount Card -->
+      <section class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-lg">
+          <button id="profile-avatar-btn" type="button" onclick="openAvatarChooser()" aria-label="Add profile picture" class="relative w-16 h-16 rounded-full bg-light-surface-container-low border border-dashed border-light-outline-variant hover:border-light-primary flex items-center justify-center shrink-0 overflow-hidden transition-colors duration-state-change group">
+            <img id="profile-avatar" hidden src alt="Profile picture" class="w-full h-full object-cover">
+            <span id="profile-avatar-empty" class="flex flex-col items-center justify-center text-light-on-surface-variant group-hover:text-light-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add_a_photo</span>
+            </span>
+          </button>
+          <div class="flex flex-col gap-gutter-xs min-w-0">
+            <div class="flex items-center gap-gutter-sm flex-wrap">
+              <h2 id="profile-name" data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Maya Lin</h2>
+              <!-- COMPONENT: chip-with-icon -->
+              <span id="profile-tier-badge" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container">
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                <span id="profile-tier-text" data-design-text-token="label-md" class="text-label-md">15% Student Pass</span>
+              </span>
+            </div>
+            <p id="profile-meta" data-design-text-token="body-md" class="text-body-md text-light-on-surface-variant">M.S. Bioengineering · maya.lin@oakridge.edu</p>
+            <div class="flex items-center gap-gutter-md flex-wrap">
+              <span id="profile-id" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">ID: STU-20489</span>
+              <button id="profile-photo-action" type="button" onclick="openAvatarChooser()" data-design-text-token="label-md" class="text-label-md text-light-primary hover:underline">Add photo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Digital QR Pickup Pass Strip -->
+        <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="text-label-md text-light-secondary">Active at all 6 campus kitchens</span>
+            <p id="pass-perks" data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">
+              Scan at the counter or order ahead to save 15% automatically.
+            </p>
+          </div>
+          <div class="w-14 h-14 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-display-lg-mobile text-light-on-surface" aria-hidden="true">qr_code_2</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Campus Wallet & Savings Metrics -->
+      <section class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Order Spend</span>
+          <span id="wallet-balance" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">₹0.00</span>
+          <span id="wallet-sub" data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">0 items added</span>
+        </article>
+        <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <span data-design-text-token="label-md" class="text-label-md text-light-on-surface-variant">Saved This Time</span>
+          <span id="savings-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-secondary tabular-nums">₹0.00</span>
+          <span id="savings-count" data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Across 0 orders</span>
+        </article>
+      </section>
+
+      <!-- Recent Discounted Orders -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Your Added Items</h2>
+          <a href="../campus-bite-menu/CampusBiteMenu.html" data-design-text-token="label-md" class="text-label-md text-light-primary hover:underline">Add from menu</a>
+        </div>
+
+        <div id="profile-recent-orders" class="flex flex-col gap-gutter-sm">
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">No items added yet</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Add food or thalis from the menu to see them here.</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">₹0.00</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Dietary Preferences -->
+      <section class="flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Dietary Preferences</h2>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <!-- COMPONENT: chip-input -->
+          <span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface">
+            <span data-design-text-token="label-md" class="text-label-md">Vegetarian</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface">
+            <span data-design-text-token="label-md" class="text-label-md">Oat Milk</span>
+          </span>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface">
+            <span data-design-text-token="label-md" class="text-label-md">No Peanuts</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Primary CTA to Browse Discounted Menu -->
+      <a href="../campus-bite-menu/CampusBiteMenu.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-full bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_dining</span>
+        <span data-design-text-token="label-lg" class="text-label-lg">Browse discounted menu</span>
+      </a>
+
+    </main>
+
+    <!-- Shared Mobile Bottom Navigation -->
+    <nav aria-label="Primary" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xl py-gutter-sm grid grid-cols-3">
+      <a href="../campus-bite-menu/CampusBiteMenu.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">restaurant_menu</span>
+        <span data-design-text-token="label-md" class="text-label-md">Menu</span>
+      </a>
+      <a href="../campus-bite-menu/CampusBiteMenu.html#orders" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="label-md" class="text-label-md">Orders</span>
+      </a>
+      <a href="../user-profile/UserProfile.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-primary">
+        <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+        <span data-design-text-token="label-md" class="text-label-md">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    let activeRole = 'student';
+    let savedEmail = '';
+    let savedName = '';
+    let isVerified = true;
+    try {
+      const saved = localStorage.getItem('campus_bite_role');
+      if (saved === 'faculty' || saved === 'student' || saved === 'others') activeRole = saved;
+      savedEmail = localStorage.getItem('campus_bite_email') || '';
+      savedName = localStorage.getItem('campus_bite_name') || '';
+      const v = localStorage.getItem('campus_bite_verified');
+      if (v === 'false') isVerified = false;
+    } catch (err) {}
+
+    function renderRole(role, useStoredIdentity) {
+      activeRole = role;
+      const nameEl = document.getElementById('profile-name');
+      const tierBadge = document.getElementById('profile-tier-badge');
+      const tierEl = document.getElementById('profile-tier-text');
+      const metaEl = document.getElementById('profile-meta');
+      const idEl = document.getElementById('profile-id');
+      const perksEl = document.getElementById('pass-perks');
+      const switchEl = document.getElementById('switch-label');
+
+      if (role === 'others' || (useStoredIdentity && !isVerified)) {
+        nameEl.textContent = (useStoredIdentity && savedName) ? savedName : 'Alex Guest';
+        const displayEmail = (useStoredIdentity && savedEmail) ? savedEmail : 'alex.guest@gmail.com';
+        tierBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-error-container text-light-on-error-container';
+        const iconEl = tierBadge.querySelector('.material-symbols-outlined');
+        if (iconEl) iconEl.textContent = 'info';
+        tierEl.textContent = '0% · Personal Gmail';
+        metaEl.textContent = `Personal Account · ${displayEmail}`;
+        idEl.textContent = 'ID: GUEST-001 · Unverified';
+        perksEl.textContent = 'Personal Gmail accounts get 0% discount. Sign in with a verified Student or Faculty email for 15%–20% off.';
+        switchEl.textContent = 'Preview Student';
+      } else if (role === 'faculty') {
+        nameEl.textContent = (useStoredIdentity && savedName) ? savedName : 'Dr. Marcus Vance';
+        const displayEmail = (useStoredIdentity && savedEmail) ? savedEmail : 'm.vance@oakridge.edu';
+        tierBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container';
+        const iconEl = tierBadge.querySelector('.material-symbols-outlined');
+        if (iconEl) iconEl.textContent = 'verified';
+        tierEl.textContent = '20% Faculty Pass · Verified';
+        metaEl.textContent = `Verified Faculty · ${displayEmail}`;
+        idEl.textContent = 'ID: FAC-1092';
+        perksEl.textContent = 'Includes 20% off all kitchens plus priority faculty counter pickup.';
+        switchEl.textContent = 'Preview Student';
+      } else {
+        nameEl.textContent = (useStoredIdentity && savedName) ? savedName : 'Maya Lin';
+        const displayEmail = (useStoredIdentity && savedEmail) ? savedEmail : 'maya.lin@oakridge.edu';
+        tierBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container';
+        const iconEl = tierBadge.querySelector('.material-symbols-outlined');
+        if (iconEl) iconEl.textContent = 'verified';
+        tierEl.textContent = '15% Student Pass · Verified';
+        metaEl.textContent = `Verified Student · ${displayEmail}`;
+        idEl.textContent = 'ID: STU-20489';
+        perksEl.textContent = 'Scan at the counter or order ahead to save 15% automatically.';
+        switchEl.textContent = 'Preview Faculty';
+      }
+    }
+
+    function toggleProfileRole() {
+      const next = activeRole === 'student' ? 'faculty' : 'student';
+      try {
+        localStorage.setItem('campus_bite_role', next);
+        localStorage.setItem('campus_bite_verified', 'true');
+      } catch (err) {}
+      isVerified = true;
+      renderRole(next, false);
+    }
+
+    let activeLang = 'en';
+    try {
+      const savedLang = localStorage.getItem('campus_bite_lang');
+      if (savedLang === 'en' || savedLang === 'hi' || savedLang === 'bn') activeLang = savedLang;
+    } catch (err) {}
+
+    const i18n = {
+      en: { label: 'English' },
+      hi: { label: 'हिन्दी' },
+      bn: { label: 'বাংলা' }
+    };
+
+    const pageDict = {
+      hi: {
+        'Campus Bite': 'कैंपस बाइट',
+        'Settings': 'सेटिंग्स',
+        'Language': 'भाषा',
+        'Sign out': 'साइन आउट',
+        'Your Campus Pass': 'आपका कैंपस पास',
+        'Preview Faculty': 'फैकल्टी देखें',
+        'Preview Student': 'छात्र देखें',
+        '15% Student Pass': '15% छात्र पास',
+        '15% Student Pass · Verified': '15% छात्र पास · सत्यापित',
+        '20% Faculty Perk · Verified': '20% फैकल्टी लाभ · सत्यापित',
+        'Personal Email · No Discount': 'व्यक्तिगत ईमेल · कोई छूट नहीं',
+        'Active at all 6 campus kitchens': 'सभी 6 कैंपस रसोई में सक्रिय',
+        'Scan at the counter or order ahead to save 15% automatically.': '15% स्वतः बचाने के लिए काउंटर पर स्कैन करें या पहले ऑर्डर करें।',
+        'Scan at the counter or order ahead to save 20% automatically.': '20% स्वतः बचाने के लिए काउंटर पर स्कैन करें या पहले ऑर्डर करें।',
+        'Personal Gmail/email accounts do not receive campus discounts. Sign in with a verified student or faculty email for 15–20% off.': 'व्यक्तिगत ईमेल खातों पर कैंपस छूट नहीं मिलती। 15–20% छूट के लिए सत्यापित छात्र या फैकल्टी ईमेल से लॉग इन करें।',
+        'Order Spend': 'ऑर्डर खर्च',
+        'Saved This Time': 'इस बार की बचत',
+        '0 items added': '0 आइटम जोड़े गए',
+        '1 item added': '1 आइटम जोड़ा गया',
+        'Across 0 orders': '0 ऑर्डर में',
+        'Across 1 order item': '1 ऑर्डर आइटम में',
+        'Your Added Items': 'आपके जोड़े गए आइटम',
+        'Add from menu': 'मेनू से जोड़ें',
+        'No items added yet': 'अभी तक कोई आइटम नहीं जोड़ा गया',
+        'Add food or thalis from the menu to see them here.': 'उन्हें यहाँ देखने के लिए मेनू से कोई भी भोजन या थाली जोड़ें।',
+        'Dietary Preferences': 'आहार प्राथमिकताएं',
+        'Vegetarian': 'शाकाहारी',
+        'Oat Milk': 'ओट मिल्क',
+        'No Peanuts': 'मूंगफली रहित',
+        'Browse discounted menu': 'रियायती मेनू देखें',
+        'Menu': 'मेनू',
+        'Orders': 'ऑर्डर',
+        'Profile': 'प्रोफ़ाइल'
+      },
+      bn: {
+        'Campus Bite': 'ক্যাম্পাস বাইট',
+        'Settings': 'সেটিংস',
+        'Language': 'ভাষা',
+        'Sign out': 'সাইন আউট',
+        'Your Campus Pass': 'আপনার ক্যাম্পাস পাস',
+        'Preview Faculty': 'ফ্যাকাল্টি দেখুন',
+        'Preview Student': 'শিক্ষার্থী দেখুন',
+        '15% Student Pass': '১৫% শিক্ষার্থী পাস',
+        '15% Student Pass · Verified': '১৫% শিক্ষার্থী পাস · যাচাইকৃত',
+        '20% Faculty Perk · Verified': '২০% ফ্যাকাল্টি সুবিধা · যাচাইকৃত',
+        'Personal Email · No Discount': 'ব্যক্তিগত ইমেল · কোনো ছাড় নেই',
+        'Active at all 6 campus kitchens': 'সব ৬টি ক্যাম্পাস রান্নাঘরে সক্রিয়',
+        'Scan at the counter or order ahead to save 15% automatically.': 'স্বয়ংক্রিয়ভাবে ১৫% সাশ্রয় করতে কাউন্টারে স্ক্যান করুন বা আগে অর্ডার করুন।',
+        'Scan at the counter or order ahead to save 20% automatically.': 'স্বয়ংক্রিয়ভাবে ২০% সাশ্রয় করতে কাউন্টারে স্ক্যান করুন বা আগে অর্ডার করুন।',
+        'Personal Gmail/email accounts do not receive campus discounts. Sign in with a verified student or faculty email for 15–20% off.': 'ব্যক্তিগত ইমেল অ্যাকাউন্টে ক্যাম্পাস ছাড় পাওয়া যায় না। ১৫–২০% ছাড়ের জন্য যাচাইকৃত শিক্ষার্থী বা ফ্যাকাল্টি ইমেল দিয়ে লগ ইন করুন।',
+        'Order Spend': 'অর্ডার খরচ',
+        'Saved This Time': 'এই বারের সাশ্রয়',
+        '0 items added': '০টি আইটেম যোগ করা হয়েছে',
+        '1 item added': '১টি আইটেম যোগ করা হয়েছে',
+        'Across 0 orders': '০টি অর্ডারে',
+        'Across 1 order item': '১টি অর্ডার আইটেমে',
+        'Your Added Items': 'আপনার যোগ করা আইটেম',
+        'Add from menu': 'মেনু থেকে যোগ করুন',
+        'No items added yet': 'এখনও কোনো আইটেম যোগ করা হয়নি',
+        'Add food or thalis from the menu to see them here.': 'এখানে দেখতে মেনু থেকে যেকোনো খাবার বা থালি যোগ করুন।',
+        'Dietary Preferences': 'খাদ্যতালিকার পছন্দ',
+        'Vegetarian': 'নিরামিষ',
+        'Oat Milk': 'ওট মিল্ক',
+        'No Peanuts': 'চিনাবাদাম ছাড়া',
+        'Browse discounted menu': 'ছাড়যুক্ত মেনু দেখুন',
+        'Menu': 'মেনু',
+        'Orders': 'অর্ডার',
+        'Profile': 'প্রোফাইল'
+      }
+    };
+
+    function translatePattern(text, lang) {
+      if (lang === 'hi') {
+        return text
+          .replace(/^(\d+)\s+items added$/, '$1 आइटम जोड़े गए')
+          .replace(/^Across\s+(\d+)\s+order items$/, '$1 ऑर्डर आइटम में')
+          .replace(/^Across\s+(\d+)\s+orders$/, '$1 ऑर्डर में')
+          .replace(/^(\d+)\s+(?:order|orders)\s+confirmed$/, '$1 ऑर्डर पुष्ट')
+          .replace(/^Saved\s+(₹[\d.,]+)$/, 'बचत $1')
+          .replace(/^Verified Student · (.+)$/, 'सत्यापित छात्र · $1')
+          .replace(/^Verified Faculty · (.+)$/, 'सत्यापित फैकल्टी · $1')
+          .replace(/^Personal Email · (.+)$/, 'व्यक्तिगत ईमेल · $1');
+      }
+      if (lang === 'bn') {
+        return text
+          .replace(/^(\d+)\s+items added$/, '$1টি আইটেম যোগ করা হয়েছে')
+          .replace(/^Across\s+(\d+)\s+order items$/, '$1টি অর্ডার আইটেমে')
+          .replace(/^Across\s+(\d+)\s+orders$/, '$1টি অর্ডারে')
+          .replace(/^(\d+)\s+(?:order|orders)\s+confirmed$/, '$1টি অর্ডার নিশ্চিত')
+          .replace(/^Saved\s+(₹[\d.,]+)$/, 'সাশ্রয় $1')
+          .replace(/^Verified Student · (.+)$/, 'যাচাইকৃত শিক্ষার্থী · $1')
+          .replace(/^Verified Faculty · (.+)$/, 'যাচাইকৃত ফ্যাকাল্টি · $1')
+          .replace(/^Personal Email · (.+)$/, 'ব্যক্তিগত ইমেল · $1');
+      }
+      return text;
+    }
+
+    function translateDom(lang) {
+      const dict = pageDict[lang] || {};
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentElement;
+        if (!parent || parent.tagName === 'SCRIPT' || parent.tagName === 'STYLE' || parent.classList.contains('material-symbols-outlined')) continue;
+        if (parent.closest('#language-submenu')) continue;
+        if (node._enText === undefined) node._enText = node.nodeValue;
+        const trimmed = node._enText.trim();
+        if (!trimmed) continue;
+        const nextVal = lang === 'en'
+          ? node._enText
+          : (dict[trimmed] ? node._enText.replace(trimmed, dict[trimmed]) : (() => {
+              const pat = translatePattern(trimmed, lang);
+              return pat !== trimmed ? node._enText.replace(trimmed, pat) : node._enText;
+            })());
+        if (node.nodeValue !== nextVal) node.nodeValue = nextVal;
+      }
+    }
+
+    function toggleProfileMenu() {
+      const dropdown = document.getElementById('profile-dropdown');
+      const btn = document.getElementById('profile-menu-btn');
+      const isHidden = dropdown.hasAttribute('hidden');
+      if (isHidden) {
+        dropdown.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        dropdown.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function toggleLanguageList() {
+      const sub = document.getElementById('language-submenu');
+      const btn = document.getElementById('language-toggle-btn');
+      const isHidden = sub.hasAttribute('hidden');
+      if (isHidden) {
+        sub.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+      } else {
+        sub.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function setLanguage(lang) {
+      activeLang = lang;
+      try { localStorage.setItem('campus_bite_lang', lang); } catch (err) {}
+      try {
+        if (typeof BroadcastChannel !== 'undefined') {
+          const ch = new BroadcastChannel('campus_bite_sync');
+          ch.postMessage({ type: 'lang_changed', lang });
+          ch.close();
+        }
+      } catch (err) {}
+      const copy = i18n[lang] || i18n.en;
+      document.getElementById('active-lang-pill').textContent = copy.label;
+      translateDom(lang);
+
+      ['en', 'hi', 'bn'].forEach((code) => {
+        const row = document.getElementById('lang-' + code);
+        const chk = document.getElementById('check-' + code);
+        if (code === lang) {
+          row.className = 'w-full flex items-center justify-between px-gutter-md py-gutter-xs rounded-md bg-light-secondary-container text-light-on-secondary-container';
+          chk.removeAttribute('hidden');
+        } else {
+          row.className = 'w-full flex items-center justify-between px-gutter-md py-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low';
+          chk.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    function openSettingsNotice() {
+      toggleProfileMenu();
+    }
+
+    document.addEventListener('click', (e) => {
+      const dropdown = document.getElementById('profile-dropdown');
+      const btn = document.getElementById('profile-menu-btn');
+      if (!dropdown.hasAttribute('hidden') && !dropdown.contains(e.target) && !btn.contains(e.target)) {
+        dropdown.setAttribute('hidden', '');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function renderProfileOrders() {
+      const listEl = document.getElementById('profile-recent-orders');
+      const walletEl = document.getElementById('wallet-balance');
+      const walletSubEl = document.getElementById('wallet-sub');
+      const savingsEl = document.getElementById('savings-total');
+      const savingsCountEl = document.getElementById('savings-count');
+
+      let liveOrders = [];
+      let profileOrders = [];
+      let adminStats = null;
+      try {
+        liveOrders = JSON.parse(localStorage.getItem('campus_bite_live_orders') || '[]');
+        profileOrders = JSON.parse(localStorage.getItem('campus_bite_profile_orders') || '[]');
+        const rawStats = localStorage.getItem('campus_bite_admin_stats');
+        if (rawStats) adminStats = JSON.parse(rawStats);
+      } catch (err) {
+        liveOrders = [];
+        profileOrders = [];
+      }
+
+      const orders = (Array.isArray(liveOrders) && liveOrders.length > 0)
+        ? liveOrders
+        : (Array.isArray(profileOrders) ? profileOrders : []);
+
+      if (orders.length === 0) {
+        const hasStats = adminStats && Number(adminStats.orders || 0) > 0;
+        const fallbackSpend = hasStats ? Number(adminStats.revenueIssued || 0) : 0;
+        const fallbackSaved = hasStats ? Number(adminStats.savingsIssued || 0) : 0;
+        const fallbackOrders = hasStats ? Number(adminStats.orders || 0) : 0;
+
+        if (walletEl) walletEl.textContent = `₹${fallbackSpend.toFixed(2)}`;
+        if (walletSubEl) walletSubEl.textContent = hasStats ? `${fallbackOrders} ${fallbackOrders === 1 ? 'order' : 'orders'} confirmed` : '0 items added';
+        if (savingsEl) savingsEl.textContent = `₹${fallbackSaved.toFixed(2)}`;
+        if (savingsCountEl) savingsCountEl.textContent = `Across ${fallbackOrders} ${fallbackOrders === 1 ? 'order' : 'orders'}`;
+        if (listEl) {
+          listEl.innerHTML = `
+            <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">${hasStats ? 'Order confirmed' : 'No items added yet'}</span>
+                <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">${hasStats ? 'Your confirmed order spend and savings are recorded above.' : 'Add food or thalis from the menu to see them here.'}</span>
+              </div>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">₹${fallbackSpend.toFixed(2)}</span>
+            </article>
+          `;
+        }
+        return;
+      }
+
+      let totalSpend = 0;
+      let totalSaved = 0;
+      let totalQty = 0;
+      orders.forEach((o) => {
+        totalSpend += Number(o.price || 0);
+        totalSaved += Number(o.saved || 0);
+        totalQty += Number(o.qty || 1);
+      });
+
+      if (walletEl) walletEl.textContent = `₹${totalSpend.toFixed(2)}`;
+      if (walletSubEl) walletSubEl.textContent = totalQty === 1 ? '1 item added' : `${totalQty} items added`;
+      if (savingsEl) savingsEl.textContent = `₹${totalSaved.toFixed(2)}`;
+      if (savingsCountEl) savingsCountEl.textContent = orders.length === 1 ? 'Across 1 order item' : `Across ${orders.length} order items`;
+
+      if (listEl) {
+        listEl.innerHTML = orders.map((o) => `
+          <article class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="title-sm" class="text-title-sm text-light-on-surface">${o.name} × ${o.qty}</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">${o.kitchen} · ${o.status || 'Confirmed'}</span>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface tabular-nums">₹${Number(o.price || 0).toFixed(2)}</span>
+              <span data-design-text-token="body-sm" class="text-body-sm text-light-secondary">Saved ₹${Number(o.saved || 0).toFixed(2)}</span>
+            </div>
+          </article>
+        `).join('');
+      }
+    }
+
+    try {
+      if (window.location.hash && window.location.hash.startsWith('#sync=')) {
+        const decoded = JSON.parse(decodeURIComponent(window.location.hash.slice(6)));
+        if (Array.isArray(decoded) && decoded.length > 0) {
+          localStorage.setItem('campus_bite_live_orders', JSON.stringify(decoded));
+        }
+      }
+    } catch (err) {}
+
+    let lastProfileOrderSnapshot = '';
+    function checkProfileOrderUpdates() {
+      let snapshot = '';
+      try {
+        snapshot = [
+          localStorage.getItem('campus_bite_live_orders') || '',
+          localStorage.getItem('campus_bite_profile_orders') || '',
+          localStorage.getItem('campus_bite_admin_stats') || '',
+        ].join('|');
+      } catch (err) {
+        snapshot = '';
+      }
+      if (snapshot !== lastProfileOrderSnapshot) {
+        lastProfileOrderSnapshot = snapshot;
+        renderProfileOrders();
+      }
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === 'campus_bite_live_orders' || e.key === 'campus_bite_profile_orders' || e.key === 'campus_bite_admin_stats') {
+        checkProfileOrderUpdates();
+      }
+    });
+    window.addEventListener('focus', checkProfileOrderUpdates);
+    window.addEventListener('pageshow', checkProfileOrderUpdates);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) checkProfileOrderUpdates();
+    });
+
+    try {
+      if (typeof BroadcastChannel !== 'undefined') {
+        const syncChannel = new BroadcastChannel('campus_bite_sync');
+        syncChannel.onmessage = () => checkProfileOrderUpdates();
+      }
+    } catch (err) {}
+
+    let isTranslatingProfile = false;
+    function safeTranslateProfile() {
+      if (isTranslatingProfile) return;
+      isTranslatingProfile = true;
+      try {
+        translateDom(activeLang);
+      } finally {
+        isTranslatingProfile = false;
+      }
+    }
+
+    try {
+      const mo = new MutationObserver(() => safeTranslateProfile());
+      mo.observe(document.body, { childList: true, subtree: true });
+    } catch (err) {}
+
+    Object.assign(pageDict.hi, {
+      'Add photo': 'फ़ोटो जोड़ें',
+      'Change photo': 'फ़ोटो बदलें',
+      'Add Profile Photo': 'प्रोफ़ाइल फ़ोटो जोड़ें',
+      'Choose from gallery or take a new photo.': 'गैलरी से चुनें या नया फ़ोटो लें।',
+      'Choose from Gallery': 'गैलरी से चुनें',
+      'Take Photo (Camera)': 'कैमरे से फ़ोटो लें',
+      'Remove Photo': 'फ़ोटो हटाएं',
+      'Cancel': 'रद्द करें'
+    });
+    Object.assign(pageDict.bn, {
+      'Add photo': 'ছবি যোগ করুন',
+      'Change photo': 'ছবি পরিবর্তন করুন',
+      'Add Profile Photo': 'প্রোফাইল ছবি যোগ করুন',
+      'Choose from gallery or take a new photo.': 'গ্যালারি থেকে বেছে নিন বা নতুন ছবি তুলুন।',
+      'Choose from Gallery': 'গ্যালারি থেকে বাছুন',
+      'Take Photo (Camera)': 'ক্যামেরা দিয়ে ছবি তুলুন',
+      'Remove Photo': 'ছবি সরান',
+      'Cancel': 'বাতিল করুন'
+    });
+
+    function applyAvatarUrl(dataUrl) {
+      const img = document.getElementById('profile-avatar');
+      const empty = document.getElementById('profile-avatar-empty');
+      const btn = document.getElementById('profile-avatar-btn');
+      const action = document.getElementById('profile-photo-action');
+      const removeBtn = document.getElementById('avatar-remove-btn');
+      if (dataUrl) {
+        if (img) {
+          img.src = dataUrl;
+          img.removeAttribute('hidden');
+        }
+        if (empty) empty.setAttribute('hidden', '');
+        if (btn) {
+          btn.classList.remove('border-dashed');
+          btn.classList.add('border-solid');
+        }
+        if (action) action.textContent = 'Change photo';
+        if (removeBtn) removeBtn.removeAttribute('hidden');
+      } else {
+        if (img) {
+          img.src = '';
+          img.setAttribute('hidden', '');
+        }
+        if (empty) empty.removeAttribute('hidden');
+        if (btn) {
+          btn.classList.add('border-dashed');
+          btn.classList.remove('border-solid');
+        }
+        if (action) action.textContent = 'Add photo';
+        if (removeBtn) removeBtn.setAttribute('hidden', '');
+      }
+      safeTranslateProfile();
+    }
+
+    function openAvatarChooser() {
+      const modal = document.getElementById('avatar-chooser-modal');
+      if (modal) modal.removeAttribute('hidden');
+    }
+
+    function closeAvatarChooser() {
+      const modal = document.getElementById('avatar-chooser-modal');
+      if (modal) modal.setAttribute('hidden', '');
+    }
+
+    function handleAvatarFile(input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const rawUrl = ev.target && ev.target.result;
+        if (!rawUrl) return;
+        const tempImg = new Image();
+        tempImg.onload = () => {
+          try {
+            const maxDim = 256;
+            const scale = Math.min(1, maxDim / Math.max(tempImg.width || 1, tempImg.height || 1));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(tempImg.width * scale));
+            canvas.height = Math.max(1, Math.round(tempImg.height * scale));
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              ctx.drawImage(tempImg, 0, 0, canvas.width, canvas.height);
+              const compressed = canvas.toDataURL('image/jpeg', 0.82);
+              try { localStorage.setItem('campus_bite_avatar', compressed); } catch (err) {}
+              applyAvatarUrl(compressed);
+            } else {
+              try { localStorage.setItem('campus_bite_avatar', rawUrl); } catch (err) {}
+              applyAvatarUrl(rawUrl);
+            }
+          } catch (err) {
+            try { localStorage.setItem('campus_bite_avatar', rawUrl); } catch (e2) {}
+            applyAvatarUrl(rawUrl);
+          }
+          closeAvatarChooser();
+        };
+        tempImg.src = rawUrl;
+      };
+      reader.readAsDataURL(file);
+      input.value = '';
+    }
+
+    function removeAvatar() {
+      try { localStorage.removeItem('campus_bite_avatar'); } catch (err) {}
+      applyAvatarUrl('');
+      closeAvatarChooser();
+    }
+
+    function loadSavedAvatar() {
+      let saved = '';
+      try { saved = localStorage.getItem('campus_bite_avatar') || ''; } catch (err) {}
+      applyAvatarUrl(saved);
+    }
+
+    setInterval(checkProfileOrderUpdates, 800);
+
+    renderRole(activeRole, true);
+    loadSavedAvatar();
+    setLanguage(activeLang);
+    checkProfileOrderUpdates();
+    safeTranslateProfile();
+  </script>
+
+  <!-- Add Profile Photo Modal (Gallery or Camera) -->
+  <div id="avatar-chooser-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-light-scrim/50 px-gutter-lg">
+    <section role="dialog" aria-modal="true" aria-labelledby="avatar-modal-title" class="w-full max-w-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="avatar-modal-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Add Profile Photo</h2>
+          <p data-design-text-token="body-sm" class="text-body-sm text-light-on-surface-variant">Choose from gallery or take a new photo.</p>
+        </div>
+        <button type="button" onclick="closeAvatarChooser()" aria-label="Close" class="p-gutter-xs rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <label class="w-full flex items-center gap-gutter-md px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary cursor-pointer transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">photo_library</span>
+          <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Choose from Gallery</span>
+          <input id="avatar-gallery-input" type="file" accept="image/*" onchange="handleAvatarFile(this)" class="sr-only">
+        </label>
+
+        <label class="w-full flex items-center gap-gutter-md px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary cursor-pointer transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-lg" class="text-label-lg text-light-on-surface">Take Photo (Camera)</span>
+          <input id="avatar-camera-input" type="file" accept="image/*" capture="user" onchange="handleAvatarFile(this)" class="sr-only">
+        </label>
+
+        <button id="avatar-remove-btn" hidden type="button" onclick="removeAvatar()" class="w-full flex items-center gap-gutter-md px-gutter-lg py-gutter-md rounded-md bg-light-error-container text-light-on-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+          <span data-design-text-token="label-lg" class="text-label-lg">Remove Photo</span>
+        </button>
+      </div>
+
+      <button type="button" onclick="closeAvatarChooser()" class="w-full px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface text-label-md hover:border-light-primary transition-colors duration-state-change">Cancel</button>
+    </section>
+  </div>
+
+
+
+</body></html>
