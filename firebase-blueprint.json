@@ -1,0 +1,257 @@
+{
+  "entities": {
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Single dish or beverage in the Campus Bite catalog.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["thali", "truck", "bowl", "coffee"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "kitchen": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "prep": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "price": { "type": "number", "minimum": 0, "maximum": 10000 },
+        "ingredientCost": { "type": "number", "minimum": 0, "maximum": 10000 },
+        "stock": { "type": "integer", "minimum": 0, "maximum": 5000 },
+        "img": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "featured": { "type": "boolean" },
+        "isVeg": { "type": "boolean" },
+        "specialOffer": {
+          "type": "object",
+          "properties": {
+            "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+            "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+            "specialPrice": { "type": "number", "minimum": 0, "maximum": 10000 },
+            "discountPct": { "type": "number", "minimum": 0, "maximum": 95 },
+            "onlyOnDate": { "type": "boolean" }
+          },
+          "required": ["label", "date"]
+        },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "category", "name", "kitchen", "prep", "price", "stock", "img", "updatedAt"]
+    },
+    "LiveOrder": {
+      "title": "LiveOrder",
+      "description": "Single line item belonging to a placed campus order token.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "token": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "kitchen": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "qty": { "type": "integer", "minimum": 1, "maximum": 200 },
+        "price": { "type": "number", "minimum": 0, "maximum": 50000 },
+        "saved": { "type": "number", "minimum": 0, "maximum": 50000 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "status": {
+          "type": "string",
+          "enum": ["Confirmed", "Preparing", "Prepared", "Ready", "Rejected", "Cancelled"]
+        },
+        "time": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "date": { "type": "string", "maxLength": 10 },
+        "paymentMethod": { "type": "string", "maxLength": 40 },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "ownerEmail": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "token",
+        "name",
+        "kitchen",
+        "qty",
+        "price",
+        "saved",
+        "role",
+        "status",
+        "time",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SpecialDayOffer": {
+      "title": "SpecialDayOffer",
+      "description": "Campus-wide or category-specific special day discount offer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "discountPct": { "type": "number", "minimum": 0, "maximum": 95 },
+        "category": { "type": "string", "enum": ["all", "thali", "truck", "bowl", "coffee"] },
+        "note": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "label", "date", "discountPct", "category", "updatedAt"]
+    },
+    "OfflineOrder": {
+      "title": "OfflineOrder",
+      "description": "Walk-in counter order recorded in the Admin Smart Logbook.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "time": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "itemName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["thali", "truck", "bowl", "coffee"] },
+        "kitchen": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "qty": { "type": "integer", "minimum": 1, "maximum": 500 },
+        "unitPrice": { "type": "number", "minimum": 0, "maximum": 10000 },
+        "totalPrice": { "type": "number", "minimum": 0, "maximum": 500000 },
+        "customerType": { "type": "string", "enum": ["student", "faculty", "others"] },
+        "paymentMethod": { "type": "string", "enum": ["Cash", "Counter UPI", "Card", "Campus Coupon"] },
+        "note": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "date",
+        "time",
+        "itemId",
+        "itemName",
+        "category",
+        "kitchen",
+        "qty",
+        "unitPrice",
+        "totalPrice",
+        "customerType",
+        "paymentMethod",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CalendarDayEvent": {
+      "title": "CalendarDayEvent",
+      "description": "Campus dining calendar event and optional weather override.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "type": { "type": "string", "enum": ["regular", "holiday", "special", "exam", "half_day"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "note": { "type": "string", "maxLength": 300 },
+        "weatherOverride": {
+          "type": "string",
+          "enum": ["sunny", "cloudy", "rainy", "storm", "hot", "cold", "humid"]
+        },
+        "tempOverrideC": { "type": "number", "minimum": -30, "maximum": 60 },
+        "multiplierOverride": { "type": "number", "minimum": 0, "maximum": 10 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "type", "title", "updatedAt"]
+    },
+    "DiscountRules": {
+      "title": "DiscountRules",
+      "description": "Campus-wide student and faculty discount configuration.",
+      "type": "object",
+      "properties": {
+        "studentRate": { "type": "number", "minimum": 0, "maximum": 90 },
+        "facultyRate": { "type": "number", "minimum": 0, "maximum": 90 },
+        "studentActive": { "type": "boolean" },
+        "facultyActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentRate", "facultyRate", "studentActive", "facultyActive", "updatedAt"]
+    },
+    "CampusCity": {
+      "title": "CampusCity",
+      "description": "Selected weather city for Admin forecasting.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lon": { "type": "number", "minimum": -180, "maximum": 180 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "lat", "lon", "updatedAt"]
+    },
+    "AdminStats": {
+      "title": "AdminStats",
+      "description": "Baseline persisted admin KPI counters.",
+      "type": "object",
+      "properties": {
+        "orders": { "type": "number", "minimum": 0 },
+        "studentRedemptions": { "type": "number", "minimum": 0 },
+        "facultyRedemptions": { "type": "number", "minimum": 0 },
+        "savingsIssued": { "type": "number", "minimum": 0 },
+        "revenueIssued": { "type": "number", "minimum": 0 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orders",
+        "studentRedemptions",
+        "facultyRedemptions",
+        "savingsIssued",
+        "revenueIssued",
+        "updatedAt"
+      ]
+    },
+    "SyncMeta": {
+      "title": "SyncMeta",
+      "description": "Cloud seeding sentinel metadata.",
+      "type": "object",
+      "properties": {
+        "catalogSeeded": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["catalogSeeded", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Additional authorized Campus Bite administrator UID record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "addedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/menu_items/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Catalog dishes synced across all student and admin devices."
+    },
+    "/orders/{orderDocId}": {
+      "schema": { "$ref": "#/entities/LiveOrder" },
+      "description": "Placed order items readable by their owner or admins."
+    },
+    "/special_offers/{offerId}": {
+      "schema": { "$ref": "#/entities/SpecialDayOffer" },
+      "description": "Campus-wide and category special-day discount offers."
+    },
+    "/offline_orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OfflineOrder" },
+      "description": "Admin-only walk-in counter logbook orders."
+    },
+    "/calendar_events/{dateISO}": {
+      "schema": { "$ref": "#/entities/CalendarDayEvent" },
+      "description": "Campus dining calendar events and overrides."
+    },
+    "/settings/discount_rules": {
+      "schema": { "$ref": "#/entities/DiscountRules" },
+      "description": "Student and faculty discount percentage settings."
+    },
+    "/settings/weather_city": {
+      "schema": { "$ref": "#/entities/CampusCity" },
+      "description": "Campus city used for weather-based prep forecasting."
+    },
+    "/settings/admin_stats": {
+      "schema": { "$ref": "#/entities/AdminStats" },
+      "description": "Admin-only persisted KPI counters."
+    },
+    "/settings/meta": {
+      "schema": { "$ref": "#/entities/SyncMeta" },
+      "description": "Catalog seeding sentinel flags."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Allowlist of additional admin UIDs."
+    }
+  }
+}

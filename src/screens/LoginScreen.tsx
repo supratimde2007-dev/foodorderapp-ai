@@ -9,12 +9,21 @@ import {
   verifyAndSignIn,
 } from '../utils/auth';
 import { evaluateEmail } from '../utils/storage';
+import {
+  getStoredBiometricCredential,
+  verifyBiometricLogin,
+  type StoredBiometricCredential,
+} from '../utils/biometric';
 import type { DiscountRules, Language, Role, UserSession } from '../types';
 
 interface LoginScreenProps {
   lang: Language;
   discountRules: DiscountRules;
   onLogin: (session: UserSession) => void;
+  onGoogleSignIn?: () => void;
+  googleBusy?: boolean;
+  cloudEmail?: string | null;
+  cloudNotice?: string | null;
   onOpenAdmin: () => void;
 }
 
@@ -22,7 +31,16 @@ type AuthMode = 'signin' | 'signup';
 
 const LOGIN_HERO_IMAGE = '/src/assets/images/hero_thali_spread_1797702833543.jpg';
 
-export function LoginScreen({ lang, discountRules, onLogin, onOpenAdmin }: LoginScreenProps) {
+export function LoginScreen({
+  lang,
+  discountRules,
+  onLogin,
+  onGoogleSignIn,
+  googleBusy = false,
+  cloudEmail = null,
+  cloudNotice = null,
+  onOpenAdmin,
+}: LoginScreenProps) {
   const [mode, setMode] = useState<AuthMode>(() =>
     hasRegisteredAccounts() ? 'signin' : 'signup'
   );
@@ -37,6 +55,10 @@ export function LoginScreen({ lang, discountRules, onLogin, onOpenAdmin }: Login
   const [authError, setAuthError] = useState<string | null>(null);
   const [lockSeconds, setLockSeconds] = useState(0);
   const [heroBroken, setHeroBroken] = useState(false);
+  const [biometricCred, setBiometricCred] = useState<StoredBiometricCredential | null>(() =>
+    getStoredBiometricCredential()
+  );
+  const [biometricBusy, setBiometricBusy] = useState(false);
 
   const evalResult = useMemo(() => evaluateEmail(email, role), [email, role]);
   const strength = useMemo(() => evaluatePasswordStrength(password), [password]);
@@ -65,7 +87,24 @@ export function LoginScreen({ lang, discountRules, onLogin, onOpenAdmin }: Login
     setPassword('');
     setConfirmPassword('');
     setForgotOpen(false);
+    setBiometricCred(getStoredBiometricCredential());
     setLockSeconds(nextMode === 'signin' ? getLockoutRemainingSeconds(email) : 0);
+  };
+
+  const handleBiometricSignIn = async () => {
+    if (biometricBusy || submitting) return;
+    setAuthError(null);
+    setBiometricBusy(true);
+    try {
+      const res = await verifyBiometricLogin();
+      if (!res.ok) {
+        setAuthError(res.error);
+        return;
+      }
+      onLogin(res.session);
+    } finally {
+      setBiometricBusy(false);
+    }
   };
 
   const handleEmailChange = (nextEmail: string) => {
@@ -689,6 +728,52 @@ export function LoginScreen({ lang, discountRules, onLogin, onOpenAdmin }: Login
                   className="text-title-md text-[#F7ECDA]"
                 />
               </button>
+
+              {mode === 'signin' && biometricCred && (
+                <button
+                  type="button"
+                  onClick={() => void handleBiometricSignIn()}
+                  disabled={biometricBusy || submitting}
+                  className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-full bg-bistro-espresso text-[#FAF6F0] border border-bistro-gold/70 hover:bg-bistro-walnut disabled:opacity-60 transition-colors cursor-pointer"
+                >
+                  <Icon name="fingerprint" className="text-[20px] text-[#E9C67A] shrink-0" />
+                  <span className="text-label-md font-semibold truncate">
+                    {biometricBusy
+                      ? 'Verifying biometrics...'
+                      : `Sign in with Biometrics (${biometricCred.email})`}
+                  </span>
+                </button>
+              )}
+
+              {onGoogleSignIn && (
+                <div className="flex flex-col gap-2.5">
+                  <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.06em] text-light-on-surface-variant">
+                    <span className="h-px flex-1 bg-light-outline-variant" />
+                    <span>Sync across devices</span>
+                    <span className="h-px flex-1 bg-light-outline-variant" />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={onGoogleSignIn}
+                    disabled={googleBusy}
+                    className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-full bg-bistro-parchment border border-bistro-gold-border text-light-on-surface hover:border-bistro-gold hover:bg-bistro-gold-soft/45 disabled:opacity-60 transition-colors cursor-pointer"
+                  >
+                    <Icon name="cloud_sync" className="text-title-md text-bistro-gold" />
+                    <span className="text-label-md font-semibold">
+                      {googleBusy
+                        ? 'Connecting Google...'
+                        : cloudEmail
+                          ? `Continue as ${cloudEmail}`
+                          : 'Continue with Google (Live Sync)'}
+                    </span>
+                  </button>
+                  {cloudNotice && (
+                    <p role="status" className="text-center text-[12px] text-light-on-surface-variant">
+                      {cloudNotice}
+                    </p>
+                  )}
+                </div>
+              )}
 
               <p className="text-center text-body-sm text-light-on-surface-variant">
                 {mode === 'signin' ? (

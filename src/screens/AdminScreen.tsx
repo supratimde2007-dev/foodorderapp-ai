@@ -17,6 +17,7 @@ import type {
   DiscountRules,
   Language,
   LiveOrder,
+  CloudSyncState,
   MenuItem,
   OfflineOrder,
   OrderStatus,
@@ -35,6 +36,7 @@ interface AdminScreenProps {
   calendarEvents: Record<string, CalendarDayEvent>;
   weatherCity: CampusCity;
   specialOffers: SpecialDayOffer[];
+  cloudSync?: CloudSyncState;
   onUnlock: () => void;
   onLock: () => void;
   onUpdateOrderStatus: (index: number, status: OrderStatus) => void;
@@ -127,6 +129,7 @@ export function AdminScreen({
   calendarEvents,
   weatherCity,
   specialOffers,
+  cloudSync,
   onUnlock,
   onLock,
   onUpdateOrderStatus,
@@ -384,6 +387,31 @@ export function AdminScreen({
                 <Icon name="arrow_back" className="text-body-md text-light-primary" />
                 <span>{t('Back to Student Login')}</span>
               </button>
+
+              {cloudSync && (
+                <div className="pt-2 border-t border-bistro-gold-border/50 flex flex-col gap-2">
+                  <button
+                    type="button"
+                    disabled={cloudSync.busy}
+                    onClick={cloudSync.connected ? cloudSync.onSignOutGoogle : cloudSync.onSignInGoogle}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-bistro-espresso text-[#FAF6F0] border border-bistro-gold/55 hover:bg-bistro-walnut text-[13px] font-semibold disabled:opacity-60 transition-colors cursor-pointer"
+                  >
+                    <Icon name={cloudSync.connected ? 'cloud_done' : 'cloud_sync'} className="text-[17px] text-[#D9AD56]" />
+                    <span>
+                      {cloudSync.busy
+                        ? 'Connecting...'
+                        : cloudSync.connected
+                          ? `Synced: ${cloudSync.email}`
+                          : 'Sign in with Google for Live Sync'}
+                    </span>
+                  </button>
+                  {cloudSync.notice && (
+                    <p role="status" className="text-center text-[12px] text-light-on-surface-variant">
+                      {cloudSync.notice}
+                    </p>
+                  )}
+                </div>
+              )}
             </form>
           </div>
         </section>
@@ -456,6 +484,48 @@ export function AdminScreen({
         </div>
 
         <div className="pt-4 border-t border-[#D9AD56]/25 flex flex-row lg:flex-col gap-2 flex-wrap">
+          {cloudSync && (
+            <div className="w-full flex flex-col gap-2 pb-2 mb-1 border-b border-[#D9AD56]/20">
+              <button
+                type="button"
+                disabled={cloudSync.busy}
+                onClick={cloudSync.connected ? cloudSync.onSignOutGoogle : cloudSync.onSignInGoogle}
+                className="w-full flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#D9AD56]/18 border border-[#D9AD56]/55 text-[#FAF6F0] hover:bg-[#D9AD56]/28 transition-colors whitespace-nowrap cursor-pointer disabled:opacity-60"
+              >
+                <Icon
+                  name={cloudSync.connected ? 'cloud_done' : 'cloud_sync'}
+                  className="text-[18px] text-[#E9C67A] shrink-0"
+                />
+                <span className="text-[12.5px] font-semibold truncate">
+                  {cloudSync.busy
+                    ? 'Connecting...'
+                    : cloudSync.connected
+                      ? cloudSync.isAdmin
+                        ? 'Admin Sync Live'
+                        : 'Sign out Google'
+                      : 'Connect Google Sync'}
+                </span>
+              </button>
+              {cloudSync.connected && cloudSync.isAdmin && cloudSync.catalogSeeded === false && (
+                <button
+                  type="button"
+                  disabled={cloudSync.seeding}
+                  onClick={cloudSync.onPublishCatalog}
+                  className="w-full flex items-center gap-2.5 px-4 py-2 rounded-xl bg-light-primary/85 border border-[#D9AD56]/60 text-[#FAF6F0] hover:bg-light-primary transition-colors whitespace-nowrap cursor-pointer disabled:opacity-60"
+                >
+                  <Icon name="cloud_upload" className="text-[17px] text-[#F7ECDA] shrink-0" />
+                  <span className="text-[12px] font-semibold truncate">
+                    {cloudSync.seeding ? 'Publishing...' : 'Publish Menu to Cloud'}
+                  </span>
+                </button>
+              )}
+              {cloudSync.connected && !cloudSync.isAdmin && (
+                <p className="text-[11px] leading-snug text-[#F3E6D3]/80 px-1">
+                  Sign in with an authorized admin Google account to broadcast admin edits.
+                </p>
+              )}
+            </div>
+          )}
           <button
             type="button"
             onClick={onOpenMenu}
@@ -485,6 +555,22 @@ export function AdminScreen({
 
       {/* Main Admin Workspace */}
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-7 min-w-0">
+        {cloudSync?.notice && (
+          <div
+            role="status"
+            className="rounded-xl bg-bistro-gold-soft/85 border border-bistro-gold-border px-4 py-3 flex items-center justify-between gap-3 text-[13px] text-light-on-surface"
+          >
+            <span className="break-words">{cloudSync.notice}</span>
+            <button
+              type="button"
+              onClick={cloudSync.onClearNotice}
+              aria-label="Dismiss notice"
+              className="text-light-on-surface-variant hover:text-light-on-surface cursor-pointer shrink-0"
+            >
+              <Icon name="close" className="text-[18px]" />
+            </button>
+          </div>
+        )}
         {activeNav === 'logbook' ? (
           <SmartLogbookView
             offlineOrders={offlineOrders}

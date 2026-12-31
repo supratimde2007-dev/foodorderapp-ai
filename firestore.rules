@@ -1,0 +1,312 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isValidId(id) {
+      return id is string
+        && id.size() > 0
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isIsoDate(val) {
+      return val is string && val.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null
+        && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        request.auth.token.email.lower() in [
+          'supratimde2007@gmail.com',
+          'supratim261003003064@technoindiaeducation.com'
+        ]
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidCategory(cat) {
+      return cat in ['thali', 'truck', 'bowl', 'coffee'];
+    }
+
+    function isValidOfferCategory(cat) {
+      return cat in ['all', 'thali', 'truck', 'bowl', 'coffee'];
+    }
+
+    function isValidOrderStatus(status) {
+      return status in ['Confirmed', 'Preparing', 'Prepared', 'Ready', 'Rejected', 'Cancelled'];
+    }
+
+    function isValidSpecialOfferMap(offer) {
+      return offer is map
+        && offer.keys().hasAll(['label', 'date'])
+        && offer.keys().hasOnly(['label', 'date', 'specialPrice', 'discountPct', 'onlyOnDate'])
+        && offer.label is string && offer.label.size() > 0 && offer.label.size() <= 80
+        && isIsoDate(offer.date)
+        && (!('specialPrice' in offer) || (offer.specialPrice is number && offer.specialPrice >= 0 && offer.specialPrice <= 10000))
+        && (!('discountPct' in offer) || (offer.discountPct is number && offer.discountPct >= 0 && offer.discountPct <= 95))
+        && (!('onlyOnDate' in offer) || offer.onlyOnDate is bool);
+    }
+
+    function isValidMenuItem(data, itemId) {
+      return data.keys().hasAll(['id', 'category', 'name', 'kitchen', 'prep', 'price', 'stock', 'img', 'updatedAt'])
+        && data.keys().hasOnly([
+          'id', 'category', 'name', 'kitchen', 'prep', 'price',
+          'ingredientCost', 'stock', 'img', 'featured', 'isVeg',
+          'specialOffer', 'updatedAt'
+        ])
+        && data.id is string && data.id == itemId && isValidId(data.id)
+        && isValidCategory(data.category)
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 120
+        && data.kitchen is string && data.kitchen.size() > 0 && data.kitchen.size() <= 100
+        && data.prep is string && data.prep.size() > 0 && data.prep.size() <= 24
+        && data.price is number && data.price >= 0 && data.price <= 10000
+        && (!('ingredientCost' in data) || (data.ingredientCost is number && data.ingredientCost >= 0 && data.ingredientCost <= 10000))
+        && data.stock is int && data.stock >= 0 && data.stock <= 5000
+        && data.img is string && data.img.size() > 0 && data.img.size() <= 500
+        && (!('featured' in data) || data.featured is bool)
+        && (!('isVeg' in data) || data.isVeg is bool)
+        && (!('specialOffer' in data) || isValidSpecialOfferMap(data.specialOffer))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'id', 'token', 'name', 'kitchen', 'qty', 'price', 'saved',
+          'role', 'status', 'time', 'ownerUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'token', 'name', 'kitchen', 'qty', 'price', 'saved',
+          'role', 'status', 'time', 'date', 'paymentMethod',
+          'ownerUid', 'ownerEmail', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id.size() > 0 && data.id.size() <= 80
+        && data.token is string && data.token.size() > 0 && data.token.size() <= 40
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 120
+        && data.kitchen is string && data.kitchen.size() > 0 && data.kitchen.size() <= 100
+        && data.qty is int && data.qty >= 1 && data.qty <= 200
+        && data.price is number && data.price >= 0 && data.price <= 50000
+        && data.saved is number && data.saved >= 0 && data.saved <= 50000
+        && data.role is string && data.role.size() > 0 && data.role.size() <= 50
+        && isValidOrderStatus(data.status)
+        && data.time is string && data.time.size() > 0 && data.time.size() <= 40
+        && (!('date' in data) || (data.date is string && data.date.size() <= 10))
+        && (!('paymentMethod' in data) || (data.paymentMethod is string && data.paymentMethod.size() <= 40))
+        && data.ownerUid is string && data.ownerUid.size() > 0 && data.ownerUid.size() <= 128
+        && (!('ownerEmail' in data) || (data.ownerEmail is string && data.ownerEmail.size() <= 160))
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidSpecialOffer(data, offerId) {
+      return data.keys().hasAll(['id', 'label', 'date', 'discountPct', 'category', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'label', 'date', 'discountPct', 'category', 'note', 'updatedAt'])
+        && data.id is string && data.id == offerId && isValidId(data.id)
+        && data.label is string && data.label.size() > 0 && data.label.size() <= 100
+        && isIsoDate(data.date)
+        && data.discountPct is number && data.discountPct >= 0 && data.discountPct <= 95
+        && isValidOfferCategory(data.category)
+        && (!('note' in data) || (data.note is string && data.note.size() <= 240))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidOfflineOrder(data, orderId) {
+      return data.keys().hasAll([
+          'id', 'date', 'time', 'itemId', 'itemName', 'category', 'kitchen',
+          'qty', 'unitPrice', 'totalPrice', 'customerType', 'paymentMethod',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'date', 'time', 'itemId', 'itemName', 'category', 'kitchen',
+          'qty', 'unitPrice', 'totalPrice', 'customerType', 'paymentMethod',
+          'note', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == orderId && isValidId(data.id)
+        && isIsoDate(data.date)
+        && data.time is string && data.time.size() > 0 && data.time.size() <= 30
+        && data.itemId is string && data.itemId.size() > 0 && data.itemId.size() <= 80
+        && data.itemName is string && data.itemName.size() > 0 && data.itemName.size() <= 120
+        && isValidCategory(data.category)
+        && data.kitchen is string && data.kitchen.size() > 0 && data.kitchen.size() <= 100
+        && data.qty is int && data.qty >= 1 && data.qty <= 500
+        && data.unitPrice is number && data.unitPrice >= 0 && data.unitPrice <= 10000
+        && data.totalPrice is number && data.totalPrice >= 0 && data.totalPrice <= 500000
+        && data.customerType in ['student', 'faculty', 'others']
+        && data.paymentMethod in ['Cash', 'Counter UPI', 'Card', 'Campus Coupon']
+        && (!('note' in data) || (data.note is string && data.note.size() <= 240))
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
+    function isValidCalendarEvent(data, dateISO) {
+      return data.keys().hasAll(['date', 'type', 'title', 'updatedAt'])
+        && data.keys().hasOnly([
+          'date', 'type', 'title', 'note',
+          'weatherOverride', 'tempOverrideC', 'multiplierOverride', 'updatedAt'
+        ])
+        && data.date is string && data.date == dateISO && isIsoDate(data.date)
+        && data.type in ['regular', 'holiday', 'special', 'exam', 'half_day']
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 120
+        && (!('note' in data) || (data.note is string && data.note.size() <= 300))
+        && (!('weatherOverride' in data) || data.weatherOverride in ['sunny', 'cloudy', 'rainy', 'storm', 'hot', 'cold', 'humid'])
+        && (!('tempOverrideC' in data) || (data.tempOverrideC is number && data.tempOverrideC >= -30 && data.tempOverrideC <= 60))
+        && (!('multiplierOverride' in data) || (data.multiplierOverride is number && data.multiplierOverride >= 0 && data.multiplierOverride <= 10))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidDiscountRules(data) {
+      return data.keys().hasAll(['studentRate', 'facultyRate', 'studentActive', 'facultyActive', 'updatedAt'])
+        && data.keys().hasOnly(['studentRate', 'facultyRate', 'studentActive', 'facultyActive', 'updatedAt'])
+        && data.studentRate is number && data.studentRate >= 0 && data.studentRate <= 90
+        && data.facultyRate is number && data.facultyRate >= 0 && data.facultyRate <= 90
+        && data.studentActive is bool
+        && data.facultyActive is bool
+        && data.updatedAt == request.time;
+    }
+
+    function isValidWeatherCity(data) {
+      return data.keys().hasAll(['name', 'lat', 'lon', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'lat', 'lon', 'updatedAt'])
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 80
+        && data.lat is number && data.lat >= -90 && data.lat <= 90
+        && data.lon is number && data.lon >= -180 && data.lon <= 180
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAdminStats(data) {
+      return data.keys().hasAll(['orders', 'studentRedemptions', 'facultyRedemptions', 'savingsIssued', 'revenueIssued', 'updatedAt'])
+        && data.keys().hasOnly(['orders', 'studentRedemptions', 'facultyRedemptions', 'savingsIssued', 'revenueIssued', 'updatedAt'])
+        && data.orders is number && data.orders >= 0
+        && data.studentRedemptions is number && data.studentRedemptions >= 0
+        && data.facultyRedemptions is number && data.facultyRedemptions >= 0
+        && data.savingsIssued is number && data.savingsIssued >= 0
+        && data.revenueIssued is number && data.revenueIssued >= 0
+        && data.updatedAt == request.time;
+    }
+
+    function isValidMeta(data) {
+      return data.keys().hasAll(['catalogSeeded', 'updatedAt'])
+        && data.keys().hasOnly(['catalogSeeded', 'updatedAt'])
+        && data.catalogSeeded is bool
+        && data.updatedAt == request.time;
+    }
+
+    function isValidAdminRecord(data) {
+      return data.keys().hasAll(['email', 'role', 'addedAt'])
+        && data.keys().hasOnly(['email', 'role', 'addedAt'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.role == 'admin'
+        && data.addedAt == request.time;
+    }
+
+    match /menu_items/{itemId} {
+      allow get: if isSignedIn() && isValidId(itemId);
+      allow list: if isSignedIn();
+      allow create: if isAdmin() && isValidId(itemId) && isValidMenuItem(request.resource.data, itemId);
+      allow update: if isAdmin() && isValidId(itemId) && isValidMenuItem(request.resource.data, itemId);
+      allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    match /orders/{orderDocId} {
+      allow get: if isValidId(orderDocId) && (isAdmin() || isOwner(resource.data.ownerUid));
+      allow list: if isAdmin() || (isSignedIn() && resource.data.ownerUid == request.auth.uid);
+      allow create: if isSignedIn()
+        && isValidId(orderDocId)
+        && isValidOrder(request.resource.data)
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'Confirmed'
+        && request.resource.data.createdAt == request.time;
+      allow update: if isValidId(orderDocId)
+        && isValidOrder(request.resource.data)
+        && request.resource.data.ownerUid == resource.data.ownerUid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (
+          (
+            isAdmin()
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+          || (
+            isOwner(resource.data.ownerUid)
+            && resource.data.status == 'Confirmed'
+            && request.resource.data.status == 'Cancelled'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+        );
+      allow delete: if isAdmin() && isValidId(orderDocId);
+    }
+
+    match /special_offers/{offerId} {
+      allow get: if isSignedIn() && isValidId(offerId);
+      allow list: if isSignedIn();
+      allow create: if isAdmin() && isValidId(offerId) && isValidSpecialOffer(request.resource.data, offerId);
+      allow update: if isAdmin() && isValidId(offerId) && isValidSpecialOffer(request.resource.data, offerId);
+      allow delete: if isAdmin() && isValidId(offerId);
+    }
+
+    match /offline_orders/{orderId} {
+      allow get: if isAdmin() && isValidId(orderId);
+      allow list: if isAdmin();
+      allow create: if isAdmin()
+        && isValidId(orderId)
+        && isValidOfflineOrder(request.resource.data, orderId)
+        && request.resource.data.createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(orderId)
+        && isValidOfflineOrder(request.resource.data, orderId)
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin() && isValidId(orderId);
+    }
+
+    match /calendar_events/{dateISO} {
+      allow get: if isSignedIn() && isIsoDate(dateISO);
+      allow list: if isSignedIn();
+      allow create: if isAdmin() && isIsoDate(dateISO) && isValidCalendarEvent(request.resource.data, dateISO);
+      allow update: if isAdmin() && isIsoDate(dateISO) && isValidCalendarEvent(request.resource.data, dateISO);
+      allow delete: if isAdmin() && isIsoDate(dateISO);
+    }
+
+    match /settings/discount_rules {
+      allow get: if isSignedIn();
+      allow create, update: if isAdmin() && isValidDiscountRules(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /settings/weather_city {
+      allow get: if isSignedIn();
+      allow create, update: if isAdmin() && isValidWeatherCity(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /settings/admin_stats {
+      allow get: if isAdmin();
+      allow create, update: if isAdmin() && isValidAdminStats(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /settings/meta {
+      allow get: if isSignedIn();
+      allow create, update: if isAdmin() && isValidMeta(request.resource.data);
+      allow delete: if false;
+    }
+
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && (isOwner(adminUid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isAdmin() && isValidId(adminUid) && isValidAdminRecord(request.resource.data);
+      allow update: if isAdmin() && isValidId(adminUid) && isValidAdminRecord(request.resource.data);
+      allow delete: if isAdmin() && isValidId(adminUid);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

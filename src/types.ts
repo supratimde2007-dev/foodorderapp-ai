@@ -165,3 +165,18 @@ export interface EmailEvalResult {
   effectiveRole: Role;
   reason: 'invalid' | 'personal' | 'unverified_domain' | 'others_role' | 'verified';
 }
+
+export interface CloudSyncState {
+  connected: boolean;
+  isAdmin: boolean;
+  email: string | null;
+  busy: boolean;
+  catalogSeeded: boolean | null;
+  seeding: boolean;
+  notice: string | null;
+  onSignInGoogle: () => void;
+  onSignOutGoogle: () => void;
+  onPublishCatalog: () => void;
+  onClearNotice: () => void;
+}
+

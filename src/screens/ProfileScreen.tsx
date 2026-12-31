@@ -2,8 +2,16 @@ import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { Icon } from '../components/Icon';
 import { LANGUAGE_LABELS, tr } from '../data/i18n';
 import { buildCampusBiteBackupJson, formatINR, getTodayISO } from '../utils/storage';
+import {
+  checkBiometricSupport,
+  disableBiometricLogin,
+  enableBiometricLogin,
+  getStoredBiometricCredential,
+  type StoredBiometricCredential,
+} from '../utils/biometric';
 import type {
   AdminStats,
+  CloudSyncState,
   DiscountRules,
   Language,
   LiveOrder,
@@ -23,6 +31,7 @@ interface ProfileScreenProps {
   profileOrders: LiveOrder[];
   adminStats: AdminStats;
   discountRules: DiscountRules;
+  cloudSync?: CloudSyncState;
   onSetLanguage: (lang: Language) => void;
   onSetAvatar: (dataUrl: string) => void;
   onTopUpWallet: (amount: number) => void;
@@ -46,6 +55,7 @@ export function ProfileScreen({
   profileOrders,
   adminStats,
   discountRules,
+  cloudSync,
   onSetLanguage,
   onSetAvatar,
   onTopUpWallet,
@@ -64,9 +74,59 @@ export function ProfileScreen({
   const [walletNotice, setWalletNotice] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
   const [orderNotice, setOrderNotice] = useState<string | null>(null);
   const [backupNotice, setBackupNotice] = useState<{ tone: 'success' | 'error'; text: string } | null>(null);
+  const [biometricCred, setBiometricCred] = useState<StoredBiometricCredential | null>(() =>
+    getStoredBiometricCredential()
+  );
+  const [biometricSupported, setBiometricSupported] = useState<boolean>(true);
+  const [biometricBusy, setBiometricBusy] = useState(false);
+  const [biometricNotice, setBiometricNotice] = useState<{
+    tone: 'success' | 'error';
+    text: string;
+  } | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   const t = (s: string) => tr(lang, s);
+
+  useEffect(() => {
+    let active = true;
+    void checkBiometricSupport().then((status) => {
+      if (active) setBiometricSupported(status.supported);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleToggleBiometric = async () => {
+    if (biometricBusy) return;
+    setBiometricNotice(null);
+
+    if (biometricCred) {
+      disableBiometricLogin();
+      setBiometricCred(null);
+      setBiometricNotice({
+        tone: 'success',
+        text: 'Biometric login turned off on this device.',
+      });
+      return;
+    }
+
+    setBiometricBusy(true);
+    try {
+      const res = await enableBiometricLogin(session);
+      if (!res.ok) {
+        setBiometricNotice({ tone: 'error', text: res.error });
+        return;
+      }
+      setBiometricCred(res.credential);
+      setBiometricNotice({
+        tone: 'success',
+        text: `Biometric login enabled for ${res.credential.email}. Use it next time you sign in on this device.`,
+      });
+    } finally {
+      setBiometricBusy(false);
+    }
+  };
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -478,6 +538,56 @@ export function ProfileScreen({
                       );
                     })}
                   </div>
+                )}
+
+                <div className="h-px bg-light-outline-variant my-1" />
+
+                <button
+                  type="button"
+                  role="menuitemcheckbox"
+                  aria-checked={Boolean(biometricCred)}
+                  disabled={biometricBusy}
+                  onClick={() => void handleToggleBiometric()}
+                  className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-light-on-surface hover:bg-bistro-parchment disabled:opacity-60 transition-colors cursor-pointer"
+                >
+                  <span className="flex items-center gap-2 min-w-0">
+                    <Icon
+                      name="fingerprint"
+                      className={`text-title-md shrink-0 ${
+                        biometricCred ? 'text-light-secondary' : 'text-light-on-surface-variant'
+                      }`}
+                    />
+                    <span className="flex flex-col text-left min-w-0">
+                      <span className="text-label-lg leading-tight truncate">
+                        {biometricBusy ? 'Verifying...' : 'Biometric login'}
+                      </span>
+                      <span className="text-[11px] text-light-on-surface-variant truncate">
+                        {biometricCred ? 'Enabled on device' : biometricSupported ? 'Tap to enable' : 'Unavailable here'}
+                      </span>
+                    </span>
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className={`relative inline-flex h-5 w-9 shrink-0 rounded-full transition-colors duration-150 ${
+                      biometricCred ? 'bg-light-secondary' : 'bg-light-outline-variant'
+                    }`}
+                  >
+                    <span
+                      className={`inline-block h-4 w-4 rounded-full bg-white shadow transform transition-transform duration-150 mt-0.5 ${
+                        biometricCred ? 'translate-x-4.5' : 'translate-x-0.5'
+                      }`}
+                    />
+                  </span>
+                </button>
+                {biometricNotice && (
+                  <p
+                    role="status"
+                    className={`px-3 pb-1 text-[11px] leading-snug ${
+                      biometricNotice.tone === 'error' ? 'text-light-error' : 'text-light-secondary'
+                    }`}
+                  >
+                    {biometricNotice.text}
+                  </p>
                 )}
 
                 <div className="h-px bg-light-outline-variant my-1" />
@@ -916,6 +1026,129 @@ export function ProfileScreen({
               )}
             </div>
           </section>
+
+          {/* Biometric Quick Login Security Card */}
+          <section className="rounded-2xl bg-light-surface-container-lowest border border-bistro-gold-border/80 p-6 flex flex-col gap-3.5">
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-start gap-3 min-w-0">
+                <span
+                  className={`inline-flex items-center justify-center w-10 h-10 rounded-full shrink-0 ${
+                    biometricCred
+                      ? 'bg-light-secondary-container text-light-secondary'
+                      : 'bg-bistro-parchment text-light-primary'
+                  }`}
+                >
+                  <Icon name="fingerprint" className="text-[22px]" />
+                </span>
+                <div className="flex flex-col gap-1 min-w-0">
+                  <h2 className="font-headline text-[20px] font-semibold text-light-on-surface leading-tight">
+                    Biometric Login
+                  </h2>
+                  <p className="text-body-sm text-light-on-surface-variant">
+                    {biometricCred
+                      ? `Enabled for ${biometricCred.email} on this device. Sign in instantly next time with Face ID, Touch ID, Fingerprint, or Windows Hello.`
+                      : biometricSupported
+                        ? 'Use your device fingerprint, Face ID, or screen lock to sign in quickly without typing your password.'
+                        : 'Biometric login requires a device with fingerprint/Face ID/Windows Hello on a secure HTTPS tab.'}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={Boolean(biometricCred)}
+                aria-label="Enable biometric login"
+                disabled={biometricBusy}
+                onClick={() => void handleToggleBiometric()}
+                className={`relative inline-flex h-6 w-11 shrink-0 rounded-full transition-colors duration-150 cursor-pointer disabled:opacity-60 mt-1 ${
+                  biometricCred ? 'bg-light-secondary' : 'bg-light-outline-variant'
+                }`}
+              >
+                <span
+                  className={`inline-block h-5 w-5 rounded-full bg-white shadow transform transition-transform duration-150 mt-0.5 ${
+                    biometricCred ? 'translate-x-5.5' : 'translate-x-0.5'
+                  }`}
+                />
+              </button>
+            </div>
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <button
+                type="button"
+                disabled={biometricBusy}
+                onClick={() => void handleToggleBiometric()}
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold disabled:opacity-60 transition-colors cursor-pointer ${
+                  biometricCred
+                    ? 'bg-bistro-parchment border border-bistro-gold-border text-light-on-surface hover:border-light-error hover:text-light-error'
+                    : 'bg-light-primary text-light-on-primary hover:bg-light-primary-container'
+                }`}
+              >
+                <Icon
+                  name={biometricCred ? 'fingerprint_off' : 'fingerprint'}
+                  className="text-body-md"
+                />
+                <span>
+                  {biometricBusy
+                    ? 'Waiting for device...'
+                    : biometricCred
+                      ? 'Disable Biometric'
+                      : 'Enable Biometric'}
+                </span>
+              </button>
+            </div>
+            {biometricNotice && (
+              <p
+                role="status"
+                className={`text-[12px] font-medium ${
+                  biometricNotice.tone === 'error' ? 'text-light-error' : 'text-light-secondary'
+                }`}
+              >
+                {biometricNotice.text}
+              </p>
+            )}
+          </section>
+
+          {/* Cross-Device Cloud Sync */}
+          {cloudSync && (
+            <section className="rounded-2xl bg-light-surface-container-lowest border border-bistro-gold-border/80 p-6 flex flex-col gap-3.5">
+              <div className="flex items-start justify-between gap-3 flex-wrap">
+                <div className="flex flex-col gap-1">
+                  <h2 className="font-headline text-[20px] font-semibold text-light-on-surface">
+                    Cross-Device Cloud Sync
+                  </h2>
+                  <p className="text-body-sm text-light-on-surface-variant">
+                    {cloudSync.connected
+                      ? `Synced with Google (${cloudSync.email}). Orders and menu changes update live across your devices.`
+                      : 'Sign in with Google so orders, order tracking, and menu updates stay synced across phones and laptops.'}
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <button
+                  type="button"
+                  disabled={cloudSync.busy}
+                  onClick={cloudSync.connected ? cloudSync.onSignOutGoogle : cloudSync.onSignInGoogle}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-bistro-espresso text-[#F7ECDA] text-[13px] font-semibold hover:bg-bistro-walnut disabled:opacity-60 transition-colors cursor-pointer"
+                >
+                  <Icon
+                    name={cloudSync.connected ? 'cloud_done' : 'cloud_sync'}
+                    className="text-body-md text-bistro-gold-bright"
+                  />
+                  <span>
+                    {cloudSync.busy
+                      ? 'Connecting...'
+                      : cloudSync.connected
+                        ? 'Disconnect Google Sync'
+                        : 'Sign in with Google'}
+                  </span>
+                </button>
+              </div>
+              {cloudSync.notice && (
+                <p role="status" className="text-[12px] font-medium text-light-on-surface-variant">
+                  {cloudSync.notice}
+                </p>
+              )}
+            </section>
+          )}
 
           {/* Device Data & JSON Backup Export/Import */}
           <section className="rounded-2xl bg-light-surface-container-lowest border border-light-outline-variant p-6 flex flex-col gap-3.5">

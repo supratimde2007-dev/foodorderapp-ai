@@ -1,12 +1,45 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { onAuthStateChanged, type User } from 'firebase/auth';
+import { collection, doc, limit, onSnapshot, query, where } from 'firebase/firestore';
 import { WelcomeScreen } from './screens/WelcomeScreen';
 import { LoginScreen } from './screens/LoginScreen';
 import { MenuScreen } from './screens/MenuScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { AdminScreen } from './screens/AdminScreen';
 import {
+  OperationType,
+  auth,
+  db,
+  getQuotaUpgradeLink,
+  handleFirestoreError,
+  isPrimaryAdminUser,
+  isQuotaExceededError,
+  signInWithGooglePopup,
+  signOutFirebase,
+  testConnection,
+} from './firebase';
+import {
+  addOfflineOrderCloud,
+  cancelOrderTokenCloud,
+  createOrdersBatchCloud,
+  deleteCalendarEventCloud,
+  deleteOfflineOrderCloud,
+  deleteOrderCloud,
+  deleteSpecialOfferCloud,
+  saveCalendarEventCloud,
+  saveDiscountRulesCloud,
+  saveSpecialOfferCloud,
+  saveWeatherCityCloud,
+  seedMenuCatalogToCloud,
+  updateMenuItemStockCloud,
+  updateOrderStatusCloud,
+  upsertMenuItemCloud,
+} from './utils/cloudSync';
+import {
   KEYS,
   broadcastSync,
+  evaluateEmail,
+  formatNameFromEmail,
   getItemOfferForDate,
   getTodayISO,
   loadInitialAdminUnlocked,
@@ -63,6 +96,32 @@ function getDiscountContext(session: UserSession, rules: DiscountRules) {
   };
 }
 
+function deriveStatsFromOrders(orders: LiveOrder[]): AdminStats {
+  const active = orders.filter((o) => o.status !== 'Cancelled' && o.status !== 'Rejected');
+  const tokens = new Set<string>();
+  const studentTokens = new Set<string>();
+  const facultyTokens = new Set<string>();
+  let savingsIssued = 0;
+  let revenueIssued = 0;
+
+  for (const o of active) {
+    const tok = o.token || `${o.id}-${o.time}`;
+    tokens.add(tok);
+    if (o.role === 'Student Pass') studentTokens.add(tok);
+    if (o.role === 'Faculty Perk') facultyTokens.add(tok);
+    savingsIssued += Number(o.saved || 0);
+    revenueIssued += Number(o.price || 0);
+  }
+
+  return {
+    orders: tokens.size,
+    studentRedemptions: studentTokens.size,
+    facultyRedemptions: facultyTokens.size,
+    savingsIssued: Number(savingsIssued.toFixed(2)),
+    revenueIssued: Number(revenueIssued.toFixed(2)),
+  };
+}
+
 export default function App() {
   const [route, setRoute] = useState<ScreenRoute>('welcome');
   const [menuTab, setMenuTab] = useState<MenuTab>('menu');
@@ -85,6 +144,292 @@ export default function App() {
   const [specialOffers, setSpecialOffers] = useState<SpecialDayOffer[]>(loadInitialSpecialOffers);
   const [wallet, setWallet] = useState<WalletState>(loadInitialWallet);
   const [favorites, setFavorites] = useState<string[]>(loadInitialFavorites);
+
+  // Firebase Auth & Real-Time Sync State
+  const [fbAuthReady, setFbAuthReady] = useState(false);
+  const [fbUser, setFbUser] = useState<User | null>(null);
+  const [fbAuthBusy, setFbAuthBusy] = useState(false);
+  const [cloudSeeded, setCloudSeeded] = useState<boolean | null>(null);
+  const [cloudSeeding, setCloudSeeding] = useState(false);
+  const [cloudNotice, setCloudNotice] = useState<string | null>(null);
+  const catalogSeededRef = useRef<boolean | null>(null);
+  catalogSeededRef.current = cloudSeeded;
+
+  const isCloudReady = Boolean(fbAuthReady && fbUser && fbUser.emailVerified);
+  const isCloudAdmin = isPrimaryAdminUser(fbUser);
+
+  const reportCloudWriteError = useCallback((err: unknown, fallbackLabel: string) => {
+    if (isQuotaExceededError(err)) {
+      setCloudNotice(
+        `Cloud quota exceeded for today. Resets midnight Pacific. Manage quota: ${getQuotaUpgradeLink()}`
+      );
+      return;
+    }
+    const msg = err instanceof Error ? err.message : fallbackLabel;
+    if (msg.toLowerCase().includes('permission')) {
+      setCloudNotice(
+        'Cloud sync needs an authorized admin Google account for this change.'
+      );
+      return;
+    }
+    setCloudNotice(`Cloud sync issue: ${fallbackLabel}`);
+  }, []);
+
+  // Initialize Firebase connection probe and auth listener once
+  useEffect(() => {
+    void testConnection();
+    const unsub = onAuthStateChanged(auth, (user) => {
+      setFbUser(user);
+      setFbAuthReady(true);
+    });
+    return () => unsub();
+  }, []);
+
+  // Real-time Firestore subscriptions (active whenever signed in with a verified Google account)
+  useEffect(() => {
+    if (!fbAuthReady || !fbUser || !fbUser.emailVerified) {
+      setCloudSeeded(null);
+      return;
+    }
+
+    const adminMode = isPrimaryAdminUser(fbUser);
+    const unsubs: Array<() => void> = [];
+
+    // 1. Menu catalog (real-time across all devices)
+    unsubs.push(
+      onSnapshot(
+        query(collection(db, 'menu_items'), limit(120)),
+        (snap) => {
+          if (snap.empty) return;
+          const cloudItems: MenuItem[] = snap.docs.map((d) => {
+            const raw = d.data() as MenuItem & { updatedAt?: unknown };
+            const { updatedAt: _u, ...rest } = raw;
+            void _u;
+            return { ...rest, id: rest.id || d.id };
+          });
+          setCatalog((prev) => {
+            if (catalogSeededRef.current === true || cloudItems.length >= 20) {
+              safeSet(KEYS.catalog, cloudItems);
+              return cloudItems;
+            }
+            const byId = new Map(cloudItems.map((item) => [item.id, item]));
+            const merged = prev.map((p) => byId.get(p.id) ?? p);
+            const knownIds = new Set(merged.map((m) => m.id));
+            const extras = cloudItems.filter((c) => !knownIds.has(c.id));
+            const next = [...extras, ...merged];
+            safeSet(KEYS.catalog, next);
+            return next;
+          });
+        },
+        (err) => {
+          handleFirestoreError(err, OperationType.LIST, 'menu_items');
+        }
+      )
+    );
+
+    // 2. Discount rules
+    unsubs.push(
+      onSnapshot(
+        doc(db, 'settings', 'discount_rules'),
+        (snap) => {
+          if (!snap.exists()) return;
+          const raw = snap.data() as Partial<DiscountRules>;
+          const next: DiscountRules = {
+            studentRate: Number(raw.studentRate ?? 15),
+            facultyRate: Number(raw.facultyRate ?? 20),
+            studentActive: Boolean(raw.studentActive ?? true),
+            facultyActive: Boolean(raw.facultyActive ?? true),
+          };
+          setDiscountRules(next);
+          safeSet(KEYS.discountRules, next);
+        },
+        (err) => {
+          handleFirestoreError(err, OperationType.GET, 'settings/discount_rules');
+        }
+      )
+    );
+
+    // 3. Campus weather city
+    unsubs.push(
+      onSnapshot(
+        doc(db, 'settings', 'weather_city'),
+        (snap) => {
+          if (!snap.exists()) return;
+          const raw = snap.data() as Partial<CampusCity>;
+          if (
+            typeof raw.name === 'string' &&
+            typeof raw.lat === 'number' &&
+            typeof raw.lon === 'number'
+          ) {
+            const next: CampusCity = { name: raw.name, lat: raw.lat, lon: raw.lon };
+            setWeatherCity(next);
+            safeSet(KEYS.weatherCity, next);
+          }
+        },
+        (err) => {
+          handleFirestoreError(err, OperationType.GET, 'settings/weather_city');
+        }
+      )
+    );
+
+    // 4. Special day offers
+    unsubs.push(
+      onSnapshot(
+        query(collection(db, 'special_offers'), limit(50)),
+        (snap) => {
+          const next: SpecialDayOffer[] = snap.docs.map((d) => {
+            const raw = d.data() as SpecialDayOffer & { updatedAt?: unknown };
+            const { updatedAt: _u, ...rest } = raw;
+            void _u;
+            return { ...rest, id: rest.id || d.id };
+          });
+          setSpecialOffers(next);
+          safeSet(KEYS.specialOffers, next);
+        },
+        (err) => {
+          handleFirestoreError(err, OperationType.LIST, 'special_offers');
+        }
+      )
+    );
+
+    // 5. Calendar events
+    unsubs.push(
+      onSnapshot(
+        query(collection(db, 'calendar_events'), limit(120)),
+        (snap) => {
+          const next: Record<string, CalendarDayEvent> = {};
+          snap.docs.forEach((d) => {
+            const raw = d.data() as CalendarDayEvent & { updatedAt?: unknown };
+            const { updatedAt: _u, ...rest } = raw;
+            void _u;
+            const dateKey = rest.date || d.id;
+            next[dateKey] = { ...rest, date: dateKey };
+          });
+          setCalendarEvents(next);
+          safeSet(KEYS.calendarEvents, next);
+        },
+        (err) => {
+          handleFirestoreError(err, OperationType.LIST, 'calendar_events');
+        }
+      )
+    );
+
+    // 6. Live incoming orders (Admin sees all campus orders; students see their own)
+    const ordersQuery = adminMode
+      ? query(collection(db, 'orders'), limit(100))
+      : query(collection(db, 'orders'), where('ownerUid', '==', fbUser.uid), limit(100));
+
+    unsubs.push(
+      onSnapshot(
+        ordersQuery,
+        (snap) => {
+          const rows = snap.docs.map((d) => {
+            const raw = d.data() as LiveOrder & {
+              createdAt?: { toMillis?: () => number };
+              updatedAt?: unknown;
+              ownerUid?: string;
+              ownerEmail?: string;
+            };
+            const sortMs =
+              raw.createdAt && typeof raw.createdAt.toMillis === 'function'
+                ? raw.createdAt.toMillis()
+                : 0;
+            const order: LiveOrder = {
+              id: raw.id,
+              token: raw.token,
+              name: raw.name,
+              kitchen: raw.kitchen,
+              qty: Number(raw.qty || 1),
+              price: Number(raw.price || 0),
+              saved: Number(raw.saved || 0),
+              role: raw.role,
+              status: raw.status,
+              time: raw.time,
+              date: raw.date || undefined,
+              paymentMethod: raw.paymentMethod || undefined,
+            };
+            return { order, sortMs };
+          });
+
+          rows.sort((a, b) => b.sortMs - a.sortMs);
+          const nextOrders = rows.map((r) => r.order);
+          setLiveOrders(nextOrders);
+          safeSet(KEYS.liveOrders, nextOrders);
+
+          if (adminMode) {
+            const derived = deriveStatsFromOrders(nextOrders);
+            setAdminStats(derived);
+            safeSet(KEYS.adminStats, derived);
+          }
+
+          // Keep device profileOrders statuses synced in real time with Firestore
+          setProfileOrders((prev) => {
+            const byKey = new Map(nextOrders.map((o) => [`${o.token}__${o.id}`, o]));
+            let changed = false;
+            const updated = prev.map((p) => {
+              const hit = byKey.get(`${p.token}__${p.id}`);
+              if (hit && hit.status !== p.status) {
+                changed = true;
+                return { ...p, status: hit.status };
+              }
+              return p;
+            });
+            const existingKeys = new Set(updated.map((p) => `${p.token}__${p.id}`));
+            const missingFromProfile = adminMode
+              ? []
+              : nextOrders.filter((o) => !existingKeys.has(`${o.token}__${o.id}`));
+            if (!changed && missingFromProfile.length === 0) return prev;
+            const merged = [...missingFromProfile, ...updated];
+            safeSet(KEYS.profileOrders, merged);
+            return merged;
+          });
+        },
+        (err) => {
+          handleFirestoreError(err, OperationType.LIST, 'orders');
+        }
+      )
+    );
+
+    // 7. Admin-only real-time listeners: offline logbook & catalog seed meta flag
+    if (adminMode) {
+      unsubs.push(
+        onSnapshot(
+          query(collection(db, 'offline_orders'), limit(100)),
+          (snap) => {
+            const next: OfflineOrder[] = snap.docs.map((d) => {
+              const raw = d.data() as OfflineOrder & { createdAt?: unknown; updatedAt?: unknown };
+              const { createdAt: _c, updatedAt: _u, ...rest } = raw;
+              void _c;
+              void _u;
+              return { ...rest, id: rest.id || d.id };
+            });
+            next.sort((a, b) => `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`));
+            setOfflineOrders(next);
+            safeSet(KEYS.offlineOrders, next);
+          },
+          (err) => {
+            handleFirestoreError(err, OperationType.LIST, 'offline_orders');
+          }
+        )
+      );
+
+      unsubs.push(
+        onSnapshot(
+          doc(db, 'settings', 'meta'),
+          (snap) => {
+            setCloudSeeded(snap.exists() && snap.data()?.catalogSeeded === true);
+          },
+          (err) => {
+            handleFirestoreError(err, OperationType.GET, 'settings/meta');
+          }
+        )
+      );
+    }
+
+    return () => {
+      unsubs.forEach((unsub) => unsub());
+    };
+  }, [fbAuthReady, fbUser]);
 
   const reloadFromStorage = useCallback(() => {
     setLang(loadInitialLanguage());
@@ -140,6 +485,71 @@ export default function App() {
     };
     document.title = titles[route];
   }, [route]);
+
+  const handleGoogleSignIn = async (navigateToMenu = false) => {
+    if (fbAuthBusy) return;
+    setFbAuthBusy(true);
+    setCloudNotice(null);
+    try {
+      const user = await signInWithGooglePopup();
+      if (navigateToMenu && user.email) {
+        const evalRes = evaluateEmail(user.email, 'student');
+        const nextSession: UserSession = {
+          role: evalRes.effectiveRole,
+          name: user.displayName || formatNameFromEmail(user.email),
+          email: user.email,
+          verified: evalRes.verified,
+        };
+        setSession(nextSession);
+        safeSet(KEYS.role, nextSession.role);
+        safeSet(KEYS.email, nextSession.email);
+        safeSet(KEYS.name, nextSession.name);
+        safeSet(KEYS.verified, nextSession.verified ? 'true' : 'false');
+        broadcastSync({ type: 'session_changed' });
+        setMenuTab('menu');
+        setRoute('menu');
+        window.scrollTo({ top: 0 });
+      } else {
+        setCloudNotice(`Cloud sync connected as ${user.email || 'Google user'}.`);
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : '';
+      if (!msg.includes('popup-closed-by-user')) {
+        setCloudNotice('Could not complete Google Sign-In. Please allow popups and try again.');
+      }
+    } finally {
+      setFbAuthBusy(false);
+    }
+  };
+
+  const handleGoogleSignOut = async () => {
+    setFbAuthBusy(true);
+    try {
+      await signOutFirebase();
+      setCloudNotice('Cloud sync paused on this device.');
+    } catch {
+      setCloudNotice('Could not sign out from cloud sync.');
+    } finally {
+      setFbAuthBusy(false);
+    }
+  };
+
+  const handlePublishCatalogToCloud = async () => {
+    if (!isCloudAdmin || cloudSeeding) return;
+    setCloudSeeding(true);
+    setCloudNotice(null);
+    try {
+      await seedMenuCatalogToCloud(catalog);
+      await saveDiscountRulesCloud(discountRules);
+      await saveWeatherCityCloud(weatherCity);
+      setCloudSeeded(true);
+      setCloudNotice(`Published ${catalog.length} menu items and rules to live cloud sync.`);
+    } catch (err) {
+      reportCloudWriteError(err, 'publishing menu to cloud');
+    } finally {
+      setCloudSeeding(false);
+    }
+  };
 
   const handleSetLanguage = (nextLang: Language) => {
     setLang(nextLang);
@@ -234,7 +644,7 @@ export default function App() {
       safeSet(KEYS.wallet, nextWallet);
     }
 
-    // Prepend newly confirmed orders so earlier paid orders stay intact for per-item tracking
+    // Optimistic local state
     const existingConfirmedLive = liveOrders.filter((o) => o.status !== 'In Order');
     const nextLiveOrders = [...confirmedItems, ...existingConfirmedLive];
     setLiveOrders(nextLiveOrders);
@@ -245,7 +655,6 @@ export default function App() {
     setProfileOrders(nextProfileOrders);
     safeSet(KEYS.profileOrders, nextProfileOrders);
 
-    // Reset the cart so returning to the Menu page starts completely fresh with all quantities at 0
     setCart({});
     safeRemove(KEYS.cart);
 
@@ -261,6 +670,13 @@ export default function App() {
     setAdminStats(nextStats);
     safeSet(KEYS.adminStats, nextStats);
     broadcastSync({ type: 'orders_confirmed', token: tokenId });
+
+    // Real-time cloud sync to all connected Admin phones
+    if (isCloudReady) {
+      void createOrdersBatchCloud(confirmedItems).catch((err) => {
+        reportCloudWriteError(err, 'sending order to live kitchen board');
+      });
+    }
 
     return {
       tokenId,
@@ -397,6 +813,13 @@ export default function App() {
     setAdminStats(nextStats);
     safeSet(KEYS.adminStats, nextStats);
     broadcastSync({ type: 'orders_updated', token, status: 'Cancelled' });
+
+    if (isCloudReady) {
+      void cancelOrderTokenCloud(activeToCancel).catch((err) => {
+        reportCloudWriteError(err, 'cancelling order in cloud');
+      });
+    }
+
     return { ok: true, refunded };
   };
 
@@ -425,13 +848,26 @@ export default function App() {
       safeSet(KEYS.profileOrders, nextProfile);
     }
     broadcastSync({ type: 'orders_updated', status, itemId: target.id, token: target.token });
+
+    if (isCloudAdmin) {
+      void updateOrderStatusCloud(target.token, target.id, status).catch((err) => {
+        reportCloudWriteError(err, 'updating order status');
+      });
+    }
   };
 
   const handleDismissOrder = (index: number) => {
+    const target = liveOrders[index];
     const nextOrders = liveOrders.filter((_, i) => i !== index);
     setLiveOrders(nextOrders);
     safeSet(KEYS.liveOrders, nextOrders);
     broadcastSync({ type: 'orders_updated' });
+
+    if (target && isCloudAdmin) {
+      void deleteOrderCloud(target.token, target.id).catch((err) => {
+        reportCloudWriteError(err, 'removing order from cloud');
+      });
+    }
   };
 
   const handleUnlockAdmin = () => {
@@ -460,6 +896,12 @@ export default function App() {
     setDiscountRules(nextRules);
     safeSet(KEYS.discountRules, nextRules);
     broadcastSync({ type: 'rules_updated' });
+
+    if (isCloudAdmin) {
+      void saveDiscountRulesCloud(nextRules).catch((err) => {
+        reportCloudWriteError(err, 'saving discount rules');
+      });
+    }
   };
 
   const handleAddMenuItem = (item: MenuItem) => {
@@ -467,15 +909,33 @@ export default function App() {
     setCatalog(nextCatalog);
     safeSet(KEYS.catalog, nextCatalog);
     broadcastSync({ type: 'catalog_updated' });
+
+    if (isCloudAdmin) {
+      void upsertMenuItemCloud(item).catch((err) => {
+        reportCloudWriteError(err, 'adding menu item');
+      });
+    }
   };
 
   const handleToggleItemStock = (id: string) => {
-    const nextCatalog = catalog.map((item) =>
-      item.id === id ? { ...item, stock: item.stock > 0 ? 0 : 12 } : item
-    );
+    const target = catalog.find((item) => item.id === id);
+    if (!target) return;
+    const nextStock = target.stock > 0 ? 0 : 12;
+    const updatedItem: MenuItem = { ...target, stock: nextStock };
+    const nextCatalog = catalog.map((item) => (item.id === id ? updatedItem : item));
     setCatalog(nextCatalog);
     safeSet(KEYS.catalog, nextCatalog);
     broadcastSync({ type: 'catalog_updated' });
+
+    if (isCloudAdmin) {
+      const writeOp =
+        cloudSeeded === true
+          ? updateMenuItemStockCloud(id, nextStock)
+          : upsertMenuItemCloud(updatedItem);
+      void writeOp.catch((err) => {
+        reportCloudWriteError(err, 'updating stock');
+      });
+    }
   };
 
   const handleAddOfflineOrder = (entry: OfflineOrder) => {
@@ -483,6 +943,12 @@ export default function App() {
     setOfflineOrders(next);
     safeSet(KEYS.offlineOrders, next);
     broadcastSync({ type: 'offline_logbook_updated' });
+
+    if (isCloudAdmin) {
+      void addOfflineOrderCloud(entry).catch((err) => {
+        reportCloudWriteError(err, 'saving offline logbook entry');
+      });
+    }
   };
 
   const handleDeleteOfflineOrder = (id: string) => {
@@ -490,6 +956,12 @@ export default function App() {
     setOfflineOrders(next);
     safeSet(KEYS.offlineOrders, next);
     broadcastSync({ type: 'offline_logbook_updated' });
+
+    if (isCloudAdmin) {
+      void deleteOfflineOrderCloud(id).catch((err) => {
+        reportCloudWriteError(err, 'deleting offline logbook entry');
+      });
+    }
   };
 
   const handleSaveCalendarEvent = (event: CalendarDayEvent) => {
@@ -497,6 +969,12 @@ export default function App() {
     setCalendarEvents(next);
     safeSet(KEYS.calendarEvents, next);
     broadcastSync({ type: 'calendar_updated' });
+
+    if (isCloudAdmin) {
+      void saveCalendarEventCloud(event).catch((err) => {
+        reportCloudWriteError(err, 'saving calendar event');
+      });
+    }
   };
 
   const handleRemoveCalendarEvent = (date: string) => {
@@ -505,12 +983,24 @@ export default function App() {
     setCalendarEvents(next);
     safeSet(KEYS.calendarEvents, next);
     broadcastSync({ type: 'calendar_updated' });
+
+    if (isCloudAdmin) {
+      void deleteCalendarEventCloud(date).catch((err) => {
+        reportCloudWriteError(err, 'removing calendar event');
+      });
+    }
   };
 
   const handleSelectWeatherCity = (city: CampusCity) => {
     setWeatherCity(city);
     safeSet(KEYS.weatherCity, city);
     broadcastSync({ type: 'weather_city_updated' });
+
+    if (isCloudAdmin) {
+      void saveWeatherCityCloud(city).catch((err) => {
+        reportCloudWriteError(err, 'saving weather city');
+      });
+    }
   };
 
   const handleUpdateMenuItem = (updated: MenuItem) => {
@@ -518,6 +1008,12 @@ export default function App() {
     setCatalog(nextCatalog);
     safeSet(KEYS.catalog, nextCatalog);
     broadcastSync({ type: 'catalog_updated' });
+
+    if (isCloudAdmin) {
+      void upsertMenuItemCloud(updated).catch((err) => {
+        reportCloudWriteError(err, 'saving menu edit');
+      });
+    }
   };
 
   const handleSaveSpecialOffer = (offer: SpecialDayOffer) => {
@@ -525,6 +1021,12 @@ export default function App() {
     setSpecialOffers(next);
     safeSet(KEYS.specialOffers, next);
     broadcastSync({ type: 'offers_updated' });
+
+    if (isCloudAdmin) {
+      void saveSpecialOfferCloud(offer).catch((err) => {
+        reportCloudWriteError(err, 'saving special offer');
+      });
+    }
   };
 
   const handleDeleteSpecialOffer = (id: string) => {
@@ -532,6 +1034,26 @@ export default function App() {
     setSpecialOffers(next);
     safeSet(KEYS.specialOffers, next);
     broadcastSync({ type: 'offers_updated' });
+
+    if (isCloudAdmin) {
+      void deleteSpecialOfferCloud(id).catch((err) => {
+        reportCloudWriteError(err, 'deleting special offer');
+      });
+    }
+  };
+
+  const cloudSyncState = {
+    connected: isCloudReady,
+    isAdmin: isCloudAdmin,
+    email: fbUser?.email || null,
+    busy: fbAuthBusy,
+    catalogSeeded: cloudSeeded,
+    seeding: cloudSeeding,
+    notice: cloudNotice,
+    onSignInGoogle: () => void handleGoogleSignIn(route === 'login'),
+    onSignOutGoogle: () => void handleGoogleSignOut(),
+    onPublishCatalog: () => void handlePublishCatalogToCloud(),
+    onClearNotice: () => setCloudNotice(null),
   };
 
   if (route === 'welcome') {
@@ -552,6 +1074,10 @@ export default function App() {
         lang={lang}
         discountRules={discountRules}
         onLogin={handleLogin}
+        onGoogleSignIn={() => void handleGoogleSignIn(true)}
+        googleBusy={fbAuthBusy}
+        cloudEmail={fbUser?.email || null}
+        cloudNotice={cloudNotice}
         onOpenAdmin={() => {
           setRoute('admin');
           window.scrollTo({ top: 0 });
@@ -573,6 +1099,7 @@ export default function App() {
         catalog={catalog}
         wallet={wallet}
         favorites={favorites}
+        cloudSync={cloudSyncState}
         onTopUpWallet={handleTopUpWallet}
         onToggleFavorite={handleToggleFavorite}
         onReorderItems={handleReorderItems}
@@ -612,6 +1139,7 @@ export default function App() {
         calendarEvents={calendarEvents}
         weatherCity={weatherCity}
         specialOffers={specialOffers}
+        cloudSync={cloudSyncState}
         onUnlock={handleUnlockAdmin}
         onLock={handleLockAdmin}
         onUpdateOrderStatus={handleUpdateOrderStatus}
