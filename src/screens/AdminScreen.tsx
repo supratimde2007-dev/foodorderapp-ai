@@ -37,7 +37,7 @@ interface AdminScreenProps {
   weatherCity: CampusCity;
   specialOffers: SpecialDayOffer[];
   cloudSync?: CloudSyncState;
-  onUnlock: () => void;
+  onUnlock: (passcode?: string) => Promise<{ ok: boolean; error?: string }> | void;
   onLock: () => void;
   onUpdateOrderStatus: (index: number, status: OrderStatus) => void;
   onDismissOrder: (index: number) => void;
@@ -228,15 +228,20 @@ export function AdminScreen({
     };
   }, [liveOrders, orderFilter]);
 
-  const handleUnlockSubmit = (e: FormEvent) => {
+  const handleUnlockSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (password.trim() === '1234') {
-      setPassError(false);
-      setPassword('');
-      onUnlock();
-    } else {
+    const cleaned = password.trim();
+    if (!cleaned) {
       setPassError(true);
+      return;
     }
+    const res = await onUnlock(cleaned);
+    if (res && !res.ok) {
+      setPassError(true);
+      return;
+    }
+    setPassError(false);
+    setPassword('');
   };
 
   const scrollToSection = (section: AdminSection) => {

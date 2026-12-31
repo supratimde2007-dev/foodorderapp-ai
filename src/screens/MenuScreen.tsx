@@ -46,7 +46,7 @@ interface MenuScreenProps {
   onConfirmPayment: (methodLabel: string) => { tokenId: string; primaryKitchen: string; count: number; totalPaid: number };
   onOpenProfile: () => void;
   onSignOut: () => void;
-  onUnlockAdmin: () => void;
+  onUnlockAdmin: (passcode?: string) => Promise<{ ok: boolean; error?: string }> | void;
 }
 
 function MenuCornerOrnament({
@@ -593,16 +593,21 @@ export function MenuScreen({
     onTabChange('tracking');
   };
 
-  const handleAdminGateSubmit = (e: FormEvent) => {
+  const handleAdminGateSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (adminPass.trim() === '1234') {
-      setAdminError(false);
-      setAdminModalOpen(false);
-      setAdminPass('');
-      onUnlockAdmin();
-    } else {
+    const cleaned = adminPass.trim();
+    if (!cleaned) {
       setAdminError(true);
+      return;
     }
+    const res = await onUnlockAdmin(cleaned);
+    if (res && !res.ok) {
+      setAdminError(true);
+      return;
+    }
+    setAdminError(false);
+    setAdminModalOpen(false);
+    setAdminPass('');
   };
 
   const stage = trackedSummary?.status || 'Confirmed';

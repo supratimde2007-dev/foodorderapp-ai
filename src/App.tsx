@@ -36,6 +36,25 @@ import {
   upsertMenuItemCloud,
 } from './utils/cloudSync';
 import {
+  cancelOrderOnServer,
+  clearStoredAdminToken,
+  deleteOfflineOrderOnServer,
+  deleteOrderOnServer,
+  fetchServerSyncState,
+  getStoredAdminToken,
+  logoutAdminOnServer,
+  pushCalendarToServer,
+  pushCatalogToServer,
+  pushOffersToServer,
+  pushOfflineOrderToServer,
+  pushOrdersToServer,
+  pushRulesToServer,
+  pushWeatherCityToServer,
+  subscribeToLiveServerSync,
+  unlockAdminOnServer,
+  updateOrderStatusOnServer,
+} from './utils/liveServerSync';
+import {
   KEYS,
   broadcastSync,
   evaluateEmail,
@@ -184,6 +203,90 @@ export default function App() {
     });
     return () => unsub();
   }, []);
+
+  // Zero-friction real-time cross-device sync via Express server + SSE
+  const pullServerState = useCallback(async () => {
+    const snap = await fetchServerSyncState();
+    if (!snap) return;
+
+    if (Array.isArray(snap.catalog) && snap.catalog.length > 0) {
+      setCatalog(snap.catalog);
+      safeSet(KEYS.catalog, snap.catalog);
+    }
+    if (snap.discountRules) {
+      setDiscountRules(snap.discountRules);
+      safeSet(KEYS.discountRules, snap.discountRules);
+    }
+    if (Array.isArray(snap.specialOffers)) {
+      setSpecialOffers(snap.specialOffers);
+      safeSet(KEYS.specialOffers, snap.specialOffers);
+    }
+    if (snap.calendarEvents) {
+      setCalendarEvents(snap.calendarEvents);
+      safeSet(KEYS.calendarEvents, snap.calendarEvents);
+    }
+    if (snap.weatherCity) {
+      setWeatherCity(snap.weatherCity);
+      safeSet(KEYS.weatherCity, snap.weatherCity);
+    }
+
+    if (snap.adminAuthorized) {
+      setLiveOrders(snap.orders);
+      safeSet(KEYS.liveOrders, snap.orders);
+      if (snap.adminStats) {
+        setAdminStats(snap.adminStats);
+        safeSet(KEYS.adminStats, snap.adminStats);
+      }
+      if (Array.isArray(snap.offlineOrders)) {
+        setOfflineOrders(snap.offlineOrders);
+        safeSet(KEYS.offlineOrders, snap.offlineOrders);
+      }
+    } else {
+      // If browser had a stale local unlock with no valid server token, gently require re-unlock
+      if (!getStoredAdminToken()) {
+        setAdminUnlocked((prev) => {
+          if (prev) {
+            try {
+              sessionStorage.removeItem(KEYS.adminUnlocked);
+              localStorage.removeItem(KEYS.adminUnlocked);
+            } catch {
+              // Ignore
+            }
+          }
+          return false;
+        });
+      }
+      if (snap.orders.length > 0) {
+        setLiveOrders(snap.orders);
+        safeSet(KEYS.liveOrders, snap.orders);
+        setProfileOrders((prev) => {
+          const byKey = new Map(snap.orders.map((o) => [`${o.token}__${o.id}`, o]));
+          let changed = false;
+          const updated = prev.map((p) => {
+            const hit = byKey.get(`${p.token}__${p.id}`);
+            if (hit && hit.status !== p.status) {
+              changed = true;
+              return { ...p, status: hit.status };
+            }
+            return p;
+          });
+          const existingKeys = new Set(updated.map((p) => `${p.token}__${p.id}`));
+          const missing = snap.orders.filter((o) => !existingKeys.has(`${o.token}__${o.id}`));
+          if (!changed && missing.length === 0) return prev;
+          const merged = [...missing, ...updated];
+          safeSet(KEYS.profileOrders, merged);
+          return merged;
+        });
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    void pullServerState();
+    return subscribeToLiveServerSync(() => {
+      void pullServerState();
+    });
+  }, [pullServerState]);
 
   // Real-time Firestore subscriptions (active whenever signed in with a verified Google account)
   useEffect(() => {
@@ -671,7 +774,10 @@ export default function App() {
     safeSet(KEYS.adminStats, nextStats);
     broadcastSync({ type: 'orders_confirmed', token: tokenId });
 
-    // Real-time cloud sync to all connected Admin phones
+    // Always push immediately to the shared live server so any Admin mobile sees the order right away
+    void pushOrdersToServer(confirmedItems);
+
+    // Real-time cloud sync backup when signed in with Google
     if (isCloudReady) {
       void createOrdersBatchCloud(confirmedItems).catch((err) => {
         reportCloudWriteError(err, 'sending order to live kitchen board');
@@ -814,6 +920,8 @@ export default function App() {
     safeSet(KEYS.adminStats, nextStats);
     broadcastSync({ type: 'orders_updated', token, status: 'Cancelled' });
 
+    void cancelOrderOnServer(token);
+
     if (isCloudReady) {
       void cancelOrderTokenCloud(activeToCancel).catch((err) => {
         reportCloudWriteError(err, 'cancelling order in cloud');
@@ -849,6 +957,14 @@ export default function App() {
     }
     broadcastSync({ type: 'orders_updated', status, itemId: target.id, token: target.token });
 
+    void updateOrderStatusOnServer(target.token, target.id, status).then((res) => {
+      if (res.unauthorized) {
+        clearStoredAdminToken();
+        setAdminUnlocked(false);
+        setCloudNotice('Admin session expired. Please enter the admin passcode again.');
+      }
+    });
+
     if (isCloudAdmin) {
       void updateOrderStatusCloud(target.token, target.id, status).catch((err) => {
         reportCloudWriteError(err, 'updating order status');
@@ -863,6 +979,15 @@ export default function App() {
     safeSet(KEYS.liveOrders, nextOrders);
     broadcastSync({ type: 'orders_updated' });
 
+    if (target) {
+      void deleteOrderOnServer(target.token, target.id).then((res) => {
+        if (res.unauthorized) {
+          clearStoredAdminToken();
+          setAdminUnlocked(false);
+        }
+      });
+    }
+
     if (target && isCloudAdmin) {
       void deleteOrderCloud(target.token, target.id).catch((err) => {
         reportCloudWriteError(err, 'removing order from cloud');
@@ -870,7 +995,13 @@ export default function App() {
     }
   };
 
-  const handleUnlockAdmin = () => {
+  const handleUnlockAdmin = async (
+    passcode?: string
+  ): Promise<{ ok: boolean; error?: string }> => {
+    if (passcode) {
+      const authRes = await unlockAdminOnServer(passcode);
+      if (!authRes.ok) return authRes;
+    }
     setAdminUnlocked(true);
     try {
       sessionStorage.setItem(KEYS.adminUnlocked, 'true');
@@ -880,10 +1011,13 @@ export default function App() {
     }
     setRoute('admin');
     window.scrollTo({ top: 0 });
+    void pullServerState();
+    return { ok: true };
   };
 
   const handleLockAdmin = () => {
     setAdminUnlocked(false);
+    void logoutAdminOnServer();
     try {
       sessionStorage.removeItem(KEYS.adminUnlocked);
       localStorage.removeItem(KEYS.adminUnlocked);
@@ -896,6 +1030,7 @@ export default function App() {
     setDiscountRules(nextRules);
     safeSet(KEYS.discountRules, nextRules);
     broadcastSync({ type: 'rules_updated' });
+    void pushRulesToServer(nextRules);
 
     if (isCloudAdmin) {
       void saveDiscountRulesCloud(nextRules).catch((err) => {
@@ -909,6 +1044,7 @@ export default function App() {
     setCatalog(nextCatalog);
     safeSet(KEYS.catalog, nextCatalog);
     broadcastSync({ type: 'catalog_updated' });
+    void pushCatalogToServer(nextCatalog);
 
     if (isCloudAdmin) {
       void upsertMenuItemCloud(item).catch((err) => {
@@ -926,6 +1062,7 @@ export default function App() {
     setCatalog(nextCatalog);
     safeSet(KEYS.catalog, nextCatalog);
     broadcastSync({ type: 'catalog_updated' });
+    void pushCatalogToServer(nextCatalog);
 
     if (isCloudAdmin) {
       const writeOp =
@@ -943,6 +1080,7 @@ export default function App() {
     setOfflineOrders(next);
     safeSet(KEYS.offlineOrders, next);
     broadcastSync({ type: 'offline_logbook_updated' });
+    void pushOfflineOrderToServer(entry);
 
     if (isCloudAdmin) {
       void addOfflineOrderCloud(entry).catch((err) => {
@@ -956,6 +1094,7 @@ export default function App() {
     setOfflineOrders(next);
     safeSet(KEYS.offlineOrders, next);
     broadcastSync({ type: 'offline_logbook_updated' });
+    void deleteOfflineOrderOnServer(id);
 
     if (isCloudAdmin) {
       void deleteOfflineOrderCloud(id).catch((err) => {
@@ -969,6 +1108,7 @@ export default function App() {
     setCalendarEvents(next);
     safeSet(KEYS.calendarEvents, next);
     broadcastSync({ type: 'calendar_updated' });
+    void pushCalendarToServer(next);
 
     if (isCloudAdmin) {
       void saveCalendarEventCloud(event).catch((err) => {
@@ -983,6 +1123,7 @@ export default function App() {
     setCalendarEvents(next);
     safeSet(KEYS.calendarEvents, next);
     broadcastSync({ type: 'calendar_updated' });
+    void pushCalendarToServer(next);
 
     if (isCloudAdmin) {
       void deleteCalendarEventCloud(date).catch((err) => {
@@ -995,6 +1136,7 @@ export default function App() {
     setWeatherCity(city);
     safeSet(KEYS.weatherCity, city);
     broadcastSync({ type: 'weather_city_updated' });
+    void pushWeatherCityToServer(city);
 
     if (isCloudAdmin) {
       void saveWeatherCityCloud(city).catch((err) => {
@@ -1008,6 +1150,7 @@ export default function App() {
     setCatalog(nextCatalog);
     safeSet(KEYS.catalog, nextCatalog);
     broadcastSync({ type: 'catalog_updated' });
+    void pushCatalogToServer(nextCatalog);
 
     if (isCloudAdmin) {
       void upsertMenuItemCloud(updated).catch((err) => {
@@ -1021,6 +1164,7 @@ export default function App() {
     setSpecialOffers(next);
     safeSet(KEYS.specialOffers, next);
     broadcastSync({ type: 'offers_updated' });
+    void pushOffersToServer(next);
 
     if (isCloudAdmin) {
       void saveSpecialOfferCloud(offer).catch((err) => {
@@ -1034,6 +1178,7 @@ export default function App() {
     setSpecialOffers(next);
     safeSet(KEYS.specialOffers, next);
     broadcastSync({ type: 'offers_updated' });
+    void pushOffersToServer(next);
 
     if (isCloudAdmin) {
       void deleteSpecialOfferCloud(id).catch((err) => {
@@ -1144,7 +1289,10 @@ export default function App() {
         onLock={handleLockAdmin}
         onUpdateOrderStatus={handleUpdateOrderStatus}
         onDismissOrder={handleDismissOrder}
-        onRefresh={reloadFromStorage}
+        onRefresh={() => {
+          reloadFromStorage();
+          void pullServerState();
+        }}
         onUpdateDiscountRules={handleUpdateDiscountRules}
         onAddMenuItem={handleAddMenuItem}
         onUpdateMenuItem={handleUpdateMenuItem}
