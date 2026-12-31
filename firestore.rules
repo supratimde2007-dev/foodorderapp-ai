@@ -25,10 +25,10 @@ service cloud.firestore {
 
     function isAdmin() {
       return isSignedIn() && (
-        request.auth.token.email.lower() in [
+        (request.auth.token.email is string && request.auth.token.email.lower() in [
           'supratimde2007@gmail.com',
           'supratim261003003064@technoindiaeducation.com'
-        ]
+        ])
         || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
     }
@@ -207,12 +207,55 @@ service cloud.firestore {
         && data.addedAt == request.time;
     }
 
+    function isValidKitchenOrder(data) {
+      return data.keys().hasAll([
+          'id', 'token', 'name', 'kitchen', 'qty', 'price', 'saved',
+          'role', 'status', 'time', 'dismissed', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'token', 'name', 'kitchen', 'qty', 'price', 'saved',
+          'role', 'status', 'time', 'date', 'paymentMethod',
+          'dismissed', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id.size() > 0 && data.id.size() <= 80
+        && data.token is string && data.token.size() > 0 && data.token.size() <= 40
+        && data.name is string && data.name.size() > 0 && data.name.size() <= 120
+        && data.kitchen is string && data.kitchen.size() > 0 && data.kitchen.size() <= 100
+        && data.qty is int && data.qty >= 1 && data.qty <= 200
+        && data.price is number && data.price >= 0 && data.price <= 50000
+        && data.saved is number && data.saved >= 0 && data.saved <= 50000
+        && data.role is string && data.role.size() > 0 && data.role.size() <= 50
+        && isValidOrderStatus(data.status)
+        && data.time is string && data.time.size() > 0 && data.time.size() <= 40
+        && (!('date' in data) || (data.date is string && data.date.size() <= 10))
+        && (!('paymentMethod' in data) || (data.paymentMethod is string && data.paymentMethod.size() <= 40))
+        && data.dismissed is bool
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time;
+    }
+
     match /menu_items/{itemId} {
       allow get: if isSignedIn() && isValidId(itemId);
       allow list: if isSignedIn();
       allow create: if isAdmin() && isValidId(itemId) && isValidMenuItem(request.resource.data, itemId);
       allow update: if isAdmin() && isValidId(itemId) && isValidMenuItem(request.resource.data, itemId);
       allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    match /kitchen_orders/{orderDocId} {
+      allow get, list: if true;
+      allow create: if isValidId(orderDocId)
+        && isValidKitchenOrder(request.resource.data)
+        && request.resource.data.status == 'Confirmed'
+        && request.resource.data.dismissed == false
+        && request.resource.data.createdAt == request.time;
+      allow update: if isValidId(orderDocId)
+        && isValidKitchenOrder(request.resource.data)
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'dismissed', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(orderDocId);
     }
 
     match /orders/{orderDocId} {

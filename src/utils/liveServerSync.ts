@@ -76,13 +76,17 @@ function adminHeaders(): Record<string, string> {
 
 export async function unlockAdminOnServer(
   passcode: string
-): Promise<{ ok: true; adminToken: string } | { ok: false; error: string }> {
+): Promise<{ ok: true; adminToken: string } | { ok: false; error: string; networkError?: boolean }> {
   try {
     const res = await fetch('/api/admin/unlock', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ passcode }),
     });
+    const contentType = res.headers.get('content-type') || '';
+    if (!contentType.includes('application/json')) {
+      return { ok: false, error: 'Live server sync is unavailable here.', networkError: true };
+    }
     const data = (await res.json()) as { ok?: boolean; adminToken?: string; error?: string };
     if (!res.ok || !data.ok || !data.adminToken) {
       return { ok: false, error: data.error || 'Incorrect admin passcode.' };
@@ -90,7 +94,11 @@ export async function unlockAdminOnServer(
     setStoredAdminToken(data.adminToken);
     return { ok: true, adminToken: data.adminToken };
   } catch {
-    return { ok: false, error: 'Unable to reach server. Please check your connection.' };
+    return {
+      ok: false,
+      error: 'Unable to reach server. Please check your connection.',
+      networkError: true,
+    };
   }
 }
 

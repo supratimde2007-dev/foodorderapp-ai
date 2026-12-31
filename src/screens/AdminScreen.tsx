@@ -560,6 +560,43 @@ export function AdminScreen({
 
       {/* Main Admin Workspace */}
       <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 lg:py-8 flex flex-col gap-7 min-w-0">
+        {cloudSync && (!cloudSync.connected || !cloudSync.isAdmin) && (
+          <div
+            role="status"
+            className="rounded-2xl bg-[#2B1B15] text-[#FAF6F0] border border-[#D9AD56]/75 px-5 py-3.5 flex items-center justify-between gap-4 flex-wrap shadow-[0_8px_22px_rgba(35,22,18,0.16)]"
+          >
+            <div className="flex items-center gap-3 min-w-0">
+              <Icon name="cloud_done" className="text-[22px] text-[#E9C67A] shrink-0" />
+              <div className="flex flex-col min-w-0">
+                <span className="text-[13px] font-semibold text-[#FAF6F0]">
+                  {cloudSync.connected
+                    ? 'Live orders active · Optional Admin Cloud Sync'
+                    : 'Live orders arrive automatically · Optional Menu Sync'}
+                </span>
+                <span className="text-[12px] text-[#F3E6D3]/80">
+                  {cloudSync.connected
+                    ? `Signed in as ${cloudSync.email}. Confirmed orders arrive from every phone automatically. Use an admin Google account only to publish menu/price edits to the cloud.`
+                    : 'Confirmed orders from any customer email appear here automatically on any mobile. Connect Google Sync only if you also want to publish menu/price edits globally.'}
+                </span>
+              </div>
+            </div>
+            <button
+              type="button"
+              disabled={cloudSync.busy}
+              onClick={cloudSync.connected ? cloudSync.onSignOutGoogle : cloudSync.onSignInGoogle}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#D9AD56] text-[#231612] text-[12.5px] font-bold hover:bg-[#E9C67A] disabled:opacity-60 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Icon name="login" className="text-[16px]" />
+              <span>
+                {cloudSync.busy
+                  ? 'Connecting...'
+                  : cloudSync.connected
+                    ? 'Switch Google'
+                    : 'Connect Google Sync'}
+              </span>
+            </button>
+          </div>
+        )}
         {cloudSync?.notice && (
           <div
             role="status"

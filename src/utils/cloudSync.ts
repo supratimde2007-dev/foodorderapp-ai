@@ -227,6 +227,85 @@ export async function createOrdersBatchCloud(orders: LiveOrder[]): Promise<void>
   }
 }
 
+export async function createKitchenOrdersCloud(orders: LiveOrder[]): Promise<void> {
+  if (orders.length === 0) return;
+  try {
+    const batch = writeBatch(db);
+    for (const order of orders) {
+      const docId = getOrderDocId(order.token, order.id);
+      const ref = doc(collection(db, 'kitchen_orders'), docId);
+      const payload: Record<string, unknown> = {
+        id: clampString(order.id, 80, 'item'),
+        token: clampString(order.token, 40, 'CB-0000'),
+        name: clampString(order.name, 120, 'Campus Meal'),
+        kitchen: clampString(order.kitchen, 100, 'Campus Kitchen'),
+        qty: Math.round(clampNumber(order.qty, 1, 200, 1)),
+        price: Number(clampNumber(order.price, 0, 50000, 0).toFixed(2)),
+        saved: Number(clampNumber(order.saved, 0, 50000, 0).toFixed(2)),
+        role: clampString(order.role, 50, 'Guest'),
+        status: 'Confirmed',
+        time: clampString(order.time, 40, 'Just now'),
+        date: clampString(order.date || '', 10),
+        paymentMethod: clampString(order.paymentMethod || '', 40),
+        dismissed: false,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      };
+      batch.set(ref, payload);
+    }
+    await batch.commit();
+  } catch (err) {
+    handleFirestoreError(err, OperationType.CREATE, 'kitchen_orders');
+    throw err;
+  }
+}
+
+export async function updateKitchenOrderStatusCloud(
+  token: string,
+  itemId: string,
+  status: OrderStatus
+): Promise<void> {
+  if (!ALLOWED_ORDER_STATUSES.includes(status)) return;
+  const docId = getOrderDocId(token, itemId);
+  try {
+    await updateDoc(doc(db, 'kitchen_orders', docId), {
+      status,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.UPDATE, `kitchen_orders/${docId}`);
+  }
+}
+
+export async function dismissKitchenOrderCloud(token: string, itemId: string): Promise<void> {
+  const docId = getOrderDocId(token, itemId);
+  try {
+    await updateDoc(doc(db, 'kitchen_orders', docId), {
+      dismissed: true,
+      updatedAt: serverTimestamp(),
+    });
+  } catch (err) {
+    handleFirestoreError(err, OperationType.UPDATE, `kitchen_orders/${docId}`);
+  }
+}
+
+export async function cancelKitchenOrdersCloud(ordersToCancel: LiveOrder[]): Promise<void> {
+  if (ordersToCancel.length === 0) return;
+  try {
+    const batch = writeBatch(db);
+    for (const o of ordersToCancel) {
+      const docId = getOrderDocId(o.token, o.id);
+      batch.update(doc(db, 'kitchen_orders', docId), {
+        status: 'Cancelled',
+        updatedAt: serverTimestamp(),
+      });
+    }
+    await batch.commit();
+  } catch (err) {
+    handleFirestoreError(err, OperationType.UPDATE, 'kitchen_orders');
+  }
+}
+
 export async function updateOrderStatusCloud(
   token: string,
   itemId: string,

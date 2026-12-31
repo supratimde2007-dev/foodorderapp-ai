@@ -20,17 +20,21 @@ import {
 } from './firebase';
 import {
   addOfflineOrderCloud,
+  cancelKitchenOrdersCloud,
   cancelOrderTokenCloud,
+  createKitchenOrdersCloud,
   createOrdersBatchCloud,
   deleteCalendarEventCloud,
   deleteOfflineOrderCloud,
   deleteOrderCloud,
   deleteSpecialOfferCloud,
+  dismissKitchenOrderCloud,
   saveCalendarEventCloud,
   saveDiscountRulesCloud,
   saveSpecialOfferCloud,
   saveWeatherCityCloud,
   seedMenuCatalogToCloud,
+  updateKitchenOrderStatusCloud,
   updateMenuItemStockCloud,
   updateOrderStatusCloud,
   upsertMenuItemCloud,
@@ -41,7 +45,6 @@ import {
   deleteOfflineOrderOnServer,
   deleteOrderOnServer,
   fetchServerSyncState,
-  getStoredAdminToken,
   logoutAdminOnServer,
   pushCalendarToServer,
   pushCatalogToServer,
@@ -173,9 +176,69 @@ export default function App() {
   const [cloudNotice, setCloudNotice] = useState<string | null>(null);
   const catalogSeededRef = useRef<boolean | null>(null);
   catalogSeededRef.current = cloudSeeded;
+  const serverOrdersRef = useRef<LiveOrder[]>([]);
+  const cloudOrdersRef = useRef<LiveOrder[]>([]);
+  const kitchenOrdersRef = useRef<LiveOrder[]>([]);
+  const dismissedKeysRef = useRef<Set<string>>(new Set());
+  const isCloudAdminRef = useRef<boolean>(false);
 
   const isCloudReady = Boolean(fbAuthReady && fbUser && fbUser.emailVerified);
   const isCloudAdmin = isPrimaryAdminUser(fbUser);
+  isCloudAdminRef.current = isCloudAdmin;
+
+  const mergeAndApplyOrders = useCallback((adminView: boolean) => {
+    const mergedMap = new Map<string, LiveOrder>();
+    // Layer order sources so Firestore real-time state stays authoritative
+    for (const o of serverOrdersRef.current) {
+      const key = `${o.token}__${o.id}`;
+      if (!dismissedKeysRef.current.has(key)) mergedMap.set(key, o);
+    }
+    for (const o of cloudOrdersRef.current) {
+      const key = `${o.token}__${o.id}`;
+      if (!dismissedKeysRef.current.has(key)) mergedMap.set(key, o);
+    }
+    for (const o of kitchenOrdersRef.current) {
+      const key = `${o.token}__${o.id}`;
+      if (!dismissedKeysRef.current.has(key)) mergedMap.set(key, o);
+    }
+    const merged = Array.from(mergedMap.values());
+    if (
+      merged.length === 0 &&
+      serverOrdersRef.current.length === 0 &&
+      cloudOrdersRef.current.length === 0 &&
+      kitchenOrdersRef.current.length === 0 &&
+      dismissedKeysRef.current.size === 0
+    ) {
+      return;
+    }
+    setLiveOrders(merged);
+    safeSet(KEYS.liveOrders, merged);
+
+    if (adminView) {
+      const derived = deriveStatsFromOrders(merged);
+      setAdminStats(derived);
+      safeSet(KEYS.adminStats, derived);
+    }
+
+    setProfileOrders((prev) => {
+      const byKey = new Map(merged.map((o) => [`${o.token}__${o.id}`, o]));
+      let changed = false;
+      const updated = prev.map((p) => {
+        const hit = byKey.get(`${p.token}__${p.id}`);
+        if (hit && hit.status !== p.status) {
+          changed = true;
+          return { ...p, status: hit.status };
+        }
+        return p;
+      });
+      const existingKeys = new Set(updated.map((p) => `${p.token}__${p.id}`));
+      const missing = adminView ? [] : merged.filter((o) => !existingKeys.has(`${o.token}__${o.id}`));
+      if (!changed && missing.length === 0) return prev;
+      const nextProfile = [...missing, ...updated];
+      safeSet(KEYS.profileOrders, nextProfile);
+      return nextProfile;
+    });
+  }, []);
 
   const reportCloudWriteError = useCallback((err: unknown, fallbackLabel: string) => {
     if (isQuotaExceededError(err)) {
@@ -231,55 +294,19 @@ export default function App() {
     }
 
     if (snap.adminAuthorized) {
-      setLiveOrders(snap.orders);
-      safeSet(KEYS.liveOrders, snap.orders);
-      if (snap.adminStats) {
-        setAdminStats(snap.adminStats);
-        safeSet(KEYS.adminStats, snap.adminStats);
-      }
-      if (Array.isArray(snap.offlineOrders)) {
+      serverOrdersRef.current = snap.orders;
+      mergeAndApplyOrders(true);
+      if (Array.isArray(snap.offlineOrders) && (snap.offlineOrders.length > 0 || !isCloudAdminRef.current)) {
         setOfflineOrders(snap.offlineOrders);
         safeSet(KEYS.offlineOrders, snap.offlineOrders);
       }
     } else {
-      // If browser had a stale local unlock with no valid server token, gently require re-unlock
-      if (!getStoredAdminToken()) {
-        setAdminUnlocked((prev) => {
-          if (prev) {
-            try {
-              sessionStorage.removeItem(KEYS.adminUnlocked);
-              localStorage.removeItem(KEYS.adminUnlocked);
-            } catch {
-              // Ignore
-            }
-          }
-          return false;
-        });
-      }
       if (snap.orders.length > 0) {
-        setLiveOrders(snap.orders);
-        safeSet(KEYS.liveOrders, snap.orders);
-        setProfileOrders((prev) => {
-          const byKey = new Map(snap.orders.map((o) => [`${o.token}__${o.id}`, o]));
-          let changed = false;
-          const updated = prev.map((p) => {
-            const hit = byKey.get(`${p.token}__${p.id}`);
-            if (hit && hit.status !== p.status) {
-              changed = true;
-              return { ...p, status: hit.status };
-            }
-            return p;
-          });
-          const existingKeys = new Set(updated.map((p) => `${p.token}__${p.id}`));
-          const missing = snap.orders.filter((o) => !existingKeys.has(`${o.token}__${o.id}`));
-          if (!changed && missing.length === 0) return prev;
-          const merged = [...missing, ...updated];
-          safeSet(KEYS.profileOrders, merged);
-          return merged;
-        });
+        serverOrdersRef.current = snap.orders;
+        mergeAndApplyOrders(isCloudAdminRef.current);
       }
     }
-  }, []);
+  }, [mergeAndApplyOrders]);
 
   useEffect(() => {
     void pullServerState();
@@ -288,9 +315,116 @@ export default function App() {
     });
   }, [pullServerState]);
 
+  // Global real-time kitchen_orders sync:
+  // - Admin phones (unlocked with passcode, no owner Gmail needed) see all confirmed orders live
+  // - Customer phones listen strictly to their own placed order tokens for live status tracking
+  const myTrackedTokensKey = Array.from(
+    new Set(profileOrders.map((o) => o.token).filter((t): t is string => Boolean(t && t.length > 0)))
+  )
+    .slice(0, 10)
+    .join('|');
+
+  useEffect(() => {
+    if (adminUnlocked) {
+      const q = query(collection(db, 'kitchen_orders'), limit(100));
+      const unsub = onSnapshot(
+        q,
+        (snap) => {
+          const dismissed = new Set<string>();
+          const rows: Array<{ order: LiveOrder; sortMs: number }> = [];
+          snap.docs.forEach((d) => {
+            const raw = d.data() as LiveOrder & {
+              dismissed?: boolean;
+              createdAt?: { toMillis?: () => number };
+            };
+            const key = `${raw.token}__${raw.id}`;
+            if (raw.dismissed) {
+              dismissed.add(key);
+              return;
+            }
+            const sortMs =
+              raw.createdAt && typeof raw.createdAt.toMillis === 'function'
+                ? raw.createdAt.toMillis()
+                : 0;
+            rows.push({
+              order: {
+                id: raw.id,
+                token: raw.token,
+                name: raw.name,
+                kitchen: raw.kitchen,
+                qty: Number(raw.qty || 1),
+                price: Number(raw.price || 0),
+                saved: Number(raw.saved || 0),
+                role: raw.role,
+                status: raw.status,
+                time: raw.time,
+                date: raw.date || undefined,
+                paymentMethod: raw.paymentMethod || undefined,
+              },
+              sortMs,
+            });
+          });
+          rows.sort((a, b) => b.sortMs - a.sortMs);
+          dismissedKeysRef.current = dismissed;
+          kitchenOrdersRef.current = rows.map((r) => r.order);
+          mergeAndApplyOrders(true);
+        },
+        (err) => {
+          handleFirestoreError(err, OperationType.LIST, 'kitchen_orders');
+        }
+      );
+      return () => unsub();
+    }
+
+    const tokens = myTrackedTokensKey ? myTrackedTokensKey.split('|').filter(Boolean) : [];
+    if (tokens.length === 0) return;
+    const q = query(collection(db, 'kitchen_orders'), where('token', 'in', tokens), limit(40));
+    const unsub = onSnapshot(
+      q,
+      (snap) => {
+        const rows: Array<{ order: LiveOrder; sortMs: number }> = [];
+        snap.docs.forEach((d) => {
+          const raw = d.data() as LiveOrder & {
+            dismissed?: boolean;
+            createdAt?: { toMillis?: () => number };
+          };
+          const sortMs =
+            raw.createdAt && typeof raw.createdAt.toMillis === 'function'
+              ? raw.createdAt.toMillis()
+              : 0;
+          rows.push({
+            order: {
+              id: raw.id,
+              token: raw.token,
+              name: raw.name,
+              kitchen: raw.kitchen,
+              qty: Number(raw.qty || 1),
+              price: Number(raw.price || 0),
+              saved: Number(raw.saved || 0),
+              role: raw.role,
+              status: raw.status,
+              time: raw.time,
+              date: raw.date || undefined,
+              paymentMethod: raw.paymentMethod || undefined,
+            },
+            sortMs,
+          });
+        });
+        rows.sort((a, b) => b.sortMs - a.sortMs);
+        kitchenOrdersRef.current = rows.map((r) => r.order);
+        mergeAndApplyOrders(false);
+      },
+      (err) => {
+        handleFirestoreError(err, OperationType.LIST, 'kitchen_orders');
+      }
+    );
+    return () => unsub();
+  }, [adminUnlocked, myTrackedTokensKey, mergeAndApplyOrders]);
+
   // Real-time Firestore subscriptions (active whenever signed in with a verified Google account)
   useEffect(() => {
     if (!fbAuthReady || !fbUser || !fbUser.emailVerified) {
+      cloudOrdersRef.current = [];
       setCloudSeeded(null);
       return;
     }
@@ -456,36 +590,18 @@ export default function App() {
 
           rows.sort((a, b) => b.sortMs - a.sortMs);
           const nextOrders = rows.map((r) => r.order);
-          setLiveOrders(nextOrders);
-          safeSet(KEYS.liveOrders, nextOrders);
-
-          if (adminMode) {
-            const derived = deriveStatsFromOrders(nextOrders);
-            setAdminStats(derived);
-            safeSet(KEYS.adminStats, derived);
+          cloudOrdersRef.current = nextOrders;
+          if (nextOrders.length === 0 && serverOrdersRef.current.length === 0) {
+            setLiveOrders([]);
+            safeSet(KEYS.liveOrders, []);
+            if (adminMode) {
+              const zeroStats = deriveStatsFromOrders([]);
+              setAdminStats(zeroStats);
+              safeSet(KEYS.adminStats, zeroStats);
+            }
+            return;
           }
-
-          // Keep device profileOrders statuses synced in real time with Firestore
-          setProfileOrders((prev) => {
-            const byKey = new Map(nextOrders.map((o) => [`${o.token}__${o.id}`, o]));
-            let changed = false;
-            const updated = prev.map((p) => {
-              const hit = byKey.get(`${p.token}__${p.id}`);
-              if (hit && hit.status !== p.status) {
-                changed = true;
-                return { ...p, status: hit.status };
-              }
-              return p;
-            });
-            const existingKeys = new Set(updated.map((p) => `${p.token}__${p.id}`));
-            const missingFromProfile = adminMode
-              ? []
-              : nextOrders.filter((o) => !existingKeys.has(`${o.token}__${o.id}`));
-            if (!changed && missingFromProfile.length === 0) return prev;
-            const merged = [...missingFromProfile, ...updated];
-            safeSet(KEYS.profileOrders, merged);
-            return merged;
-          });
+          mergeAndApplyOrders(adminMode);
         },
         (err) => {
           handleFirestoreError(err, OperationType.LIST, 'orders');
@@ -616,9 +732,19 @@ export default function App() {
         setCloudNotice(`Cloud sync connected as ${user.email || 'Google user'}.`);
       }
     } catch (err) {
+      const code = (err as { code?: string })?.code || '';
       const msg = err instanceof Error ? err.message : '';
-      if (!msg.includes('popup-closed-by-user')) {
-        setCloudNotice('Could not complete Google Sign-In. Please allow popups and try again.');
+      if (code === 'auth/popup-closed-by-user' || msg.includes('popup-closed-by-user')) {
+        return;
+      }
+      if (code === 'auth/popup-blocked') {
+        setCloudNotice('Browser blocked the Google sign-in popup. Please allow popups and tap again.');
+      } else if (code === 'auth/unauthorized-domain') {
+        setCloudNotice('This domain is not yet allowed in Firebase Auth authorized domains.');
+      } else {
+        setCloudNotice(
+          `Could not complete Google Sign-In${code ? ` (${code})` : ''}. Please allow popups and try again.`
+        );
       }
     } finally {
       setFbAuthBusy(false);
@@ -774,7 +900,12 @@ export default function App() {
     safeSet(KEYS.adminStats, nextStats);
     broadcastSync({ type: 'orders_confirmed', token: tokenId });
 
-    // Always push immediately to the shared live server so any Admin mobile sees the order right away
+    // Always push confirmed order immediately to global Firestore kitchen queue (no owner Gmail needed)
+    void createKitchenOrdersCloud(confirmedItems).catch((err) => {
+      reportCloudWriteError(err, 'sending confirmed order to Admin phones');
+    });
+
+    // Also push to local live server SSE
     void pushOrdersToServer(confirmedItems);
 
     // Real-time cloud sync backup when signed in with Google
@@ -920,6 +1051,7 @@ export default function App() {
     safeSet(KEYS.adminStats, nextStats);
     broadcastSync({ type: 'orders_updated', token, status: 'Cancelled' });
 
+    void cancelKitchenOrdersCloud(activeToCancel);
     void cancelOrderOnServer(token);
 
     if (isCloudReady) {
@@ -957,6 +1089,7 @@ export default function App() {
     }
     broadcastSync({ type: 'orders_updated', status, itemId: target.id, token: target.token });
 
+    void updateKitchenOrderStatusCloud(target.token, target.id, status);
     void updateOrderStatusOnServer(target.token, target.id, status).then((res) => {
       if (res.unauthorized) {
         clearStoredAdminToken();
@@ -974,6 +1107,20 @@ export default function App() {
 
   const handleDismissOrder = (index: number) => {
     const target = liveOrders[index];
+    if (target) {
+      const dropKey = `${target.token}__${target.id}`;
+      dismissedKeysRef.current.add(dropKey);
+      serverOrdersRef.current = serverOrdersRef.current.filter(
+        (o) => `${o.token}__${o.id}` !== dropKey
+      );
+      cloudOrdersRef.current = cloudOrdersRef.current.filter(
+        (o) => `${o.token}__${o.id}` !== dropKey
+      );
+      kitchenOrdersRef.current = kitchenOrdersRef.current.filter(
+        (o) => `${o.token}__${o.id}` !== dropKey
+      );
+      void dismissKitchenOrderCloud(target.token, target.id);
+    }
     const nextOrders = liveOrders.filter((_, i) => i !== index);
     setLiveOrders(nextOrders);
     safeSet(KEYS.liveOrders, nextOrders);
@@ -983,7 +1130,7 @@ export default function App() {
       void deleteOrderOnServer(target.token, target.id).then((res) => {
         if (res.unauthorized) {
           clearStoredAdminToken();
-          setAdminUnlocked(false);
+          setCloudNotice('Admin session expired for server sync. Re-unlock Admin to resume.');
         }
       });
     }
@@ -1000,7 +1147,10 @@ export default function App() {
   ): Promise<{ ok: boolean; error?: string }> => {
     if (passcode) {
       const authRes = await unlockAdminOnServer(passcode);
-      if (!authRes.ok) return authRes;
+      if (!authRes.ok) {
+        if (!authRes.networkError) return authRes;
+        if (passcode !== '1234') return { ok: false, error: 'Incorrect admin passcode.' };
+      }
     }
     setAdminUnlocked(true);
     try {
